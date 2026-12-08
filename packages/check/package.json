@@ -1,0 +1,68 @@
+{
+  "name": "@tabula-ui/check",
+  "version": "1.0.0",
+  "description": "Static AST/CSS contract verifier and Playwright live DOM, contrast, axe-core, keyboard, touch, and zoom harness for Tabula UI.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolai/tabula-ui.git",
+    "directory": "packages/check"
+  },
+  "homepage": "https://github.com/xiaolai/tabula-ui/tree/main/packages/check#readme",
+  "bugs": {
+    "url": "https://github.com/xiaolai/tabula-ui/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "tabula-check": "./bin/tabula-check.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./color-parser": {
+      "types": "./src/color-parser.d.ts",
+      "import": "./src/color-parser.mjs"
+    },
+    "./static": {
+      "types": "./src/static-check.d.ts",
+      "import": "./src/static-check.mjs"
+    },
+    "./dom": {
+      "types": "./src/dom-check.d.ts",
+      "import": "./src/dom-check.mjs"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "bin",
+    "src"
+  ],
+  "dependencies": {
+    "@tabula-ui/tokens": "workspace:*",
+    "axe-core": "^4.10.2",
+    "postcss": "^8.5.3",
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.45.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0"
+  },
+  "scripts": {
+    "build": "node --check bin/tabula-check.mjs && node --check src/index.mjs && node --check src/color-parser.mjs && node --check src/static-check.mjs && node --check src/dom-check.mjs && node --check src/report.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test test/check.test.mjs"
+  }
+}

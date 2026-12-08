@@ -1,0 +1,44 @@
+# Tabula UI — llms.txt
+
+> Contract-first, WCAG 2.2 AA 10-mode design system (`@tabula-ui/tokens`, `@tabula-ui/react`, `@tabula-ui/check`).
+
+## Packages & Entrypoints
+- `@tabula-ui/tokens/tokens.css`: 10-mode web CSS tokens (`washi`, `sumi`, `nord-light`, `nord-dark`, `dracula-light`, `dracula-dark`, `gruvbox-light`, `gruvbox-dark`, `solarized-light`, `solarized-dark`) + calibrated CJK virtual fonts (`Tabula Sans`, `Tabula Sans TC/HK/JP/KR`, `Tabula Serif`, `Tabula Mono`).
+- `@tabula-ui/tokens/gv-tokens.css`: 4-layer `--gv-*` sidecar tokens for zero-bundler vanilla HTML apps.
+- `@tabula-ui/tokens/contrast-engine`: WCAG 2.2 sRGB/OKLCH contrast validator, 12-step remediator, and Display Profile v1 schema/URL validator.
+- `@tabula-ui/react`: `TabulaProvider`, `useTabula`, `useTabulaMessages`, `usePortalContainer`, 5 Shells, 60 UI primitives, light core composites (`Card`, `CopyButton`, `ContactRow`, `DataTable`, `Dropdown`, `ErrorBoundary`, `OtpSignInView`, `PairedThemeMenuItems`). Zero Mermaid/Recharts/Studio bytes.
+- `@tabula-ui/react/ai`: 38 AI/agentic components (`Conversation`, `Message`, `MessageBranch`, `PromptInput`, `ComposerOptionMenu`, `FlagshipComposer`, `Attachments`, `Suggestion`, `ModelSelector`, `Context`, `Shimmer`, `QuestionCard`, `ApprovalCard`, `TagChip`, `Reasoning`, `ChainOfThought`, `Plan`, `Task`, `Queue`, `Agent`, `Checkpoint`, `Tool`, `CodeBlock`, `InlineCodeCopy`, `Terminal`, `TerminalInk`, `Sandbox`, `FileTree`, `Commit`, `TestResults`, `StackTrace`, `Sources`, `InlineCitation`, `Artifact`, `WebPreview`, `AIImage`, `MarkdownView`, `MarkdownEditor`).
+- `@tabula-ui/react/charts`: `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `useChart` (optional peer `recharts`).
+- `@tabula-ui/react/mermaid`: `MermaidDiagram` (optional peer `mermaid`).
+- `@tabula-ui/react/media`: `AudioPlayer`, `VideoPlayer`, `WorkflowCanvas`.
+- `@tabula-ui/react/studio`: `DisplayProfileStudio` + Display Profile v1 storage/contrast helpers.
+- `@tabula-ui/react/gallery`: `UiGalleryPage`, `ComponentSpec`.
+- `@tabula-ui/react/gallery-charts`: Interactive chart & diagram showcase section (optional peers `recharts`, `mermaid`).
+- `@tabula-ui/react/lib`: RSC-safe utilities (`cn`, `sanitize`, display-profile/theme helpers).
+- `@tabula-ui/react/styles.css`: Precompiled Tailwind v4 + tokens + `@layer components` CSS (works with zero Tailwind setup).
+- `@tabula-ui/check`: CLI `tabula-check static` (TS/JSX + PostCSS AST) and `tabula-check dom` (Playwright 10-mode contrast, axe-core AA, keyboard, touch >=44px, 200% zoom).
+
+## Application Shells (`@tabula-ui/react`)
+- `AppShell`: responsive frame with skip link, sticky header, collapsible sidebar, mobile Sheet drawer, optional inspector, mobile bottom bar (`data-slot="app-shell"`).
+- `SplitShell`: two/three-pane split workspace (`ratio="1:1" | "1:2" | "2:1" | "sidebar"`, `data-slot="split-shell"`).
+- `AuthShell`: centered auth/onboarding shell with optional desktop showcase panel (`data-slot="auth-shell"`).
+- `PageHeader`: breadcrumbs, title, badge, description, actions, tabs (`data-slot="page-header"`).
+- `SettingsSection`: accessible `<section aria-labelledby>` grouping metadata + framed controls (`data-slot="settings-section"`).
+
+## Universal Primitives (`@tabula-ui/react`)
+- `DatePicker` & `DateRangePicker` (`data-slot="date-trigger"`, `FormFieldContext`).
+- `MultiSelect`: searchable + `creatable` tags + Backspace remove (`data-slot="multiselect"`, `FormFieldContext`).
+- `FileDropzone` & `AttachmentChip` (`data-slot="file-dropzone"`, `FormFieldContext`).
+- `Stepper` (`data-slot="stepper"`, `data-slot="stepper-trigger"`).
+- `Breadcrumb` / `Breadcrumbs` (`data-slot="breadcrumbs"`, `data-slot="breadcrumb-button"`).
+- `Pagination` & `LoadOlderButton` (`data-slot="pagination"`, `data-slot="pagination-button"`).
+
+## Non-Negotiable Contracts
+1. Wrap the app in `<TabulaProvider theme="washi">` and import `@tabula-ui/react/styles.css`.
+2. Never render raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>`, `<dialog>`, `<progress>`, or `<details>` in consumer code — use `@tabula-ui/react` primitives (`Button`, `IconButton`, `Input`, `Select`, `Textarea`, `Table`, `Dialog`, `ProgressBar`, `Collapsible`).
+3. Wrap form controls in `<FormField label="..." hint="..." error="...">` — plain children automatically inherit `id`, `aria-describedby`, `aria-invalid`, and `aria-required` via `FormFieldContext`.
+4. Never use `outline-offset-*`, `ring-offset-*`, `outline-ring`, or `ring-ring` — Tabula uses seamless zero-gap `2px` `--focus-bloom-{accent,destructive,neutral}` blooms inside `@layer components` with `@media (forced-colors: active)` outlines.
+5. Use 100% logical RTL utilities (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `border-s`, `border-e`, `text-start`, `text-end`, `rounded-s-*`, `rounded-e-*`, `rtl:rotate-180`). Physical `ml-`/`mr-`/`pl-`/`pr-`/`left-`/`right-`/`text-left`/`text-right`/`rounded-l-*`/`rounded-r-*` are forbidden.
+6. All custom CSS slot rules must be wrapped in `@layer components { ... }` with zero bare element selectors (`button`, `input`, `select`, `textarea`, `table`, `code`, `pre`, `kbd`).
+7. Keep root `.` imports free of Mermaid, Recharts, and Studio — import those only from `@tabula-ui/react/mermaid`, `@tabula-ui/react/charts`, and `@tabula-ui/react/studio`.
+8. Full component catalog: see `components.manifest.json` and `SKILL.md`.

@@ -1,0 +1,52 @@
+{
+  "name": "@tabula-ui/tokens",
+  "version": "1.0.0",
+  "description": "Single-source 10-mode WCAG 2.2 AA design tokens, contrast engine, and cross-platform outputs for Tabula UI.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolai/tabula-ui.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/xiaolai/tabula-ui/tree/main/packages/tokens#readme",
+  "bugs": {
+    "url": "https://github.com/xiaolai/tabula-ui/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    "./tokens.css": "./dist/web/tokens.css",
+    "./gv-tokens.css": "./dist/sidecar/gv-tokens.css",
+    "./fonts.css": "./dist/web/fonts.css",
+    "./palettes.json": "./dist/web/palettes.json",
+    "./contrast-pairs.json": "./dist/contrast-pairs.json",
+    "./contrast-engine": {
+      "types": "./src/contrast-engine.d.ts",
+      "import": "./src/contrast-engine.mjs"
+    },
+    "./display-profile.schema.json": "./src/display-profile.v1.schema.json",
+    "./swift": "./dist/swift/TabulaTokens.swift",
+    "./kotlin": "./dist/kotlin/TabulaTokens.kt",
+    "./winui": "./dist/winui/TabulaThemes.xaml"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist",
+    "src/contrast-engine.mjs",
+    "src/contrast-engine.d.ts",
+    "src/display-profile.v1.schema.json",
+    "src/fonts.css"
+  ],
+  "scripts": {
+    "compile": "node src/compile.mjs",
+    "build": "node src/compile.mjs",
+    "typecheck": "node --check src/compile.mjs && node --check src/contrast-engine.mjs && node --check test/tokens.test.mjs",
+    "test": "node --test test/tokens.test.mjs"
+  }
+}

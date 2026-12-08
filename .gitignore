@@ -1,0 +1,11 @@
+node_modules/
+dist/
+!packages/tokens/dist/
+.wt/
+.turbo/
+.DS_Store
+playwright-report/
+test-results/
+*.tgz
+.env
+.env.*

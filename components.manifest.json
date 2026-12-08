@@ -1,0 +1,3899 @@
+{
+  "schema": "tabula-components-manifest.v1",
+  "version": "1.0.0",
+  "packages": {
+    "tokens": "@tabula-ui/tokens",
+    "react": "@tabula-ui/react",
+    "check": "@tabula-ui/check"
+  },
+  "themes": [
+    "washi",
+    "sumi",
+    "nord-light",
+    "nord-dark",
+    "dracula-light",
+    "dracula-dark",
+    "gruvbox-light",
+    "gruvbox-dark",
+    "solarized-light",
+    "solarized-dark"
+  ],
+  "componentCount": 251,
+  "components": [
+    {
+      "name": "Accordion",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/accordion.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "type",
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "collapsible",
+        "disabled",
+        "orientation",
+        "dir",
+        "asChild"
+      ]
+    },
+    {
+      "name": "AccordionContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/accordion.tsx",
+      "dataSlots": [
+        "accordion-content"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "AccordionItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/accordion.tsx",
+      "dataSlots": [
+        "accordion-item"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "AccordionTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/accordion.tsx",
+      "dataSlots": [
+        "accordion-trigger"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "Alert",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/alert.tsx",
+      "dataSlots": [
+        "alert"
+      ],
+      "keyProps": [
+        "tone",
+        "title",
+        "children",
+        "action",
+        "onDismiss"
+      ]
+    },
+    {
+      "name": "AppShell",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/shells/AppShell.tsx",
+      "dataSlots": [
+        "app-shell",
+        "app-shell-header",
+        "app-shell-inspector",
+        "app-shell-main",
+        "app-shell-mobile-nav",
+        "app-shell-sidebar",
+        "skip-link"
+      ],
+      "keyProps": [
+        "header",
+        "sidebar",
+        "sidebarTitle",
+        "inspector",
+        "mobileNav",
+        "sidebarCollapsed",
+        "onSidebarCollapsedChange",
+        "mainId",
+        "flush",
+        "className",
+        "contentClassName",
+        "children"
+      ]
+    },
+    {
+      "name": "AttachmentChip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/file-dropzone.tsx",
+      "dataSlots": [
+        "chip"
+      ],
+      "keyProps": [
+        "item",
+        "disabled",
+        "onRetry",
+        "onRemove",
+        "testId",
+        "className"
+      ]
+    },
+    {
+      "name": "AuthShell",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/shells/AuthShell.tsx",
+      "dataSlots": [
+        "auth-shell",
+        "auth-shell-aside"
+      ],
+      "keyProps": [
+        "brand",
+        "title",
+        "description",
+        "aside",
+        "footer",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/avatar.tsx",
+      "dataSlots": [
+        "avatar"
+      ],
+      "keyProps": [
+        "size",
+        "status"
+      ]
+    },
+    {
+      "name": "AvatarFallback",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/avatar.tsx",
+      "dataSlots": [
+        "avatar-fallback"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "AvatarGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/avatar.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "items",
+        "max",
+        "size",
+        "className"
+      ]
+    },
+    {
+      "name": "AvatarImage",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/avatar.tsx",
+      "dataSlots": [
+        "avatar-image"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "Badge",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/badge.tsx",
+      "dataSlots": [
+        "badge"
+      ],
+      "keyProps": [
+        "className",
+        "variant",
+        "pill"
+      ]
+    },
+    {
+      "name": "Breadcrumb",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/breadcrumbs.tsx",
+      "dataSlots": [
+        "breadcrumb-button",
+        "breadcrumbs"
+      ],
+      "keyProps": [
+        "items",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/breadcrumbs.tsx",
+      "dataSlots": [
+        "breadcrumb-button",
+        "breadcrumbs"
+      ],
+      "keyProps": [
+        "items",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Button",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/button.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "variant",
+        "size",
+        "active",
+        "asChild",
+        "loading",
+        "leadingIcon",
+        "trailingIcon"
+      ]
+    },
+    {
+      "name": "Card",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/Card.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "subtitle",
+        "actions",
+        "variant",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "CardContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card-content"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "CardDescription",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card-description"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "CardFooter",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card-footer"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card-header"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "CardTitle",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card-title"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/checkbox.tsx",
+      "dataSlots": [
+        "checkbox"
+      ],
+      "keyProps": [
+        "className",
+        "checked",
+        "defaultChecked",
+        "onCheckedChange",
+        "id",
+        "required"
+      ]
+    },
+    {
+      "name": "Collapsible",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/collapsible.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "defaultOpen",
+        "open",
+        "disabled",
+        "onOpenChange",
+        "asChild"
+      ]
+    },
+    {
+      "name": "CollapsibleContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/collapsible.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "forceMount",
+        "asChild"
+      ]
+    },
+    {
+      "name": "CollapsibleTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/collapsible.tsx",
+      "dataSlots": [
+        "collapsible-trigger"
+      ],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "Combobox",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/combobox.tsx",
+      "dataSlots": [
+        "combobox-input",
+        "combobox-trigger",
+        "field-shell",
+        "menu-item"
+      ],
+      "keyProps": [
+        "value",
+        "onValueChange",
+        "options",
+        "placeholder",
+        "searchPlaceholder",
+        "emptyText",
+        "ariaLabel",
+        "leadingIcon",
+        "triggerShape",
+        "testId",
+        "id",
+        "invalid",
+        "disabled",
+        "className"
+      ]
+    },
+    {
+      "name": "CommandPalette",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/command-palette.tsx",
+      "dataSlots": [
+        "command-input",
+        "command-palette",
+        "field-shell",
+        "menu-item"
+      ],
+      "keyProps": [
+        "open",
+        "onOpenChange",
+        "items",
+        "placeholder",
+        "emptyText",
+        "title",
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "ConfirmDialog",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/confirm-dialog.tsx",
+      "dataSlots": [
+        "confirm-dialog"
+      ],
+      "keyProps": [
+        "open",
+        "onOpenChange",
+        "title",
+        "description",
+        "confirmLabel",
+        "cancelLabel",
+        "confirmPhrase",
+        "confirmPhrasePrompt",
+        "confirmDisabled",
+        "destructive",
+        "busy",
+        "portalContainer",
+        "children",
+        "onConfirm"
+      ]
+    },
+    {
+      "name": "ContactRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ContactRow.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "name",
+        "preview",
+        "timeLabel",
+        "status",
+        "isPrimary",
+        "needsInput",
+        "active",
+        "monogram",
+        "avatar",
+        "avatarSrc",
+        "unreadCount",
+        "onClick",
+        "className"
+      ]
+    },
+    {
+      "name": "ContextMenu",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "ContextMenuCheckboxItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children",
+        "checked"
+      ]
+    },
+    {
+      "name": "ContextMenuContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "context-menu-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "ContextMenuGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "ContextMenuItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "destructive"
+      ]
+    },
+    {
+      "name": "ContextMenuLabel",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "context-menu-label"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "ContextMenuPortal",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "container",
+        "forceMount"
+      ]
+    },
+    {
+      "name": "ContextMenuRadioGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild",
+        "value",
+        "onValueChange"
+      ]
+    },
+    {
+      "name": "ContextMenuSeparator",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "context-menu-separator"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "ContextMenuSub",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "open",
+        "defaultOpen",
+        "onOpenChange"
+      ]
+    },
+    {
+      "name": "ContextMenuSubContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "context-menu-sub-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "ContextMenuSubTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ContextMenuTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/context-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "disabled",
+        "asChild"
+      ]
+    },
+    {
+      "name": "CopyButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/CopyButton.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "value",
+        "label",
+        "copiedLabel",
+        "iconOnly",
+        "disabled",
+        "ariaLabel",
+        "onCopied",
+        "className"
+      ]
+    },
+    {
+      "name": "DataTable",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/DataTable.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "caption",
+        "scrollLabel",
+        "columns",
+        "rows",
+        "rowKey",
+        "rowLabel",
+        "emptyMessage",
+        "emptySlot",
+        "loading",
+        "loadingRows",
+        "selectable",
+        "selectedKeys",
+        "onSelectedKeysChange",
+        "renderMobileCard"
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/date-picker.tsx",
+      "dataSlots": [
+        "date-trigger"
+      ],
+      "keyProps": [
+        "id",
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "min",
+        "max",
+        "placeholder",
+        "locale",
+        "weekStartsOn",
+        "clearable",
+        "disabled",
+        "invalid",
+        "portalContainer",
+        "className"
+      ]
+    },
+    {
+      "name": "DateRangePicker",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/date-picker.tsx",
+      "dataSlots": [
+        "date-trigger"
+      ],
+      "keyProps": [
+        "id",
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "min",
+        "max",
+        "placeholder",
+        "locale",
+        "weekStartsOn",
+        "clearable",
+        "disabled",
+        "invalid",
+        "portalContainer",
+        "className"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "DialogClose",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "DialogContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-content"
+      ],
+      "keyProps": [
+        "size",
+        "hideClose",
+        "closeLabel",
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "DialogDescription",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-description"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DialogFooter",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-footer"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DialogHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-header"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DialogOverlay",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-overlay"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DialogPortal",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "container",
+        "forceMount"
+      ]
+    },
+    {
+      "name": "DialogTitle",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [
+        "dialog-title"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DialogTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dialog.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "Dropdown",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/Dropdown.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "id",
+        "className",
+        "label",
+        "value",
+        "options",
+        "onSelect",
+        "ariaLabel",
+        "tooltip",
+        "menuLabel",
+        "triggerIcon",
+        "disabled",
+        "placement",
+        "align",
+        "variant",
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "DropdownMenu",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "DropdownMenuCheckboxItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children",
+        "checked"
+      ]
+    },
+    {
+      "name": "DropdownMenuContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "dropdown-menu-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "DropdownMenuGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "DropdownMenuItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "destructive"
+      ]
+    },
+    {
+      "name": "DropdownMenuLabel",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "dropdown-menu-label"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DropdownMenuPortal",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "container",
+        "forceMount"
+      ]
+    },
+    {
+      "name": "DropdownMenuRadioGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild",
+        "value",
+        "onValueChange"
+      ]
+    },
+    {
+      "name": "DropdownMenuRadioItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "DropdownMenuSeparator",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "dropdown-menu-separator"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DropdownMenuShortcut",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "dropdown-menu-shortcut"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "DropdownMenuSub",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "open",
+        "defaultOpen",
+        "onOpenChange"
+      ]
+    },
+    {
+      "name": "DropdownMenuSubContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "dropdown-menu-sub-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "DropdownMenuSubTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "DropdownMenuTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/dropdown-menu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/empty-state.tsx",
+      "dataSlots": [
+        "empty-state"
+      ],
+      "keyProps": [
+        "icon",
+        "title",
+        "description",
+        "primaryAction",
+        "secondaryAction",
+        "className"
+      ]
+    },
+    {
+      "name": "ErrorBoundary",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ErrorBoundary.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "title",
+        "fallback",
+        "onError"
+      ]
+    },
+    {
+      "name": "FileChip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/file-dropzone.tsx",
+      "dataSlots": [
+        "chip"
+      ],
+      "keyProps": [
+        "item",
+        "disabled",
+        "onRetry",
+        "onRemove",
+        "testId",
+        "className"
+      ]
+    },
+    {
+      "name": "FileDropzone",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/file-dropzone.tsx",
+      "dataSlots": [
+        "file-dropzone"
+      ],
+      "keyProps": [
+        "id",
+        "onFilesSelected",
+        "accept",
+        "multiple",
+        "maxFiles",
+        "maxBytesLabel",
+        "promptLabel",
+        "disabled",
+        "invalid",
+        "files",
+        "onRetryFile",
+        "onRemoveFile",
+        "className"
+      ]
+    },
+    {
+      "name": "FilterChip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/chip.tsx",
+      "dataSlots": [
+        "chip"
+      ],
+      "keyProps": [
+        "selected",
+        "onSelectedChange",
+        "size",
+        "count",
+        "leadingIcon",
+        "showCheck"
+      ]
+    },
+    {
+      "name": "FormField",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/form-field.tsx",
+      "dataSlots": [
+        "form-field"
+      ],
+      "keyProps": [
+        "label",
+        "htmlFor",
+        "required",
+        "hint",
+        "error",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "IconButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/icon-button.tsx",
+      "dataSlots": [
+        "icon-button"
+      ],
+      "keyProps": [
+        "ariaLabel",
+        "tooltip",
+        "loading",
+        "active",
+        "pressed",
+        "touchTarget"
+      ]
+    },
+    {
+      "name": "Input",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/input.tsx",
+      "dataSlots": [
+        "input",
+        "input-inner",
+        "input-shell"
+      ],
+      "keyProps": [
+        "inputSize",
+        "shape",
+        "invalid",
+        "leadingIcon",
+        "trailingAddon"
+      ]
+    },
+    {
+      "name": "InputChip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/chip.tsx",
+      "dataSlots": [
+        "chip"
+      ],
+      "keyProps": [
+        "label",
+        "leadingIcon",
+        "onRemove",
+        "removeAriaLabel",
+        "disabled",
+        "className"
+      ]
+    },
+    {
+      "name": "KeyValueList",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/key-value-list.tsx",
+      "dataSlots": [
+        "key-value-list"
+      ],
+      "keyProps": [
+        "items",
+        "columns",
+        "className"
+      ]
+    },
+    {
+      "name": "KpiRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/stat-card.tsx",
+      "dataSlots": [
+        "kpi-row"
+      ],
+      "keyProps": [
+        "children",
+        "className"
+      ]
+    },
+    {
+      "name": "Label",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/label.tsx",
+      "dataSlots": [
+        "label"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "Loader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/spinner.tsx",
+      "dataSlots": [
+        "spinner"
+      ],
+      "keyProps": [
+        "size",
+        "variant",
+        "label",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "LoadOlderButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/pagination.tsx",
+      "dataSlots": [
+        "pagination-load-older"
+      ],
+      "keyProps": [
+        "loading",
+        "onClick",
+        "label",
+        "loadingLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "MobileBottomNav",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/mobile-bottom-nav.tsx",
+      "dataSlots": [
+        "mobile-bottom-nav",
+        "mobile-nav-item"
+      ],
+      "keyProps": [
+        "items",
+        "activeId",
+        "onSelect",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "MultiSelect",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/multi-select.tsx",
+      "dataSlots": [
+        "input-inner",
+        "menu-item",
+        "multiselect",
+        "multiselect-tag",
+        "multiselect-tag-remove"
+      ],
+      "keyProps": [
+        "id",
+        "options",
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "creatable",
+        "onCreateOption",
+        "placeholder",
+        "ariaLabel",
+        "emptyText",
+        "disabled",
+        "invalid",
+        "maxSelected",
+        "portalContainer",
+        "className"
+      ]
+    },
+    {
+      "name": "NavRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/nav-row.tsx",
+      "dataSlots": [
+        "nav-row"
+      ],
+      "keyProps": [
+        "active",
+        "current",
+        "ariaCurrent",
+        "leading",
+        "trailing",
+        "density"
+      ]
+    },
+    {
+      "name": "OtpSignInView",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/OtpSignInView.tsx",
+      "dataSlots": [
+        "otp-sign-in"
+      ],
+      "keyProps": [
+        "brand",
+        "brandIcon",
+        "cardTitle",
+        "footerLabel",
+        "footerExtra",
+        "emailLabel",
+        "emailPlaceholder",
+        "requestSubmitLabel",
+        "verifySubmitLabel",
+        "codeSentHint",
+        "notice",
+        "onRequestCode",
+        "onVerifyCode"
+      ]
+    },
+    {
+      "name": "PageHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/shells/PageHeader.tsx",
+      "dataSlots": [
+        "page-header"
+      ],
+      "keyProps": [
+        "title",
+        "description",
+        "badge",
+        "breadcrumbs",
+        "actions",
+        "tabs",
+        "bordered",
+        "className"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/pagination.tsx",
+      "dataSlots": [
+        "pagination",
+        "pagination-button"
+      ],
+      "keyProps": [
+        "page",
+        "totalPages",
+        "onPageChange",
+        "ariaLabel",
+        "previousLabel",
+        "nextLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "PairedThemeMenuItems",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ThemeMenu.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "value",
+        "onValueChange",
+        "label",
+        "optionTestIdPrefix"
+      ]
+    },
+    {
+      "name": "Popover",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/popover.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "PopoverAnchor",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/popover.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild",
+        "virtualRef"
+      ]
+    },
+    {
+      "name": "PopoverClose",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/popover.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "PopoverContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/popover.tsx",
+      "dataSlots": [
+        "popover-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "PopoverTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/popover.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "ProgressBar",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/progress.tsx",
+      "dataSlots": [
+        "progress",
+        "progress-indicator"
+      ],
+      "keyProps": [
+        "value",
+        "indeterminate",
+        "label",
+        "showValue"
+      ]
+    },
+    {
+      "name": "RadioCard",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/radio-group.tsx",
+      "dataSlots": [
+        "radio-card",
+        "radio-indicator"
+      ],
+      "keyProps": [
+        "value",
+        "title",
+        "description",
+        "badge",
+        "disabled",
+        "className",
+        "data-testid"
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/radio-group.tsx",
+      "dataSlots": [
+        "radio-group"
+      ],
+      "keyProps": [
+        "className",
+        "id",
+        "required"
+      ]
+    },
+    {
+      "name": "RadioGroupItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/radio-group.tsx",
+      "dataSlots": [
+        "radio-indicator",
+        "radio-item"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "ScrollArea",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/scroll-area.tsx",
+      "dataSlots": [
+        "scroll-area"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "SearchInput",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/search-input.tsx",
+      "dataSlots": [
+        "field-shell",
+        "search-input"
+      ],
+      "keyProps": [
+        "value",
+        "onValueChange",
+        "shortcutHint",
+        "shape",
+        "inputSize",
+        "clearAriaLabel"
+      ]
+    },
+    {
+      "name": "SecretInput",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/secret-input.tsx",
+      "dataSlots": [
+        "field-shell",
+        "secret-input"
+      ],
+      "keyProps": [
+        "copyable",
+        "invalid",
+        "showAriaLabel",
+        "hideAriaLabel",
+        "copyAriaLabel"
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/segmented-control.tsx",
+      "dataSlots": [
+        "segmented-control",
+        "segmented-item"
+      ],
+      "keyProps": [
+        "value",
+        "onValueChange",
+        "options",
+        "size",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Select",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "SelectContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [
+        "select-content"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "SelectGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "SelectItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [
+        "menu-item"
+      ],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "SelectLabel",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [
+        "select-label"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SelectSeparator",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [
+        "select-separator"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SelectTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [
+        "select-trigger"
+      ],
+      "keyProps": [
+        "className",
+        "children",
+        "id"
+      ]
+    },
+    {
+      "name": "SelectValue",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/select.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "placeholder",
+        "asChild"
+      ]
+    },
+    {
+      "name": "Separator",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/separator.tsx",
+      "dataSlots": [
+        "separator"
+      ],
+      "keyProps": [
+        "className",
+        "orientation",
+        "decorative"
+      ]
+    },
+    {
+      "name": "SettingsSection",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/shells/SettingsSection.tsx",
+      "dataSlots": [
+        "settings-section"
+      ],
+      "keyProps": [
+        "id",
+        "title",
+        "description",
+        "badge",
+        "actions",
+        "footer",
+        "layout",
+        "tone",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ShadcnButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/button.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "variant",
+        "size",
+        "active",
+        "asChild",
+        "loading",
+        "leadingIcon",
+        "trailingIcon"
+      ]
+    },
+    {
+      "name": "ShadcnCard",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/card.tsx",
+      "dataSlots": [
+        "card"
+      ],
+      "keyProps": [
+        "className",
+        "variant"
+      ]
+    },
+    {
+      "name": "Sheet",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "SheetClose",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "SheetContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [
+        "sheet-content"
+      ],
+      "keyProps": [
+        "side",
+        "hideClose",
+        "closeLabel",
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "SheetDescription",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [
+        "sheet-description"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SheetHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [
+        "sheet-header"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SheetOverlay",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [
+        "sheet-overlay"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SheetPortal",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "container",
+        "forceMount"
+      ]
+    },
+    {
+      "name": "SheetTitle",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [
+        "sheet-title"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SheetTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sheet.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-content"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarFooter",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-footer"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarGroup",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-group"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarGroupLabel",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-group-label"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-header"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarInset",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-inset"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarMenu",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-menu"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarMenuButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-menu-button"
+      ],
+      "keyProps": [
+        "isActive"
+      ]
+    },
+    {
+      "name": "SidebarMenuItem",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-menu-item"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SidebarProvider",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-provider"
+      ],
+      "keyProps": [
+        "defaultOpen",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "SidebarTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/sidebar.tsx",
+      "dataSlots": [
+        "sidebar-trigger"
+      ],
+      "keyProps": [
+        "className",
+        "onClick"
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/skeleton.tsx",
+      "dataSlots": [
+        "skeleton"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SkeletonAvatarRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/skeleton.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SkeletonCard",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/skeleton.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "SkeletonTableRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/skeleton.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "columns"
+      ]
+    },
+    {
+      "name": "SkeletonText",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/skeleton.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "lines",
+        "className"
+      ]
+    },
+    {
+      "name": "Slider",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/slider.tsx",
+      "dataSlots": [
+        "slider",
+        "slider-field",
+        "slider-range",
+        "slider-thumb",
+        "slider-track"
+      ],
+      "keyProps": [
+        "label",
+        "formatValue",
+        "thumbAriaLabel",
+        "thumbAriaLabels",
+        "rootClassName"
+      ]
+    },
+    {
+      "name": "Spinner",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/spinner.tsx",
+      "dataSlots": [
+        "spinner"
+      ],
+      "keyProps": [
+        "size",
+        "variant",
+        "label",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "SplitButton",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/split-button.tsx",
+      "dataSlots": [
+        "button",
+        "split-button"
+      ],
+      "keyProps": [
+        "label",
+        "leadingIcon",
+        "onClick",
+        "actions",
+        "variant",
+        "size",
+        "disabled",
+        "menuAriaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "SplitShell",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/shells/SplitShell.tsx",
+      "dataSlots": [
+        "split-shell",
+        "split-shell-aside",
+        "split-shell-primary",
+        "split-shell-secondary"
+      ],
+      "keyProps": [
+        "primary",
+        "secondary",
+        "aside",
+        "ratio",
+        "primaryLabel",
+        "secondaryLabel",
+        "asideLabel",
+        "bordered",
+        "className"
+      ]
+    },
+    {
+      "name": "Stack",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/layout.tsx",
+      "dataSlots": [
+        "stack"
+      ],
+      "keyProps": [
+        "as",
+        "direction",
+        "gap",
+        "align",
+        "justify",
+        "wrap"
+      ]
+    },
+    {
+      "name": "StatCard",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/stat-card.tsx",
+      "dataSlots": [
+        "stat-card"
+      ],
+      "keyProps": [
+        "label",
+        "value",
+        "locale",
+        "delta",
+        "deltaTone",
+        "icon",
+        "sparkline",
+        "sparklineColor",
+        "className"
+      ]
+    },
+    {
+      "name": "StatusDot",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/status-dot.tsx",
+      "dataSlots": [
+        "status-dot"
+      ],
+      "keyProps": [
+        "tone",
+        "label",
+        "pulse",
+        "className"
+      ]
+    },
+    {
+      "name": "Stepper",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/stepper.tsx",
+      "dataSlots": [
+        "stepper",
+        "stepper-item",
+        "stepper-trigger"
+      ],
+      "keyProps": [
+        "steps",
+        "activeStep",
+        "orientation",
+        "onStepChange",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "SuggestionChip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/chip.tsx",
+      "dataSlots": [
+        "chip"
+      ],
+      "keyProps": [
+        "size",
+        "leadingIcon"
+      ]
+    },
+    {
+      "name": "Surface",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/surface.tsx",
+      "dataSlots": [
+        "surface"
+      ],
+      "keyProps": [
+        "as",
+        "tone",
+        "radius",
+        "padding",
+        "bordered"
+      ]
+    },
+    {
+      "name": "Switch",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/switch.tsx",
+      "dataSlots": [
+        "switch",
+        "switch-thumb"
+      ],
+      "keyProps": [
+        "size",
+        "label",
+        "description"
+      ]
+    },
+    {
+      "name": "Table",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table",
+        "table-scroll"
+      ],
+      "keyProps": [
+        "scrollLabel",
+        "wrapperClassName",
+        "wrapperProps"
+      ]
+    },
+    {
+      "name": "TableBody",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-body"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TableCaption",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-caption"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TableCell",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-cell"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TableHead",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-head"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TableHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-header"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TableRow",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/table.tsx",
+      "dataSlots": [
+        "table-row"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tabs.tsx",
+      "dataSlots": [
+        "tabs"
+      ],
+      "keyProps": [
+        "variant"
+      ]
+    },
+    {
+      "name": "TabsContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tabs.tsx",
+      "dataSlots": [
+        "tabs-content"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "TabsList",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tabs.tsx",
+      "dataSlots": [
+        "tabs-list"
+      ],
+      "keyProps": [
+        "variant"
+      ]
+    },
+    {
+      "name": "TabsTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tabs.tsx",
+      "dataSlots": [
+        "tab"
+      ],
+      "keyProps": [
+        "variant"
+      ]
+    },
+    {
+      "name": "TabulaPortalScope",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/provider/TabulaProvider.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "anchorRef",
+        "children"
+      ]
+    },
+    {
+      "name": "TabulaProvider",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/provider/TabulaProvider.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "theme",
+        "appearance",
+        "density",
+        "dir",
+        "storagePrefix",
+        "storage",
+        "rootEl",
+        "portalContainer",
+        "urlBase",
+        "displayProfile",
+        "mermaidRenderer",
+        "messages",
+        "children"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/textarea.tsx",
+      "dataSlots": [
+        "textarea"
+      ],
+      "keyProps": [
+        "autoResize",
+        "maxRows",
+        "invalid",
+        "showCount"
+      ]
+    },
+    {
+      "name": "Toaster",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/toast.tsx",
+      "dataSlots": [
+        "toast-action",
+        "toast-close"
+      ],
+      "keyProps": []
+    },
+    {
+      "name": "Tooltip",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tooltip.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "TooltipContent",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tooltip.tsx",
+      "dataSlots": [
+        "tooltip"
+      ],
+      "keyProps": [
+        "portalContainer"
+      ]
+    },
+    {
+      "name": "TooltipProvider",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tooltip.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children"
+      ]
+    },
+    {
+      "name": "TooltipTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/tooltip.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "asChild"
+      ]
+    },
+    {
+      "name": "TopHeader",
+      "package": "@tabula-ui/react",
+      "subpath": ".",
+      "category": "core",
+      "source": "packages/react/src/components/ui/top-header.tsx",
+      "dataSlots": [
+        "top-header"
+      ],
+      "keyProps": [
+        "leading",
+        "title",
+        "subtitle",
+        "trailing",
+        "scrolled",
+        "sticky",
+        "className"
+      ]
+    },
+    {
+      "name": "Agent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/agent.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "name",
+        "role",
+        "model",
+        "status",
+        "statusLabel",
+        "tools",
+        "instructions",
+        "className"
+      ]
+    },
+    {
+      "name": "AgentTrace",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/TerminalInk.tsx",
+      "dataSlots": [
+        "terminal-ink"
+      ],
+      "keyProps": [
+        "plan",
+        "activity",
+        "reasoning",
+        "title",
+        "active",
+        "defaultOpen",
+        "onStop",
+        "stopping",
+        "maxLines"
+      ]
+    },
+    {
+      "name": "AIImage",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/ai-image.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "src",
+        "alt",
+        "prompt",
+        "model",
+        "aspectLabel",
+        "onRegenerate",
+        "onDownload",
+        "className"
+      ]
+    },
+    {
+      "name": "ApprovalCard",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/approval-card.tsx",
+      "dataSlots": [
+        "approval-card"
+      ],
+      "keyProps": [
+        "id",
+        "approval",
+        "onDecide",
+        "nowProvider",
+        "approveLabel",
+        "denyLabel",
+        "detailsLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Artifact",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/artifact.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "subtitle",
+        "icon",
+        "copyValue",
+        "onDownload",
+        "onClose",
+        "children",
+        "className"
+      ]
+    },
+    {
+      "name": "Attachments",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/attachments.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "items",
+        "onRemove",
+        "onRetry",
+        "chipTestId",
+        "className"
+      ]
+    },
+    {
+      "name": "ChainOfThought",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/chain-of-thought.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "steps",
+        "defaultOpen",
+        "className"
+      ]
+    },
+    {
+      "name": "Checkpoint",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/checkpoint.tsx",
+      "dataSlots": [
+        "checkpoint"
+      ],
+      "keyProps": [
+        "label",
+        "timestamp",
+        "restored",
+        "onRestore",
+        "className"
+      ]
+    },
+    {
+      "name": "CodeBlock",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/code-block.tsx",
+      "dataSlots": [
+        "code-block",
+        "toolbar"
+      ],
+      "keyProps": [
+        "code",
+        "language",
+        "filename",
+        "showLineNumbers",
+        "maxLines"
+      ]
+    },
+    {
+      "name": "Commit",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/commit.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "sha",
+        "message",
+        "author",
+        "timestamp",
+        "files",
+        "defaultOpen",
+        "className"
+      ]
+    },
+    {
+      "name": "ComposerOptionMenu",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/composer-option-menu.tsx",
+      "dataSlots": [
+        "composer-menu-footer"
+      ],
+      "keyProps": [
+        "open",
+        "onOpenChange",
+        "title",
+        "items",
+        "selectedValue",
+        "onSelect",
+        "align",
+        "side",
+        "anchorToComposer",
+        "footer",
+        "portalContainer",
+        "renderTrigger"
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/approval-card.tsx",
+      "dataSlots": [
+        "approval-card"
+      ],
+      "keyProps": [
+        "id",
+        "approval",
+        "onDecide",
+        "nowProvider",
+        "approveLabel",
+        "denyLabel",
+        "detailsLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Context",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/context.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "usedTokens",
+        "maxTokens",
+        "inputTokens",
+        "outputTokens",
+        "cachedTokens",
+        "reasoningTokens",
+        "costLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "Conversation",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/conversation.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "scrollRef"
+      ]
+    },
+    {
+      "name": "ConversationContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/conversation.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "ConversationScrollButton",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/conversation.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "visible",
+        "onClick",
+        "label"
+      ]
+    },
+    {
+      "name": "FileTree",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/file-tree.tsx",
+      "dataSlots": [
+        "tree-item",
+        "tree-item-row"
+      ],
+      "keyProps": [
+        "nodes",
+        "selectedPath",
+        "defaultExpanded",
+        "onSelect",
+        "className"
+      ]
+    },
+    {
+      "name": "FlagshipComposer",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/flagship-composer.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "value",
+        "onChange",
+        "onSubmit",
+        "placeholder",
+        "isSteering",
+        "sending",
+        "disabled",
+        "canSend",
+        "rows",
+        "enterAction",
+        "files",
+        "onAttachFiles",
+        "onRetryFile",
+        "onRemoveFile",
+        "accept",
+        "promptHelpers",
+        "modelLabel",
+        "modelValue",
+        "modelOptions",
+        "onSelectModel"
+      ]
+    },
+    {
+      "name": "InlineCitation",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/inline-citation.tsx",
+      "dataSlots": [
+        "citation-link"
+      ],
+      "keyProps": [
+        "sources",
+        "label",
+        "className"
+      ]
+    },
+    {
+      "name": "InlineCodeCopy",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/code-block.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "code"
+      ]
+    },
+    {
+      "name": "MarkdownEditor",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ui/markdown-editor.tsx",
+      "dataSlots": [
+        "textarea-inner"
+      ],
+      "keyProps": [
+        "value",
+        "onChange",
+        "mode",
+        "defaultMode",
+        "onModeChange",
+        "placeholder",
+        "ariaLabel",
+        "className"
+      ]
+    },
+    {
+      "name": "MarkdownView",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/MarkdownView.tsx",
+      "dataSlots": [
+        "code-scroll",
+        "markdown-view"
+      ],
+      "keyProps": [
+        "source",
+        "mermaidRenderer",
+        "mermaidSvgOverrides",
+        "urlBase",
+        "idPrefix",
+        "proseVariant",
+        "lang",
+        "className"
+      ]
+    },
+    {
+      "name": "Message",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "from"
+      ]
+    },
+    {
+      "name": "MessageAction",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "ariaLabel",
+        "aria-label"
+      ]
+    },
+    {
+      "name": "MessageActions",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "MessageAvatar",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "label",
+        "className"
+      ]
+    },
+    {
+      "name": "MessageBranch",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message-branch.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "branches",
+        "index",
+        "defaultIndex",
+        "onIndexChange",
+        "className"
+      ]
+    },
+    {
+      "name": "MessageContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/message.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "from"
+      ]
+    },
+    {
+      "name": "ModelSelector",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/model-selector.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "models",
+        "value",
+        "onValueChange",
+        "className"
+      ]
+    },
+    {
+      "name": "Plan",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/plan.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "tone",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "PlanStep",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/plan.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "step",
+        "status",
+        "tone"
+      ]
+    },
+    {
+      "name": "PromptInput",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "dragging"
+      ]
+    },
+    {
+      "name": "PromptInputModelSelect",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "label",
+        "value",
+        "options",
+        "onSelect",
+        "ariaLabel",
+        "open",
+        "onOpenChange",
+        "disabled",
+        "anchorToComposer"
+      ]
+    },
+    {
+      "name": "PromptInputSubmit",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "disabled",
+        "sending",
+        "isSteering",
+        "onClick"
+      ]
+    },
+    {
+      "name": "PromptInputTextarea",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [
+        "composer-textarea"
+      ],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "PromptInputToolbar",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "PromptInputTools",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/prompt-input.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className"
+      ]
+    },
+    {
+      "name": "Question",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/question-card.tsx",
+      "dataSlots": [
+        "question-card"
+      ],
+      "keyProps": [
+        "question",
+        "onSubmit"
+      ]
+    },
+    {
+      "name": "QuestionCard",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/question-card.tsx",
+      "dataSlots": [
+        "question-card"
+      ],
+      "keyProps": [
+        "question",
+        "onSubmit"
+      ]
+    },
+    {
+      "name": "Queue",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/queue.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "items",
+        "onRemove",
+        "className"
+      ]
+    },
+    {
+      "name": "Reasoning",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/reasoning.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "defaultOpen",
+        "open",
+        "onOpenChange",
+        "tone",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ReasoningContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/reasoning.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ReasoningTrigger",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/reasoning.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "className"
+      ]
+    },
+    {
+      "name": "Sandbox",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/sandbox.tsx",
+      "dataSlots": [
+        "code-scroll"
+      ],
+      "keyProps": [
+        "title",
+        "language",
+        "code",
+        "output",
+        "status",
+        "tab",
+        "defaultTab",
+        "onTabChange",
+        "defaultOpen",
+        "onRun",
+        "className"
+      ]
+    },
+    {
+      "name": "Shimmer",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/shimmer.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "children",
+        "as",
+        "className"
+      ]
+    },
+    {
+      "name": "Sources",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/sources.tsx",
+      "dataSlots": [
+        "source-link"
+      ],
+      "keyProps": [
+        "sources",
+        "defaultOpen",
+        "className"
+      ]
+    },
+    {
+      "name": "StackTrace",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/stack-trace.tsx",
+      "dataSlots": [
+        "stack-trace"
+      ],
+      "keyProps": [
+        "errorType",
+        "message",
+        "frames",
+        "maxFrames",
+        "showInternal",
+        "defaultShowInternal",
+        "onShowInternalChange",
+        "defaultOpen",
+        "className"
+      ]
+    },
+    {
+      "name": "Subagent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/agent.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "name",
+        "role",
+        "model",
+        "status",
+        "statusLabel",
+        "tools",
+        "instructions",
+        "className"
+      ]
+    },
+    {
+      "name": "Suggestion",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/suggestion.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "suggestion",
+        "icon",
+        "onClick",
+        "disabled",
+        "className"
+      ]
+    },
+    {
+      "name": "Suggestions",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/suggestion.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "items",
+        "onSelect",
+        "className"
+      ]
+    },
+    {
+      "name": "TagChip",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tag-chip.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "tag",
+        "count",
+        "selected",
+        "onClick",
+        "className"
+      ]
+    },
+    {
+      "name": "Task",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/task.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "title",
+        "status",
+        "items",
+        "defaultOpen",
+        "onSelectFile",
+        "className"
+      ]
+    },
+    {
+      "name": "Terminal",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/terminal.tsx",
+      "dataSlots": [
+        "terminal",
+        "toolbar"
+      ],
+      "keyProps": [
+        "title",
+        "lines",
+        "maxLines",
+        "streaming",
+        "onClear",
+        "className"
+      ]
+    },
+    {
+      "name": "TerminalInk",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/TerminalInk.tsx",
+      "dataSlots": [
+        "terminal-ink"
+      ],
+      "keyProps": [
+        "plan",
+        "activity",
+        "reasoning",
+        "title",
+        "active",
+        "defaultOpen",
+        "onStop",
+        "stopping",
+        "maxLines"
+      ]
+    },
+    {
+      "name": "TestResults",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/test-results.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "suiteName",
+        "cases",
+        "defaultOpen",
+        "className"
+      ]
+    },
+    {
+      "name": "Tool",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tool.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "defaultOpen",
+        "tone",
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ToolContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tool.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "className",
+        "children"
+      ]
+    },
+    {
+      "name": "ToolHeader",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tool.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "name",
+        "status",
+        "summary"
+      ]
+    },
+    {
+      "name": "ToolInput",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tool.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "input"
+      ]
+    },
+    {
+      "name": "ToolOutput",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/tool.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "output",
+        "error"
+      ]
+    },
+    {
+      "name": "WebPreview",
+      "package": "@tabula-ui/react",
+      "subpath": "./ai",
+      "category": "ai",
+      "source": "packages/react/src/components/ai/web-preview.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "url",
+        "title",
+        "logs",
+        "children",
+        "className"
+      ]
+    },
+    {
+      "name": "ChartContainer",
+      "package": "@tabula-ui/react",
+      "subpath": "./charts",
+      "category": "charts",
+      "source": "packages/react/src/components/ui/chart.tsx",
+      "dataSlots": [
+        "chart"
+      ],
+      "keyProps": [
+        "config",
+        "children"
+      ]
+    },
+    {
+      "name": "ChartLegend",
+      "package": "@tabula-ui/react",
+      "subpath": "./charts",
+      "category": "charts",
+      "source": "packages/react/src/components/ui/chart.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "onClick",
+        "onMouseEnter",
+        "onMouseLeave",
+        "formatter",
+        "labelStyle",
+        "iconSize",
+        "iconType",
+        "align",
+        "inactiveColor",
+        "content",
+        "layout",
+        "wrapperStyle",
+        "width",
+        "height",
+        "payloadUniqBy",
+        "onBBoxUpdate",
+        "portal",
+        "itemSorter",
+        "verticalAlign",
+        "position"
+      ]
+    },
+    {
+      "name": "ChartLegendContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./charts",
+      "category": "charts",
+      "source": "packages/react/src/components/ui/chart.tsx",
+      "dataSlots": [
+        "chart-legend-content"
+      ],
+      "keyProps": [
+        "payload",
+        "className"
+      ]
+    },
+    {
+      "name": "ChartTooltip",
+      "package": "@tabula-ui/react",
+      "subpath": "./charts",
+      "category": "charts",
+      "source": "packages/react/src/components/ui/chart.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "separator",
+        "wrapperClassName",
+        "labelClassName",
+        "formatter",
+        "contentStyle",
+        "itemStyle",
+        "labelStyle",
+        "labelFormatter",
+        "itemSorter",
+        "active",
+        "allowEscapeViewBox",
+        "animationDuration",
+        "animationEasing",
+        "axisId",
+        "content",
+        "cursor",
+        "defaultIndex",
+        "filterNull",
+        "includeHidden",
+        "isAnimationActive"
+      ]
+    },
+    {
+      "name": "ChartTooltipContent",
+      "package": "@tabula-ui/react",
+      "subpath": "./charts",
+      "category": "charts",
+      "source": "packages/react/src/components/ui/chart.tsx",
+      "dataSlots": [
+        "chart-tooltip-content"
+      ],
+      "keyProps": [
+        "active",
+        "payload",
+        "label",
+        "hideLabel",
+        "indicator",
+        "valueFormatter",
+        "className"
+      ]
+    },
+    {
+      "name": "ComponentSpec",
+      "package": "@tabula-ui/react",
+      "subpath": "./gallery",
+      "category": "gallery",
+      "source": "packages/react/src/gallery/Specimen.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "id",
+        "title",
+        "status",
+        "description",
+        "importSnippet",
+        "actions",
+        "children",
+        "className"
+      ]
+    },
+    {
+      "name": "UiGalleryPage",
+      "package": "@tabula-ui/react",
+      "subpath": "./gallery",
+      "category": "gallery",
+      "source": "packages/react/src/gallery/UiGalleryPage.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "chartsSection"
+      ]
+    },
+    {
+      "name": "ChartsSection",
+      "package": "@tabula-ui/react",
+      "subpath": "./gallery-charts",
+      "category": "gallery",
+      "source": "packages/react/src/gallery/sections/ChartsSection.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "showItem"
+      ]
+    },
+    {
+      "name": "AudioPlayer",
+      "package": "@tabula-ui/react",
+      "subpath": "./media",
+      "category": "media",
+      "source": "packages/react/src/components/ai/audio-player.tsx",
+      "dataSlots": [
+        "slider"
+      ],
+      "keyProps": [
+        "title",
+        "subtitle",
+        "src",
+        "durationSec",
+        "initialTimeSec",
+        "bars",
+        "className"
+      ]
+    },
+    {
+      "name": "VideoPlayer",
+      "package": "@tabula-ui/react",
+      "subpath": "./media",
+      "category": "media",
+      "source": "packages/react/src/components/ai/video-player.tsx",
+      "dataSlots": [
+        "slider",
+        "video-player"
+      ],
+      "keyProps": [
+        "title",
+        "src",
+        "poster",
+        "durationSec",
+        "initialTimeSec",
+        "captions",
+        "className"
+      ]
+    },
+    {
+      "name": "WorkflowCanvas",
+      "package": "@tabula-ui/react",
+      "subpath": "./media",
+      "category": "media",
+      "source": "packages/react/src/components/ai/workflow-canvas.tsx",
+      "dataSlots": [],
+      "keyProps": [
+        "nodes",
+        "edges",
+        "selectedId",
+        "defaultSelectedId",
+        "onSelectNode",
+        "zoom",
+        "defaultZoom",
+        "onZoomChange",
+        "className"
+      ]
+    },
+    {
+      "name": "MermaidBlock",
+      "package": "@tabula-ui/react",
+      "subpath": "./mermaid",
+      "category": "mermaid",
+      "source": "packages/react/src/components/MermaidDiagram.tsx",
+      "dataSlots": [
+        "mermaid-diagram",
+        "toolbar"
+      ],
+      "keyProps": [
+        "source",
+        "preRenderedSvg",
+        "sketchRenderer",
+        "look",
+        "title"
+      ]
+    },
+    {
+      "name": "MermaidDiagram",
+      "package": "@tabula-ui/react",
+      "subpath": "./mermaid",
+      "category": "mermaid",
+      "source": "packages/react/src/components/MermaidDiagram.tsx",
+      "dataSlots": [
+        "mermaid-diagram",
+        "toolbar"
+      ],
+      "keyProps": [
+        "source",
+        "preRenderedSvg",
+        "sketchRenderer",
+        "look",
+        "title"
+      ]
+    },
+    {
+      "name": "DisplayProfileStudio",
+      "package": "@tabula-ui/react",
+      "subpath": "./studio",
+      "category": "studio",
+      "source": "packages/react/src/components/DisplayProfileStudio.tsx",
+      "dataSlots": [
+        "code-scroll",
+        "display-profile-studio"
+      ],
+      "keyProps": [
+        "initialProfile",
+        "onChange",
+        "storage",
+        "storageKey",
+        "rootEl"
+      ]
+    }
+  ]
+}

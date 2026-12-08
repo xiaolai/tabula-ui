@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.tabula-ui.dev/display-profile.v1.json",
+  "title": "Tabula UI Display Profile v1 (per-device local override)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema"],
+  "properties": {
+    "schema": { "const": "tabula-display-profile.v1" },
+    "name": { "type": "string", "maxLength": 64 },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": ["follow_account", "platform_dynamic", "custom"],
+          "default": "follow_account"
+        },
+        "appearance": {
+          "enum": ["account", "system", "light", "dark"],
+          "default": "account"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seed": { "$ref": "#/$defs/opaque" },
+            "ground": { "enum": ["paper", "amoled_ink", "sepia", "custom"] },
+            "light": { "$ref": "#/$defs/overrides" },
+            "dark": { "$ref": "#/$defs/overrides" }
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontScale": {
+          "type": "number",
+          "minimum": 0.85,
+          "maximum": 1.60,
+          "multipleOf": 0.05,
+          "default": 1.0
+        },
+        "codeScale": {
+          "type": "number",
+          "minimum": 0.85,
+          "maximum": 1.15,
+          "multipleOf": 0.01,
+          "default": 0.90
+        },
+        "proseMeasure": {
+          "enum": ["compact", "editorial", "full"],
+          "default": "editorial"
+        },
+        "cjkLineHeight": {
+          "enum": ["auto", "1.625", "1.75"],
+          "default": "auto"
+        }
+      }
+    },
+    "density": {
+      "enum": ["compact", "balanced", "comfortable"],
+      "default": "balanced"
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paneMode": { "enum": ["auto", "single", "dual"], "default": "auto" },
+        "splitRatio": {
+          "type": "number",
+          "minimum": 0.32,
+          "maximum": 0.50,
+          "default": 0.40
+        },
+        "navigation": { "enum": ["auto", "bar", "rail", "none"], "default": "auto" },
+        "coverMode": {
+          "enum": ["auto", "compact_chat", "voice_first"],
+          "default": "auto"
+        },
+        "workbenchPlacement": {
+          "enum": ["auto", "sheet", "side", "lower_deck"],
+          "default": "auto"
+        }
+      }
+    },
+    "composer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enterAction": { "enum": ["auto", "send", "newline"], "default": "auto" },
+        "showModelPill": { "type": "boolean", "default": true },
+        "voicePrimary": { "type": "boolean", "default": false }
+      }
+    },
+    "motion": {
+      "enum": ["system", "expressive", "standard", "reduced"],
+      "default": "system"
+    }
+  },
+  "$defs": {
+    "opaque": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "overrides": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "enum": [
+          "background",
+          "foreground",
+          "surface",
+          "surface-subtle",
+          "surface-elevated",
+          "surface-code",
+          "card",
+          "card-foreground",
+          "popover",
+          "popover-foreground",
+          "composer",
+          "field-bg",
+          "secondary",
+          "secondary-foreground",
+          "muted",
+          "muted-foreground",
+          "field",
+          "input",
+          "ring",
+          "primary",
+          "primary-foreground",
+          "primary-busy",
+          "link-fg",
+          "link-hover-fg",
+          "accent",
+          "accent-foreground",
+          "destructive",
+          "destructive-fill",
+          "destructive-foreground",
+          "danger-fg",
+          "danger-soft",
+          "ok",
+          "ok-soft",
+          "warn",
+          "warn-soft",
+          "info",
+          "info-soft",
+          "badge-ok-fg",
+          "badge-ok-bg",
+          "badge-warn-fg",
+          "badge-warn-bg",
+          "badge-danger-fg",
+          "badge-danger-bg",
+          "badge-info-fg",
+          "badge-info-bg",
+          "switch-track-off",
+          "switch-track-on",
+          "switch-thumb",
+          "disabled-foreground",
+          "chart-1",
+          "chart-2",
+          "chart-3",
+          "chart-4",
+          "chart-5",
+          "sidebar",
+          "sidebar-foreground",
+          "sidebar-primary",
+          "sidebar-primary-foreground",
+          "sidebar-accent",
+          "sidebar-accent-foreground",
+          "sidebar-ring"
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/opaque" }
+    }
+  }
+}

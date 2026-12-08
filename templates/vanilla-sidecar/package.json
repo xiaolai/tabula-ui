@@ -1,0 +1,12 @@
+{
+  "name": "@tabula-ui/template-vanilla-sidecar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tabula-ui/tokens": "^1.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('index.html')) process.exit(1); })\""
+  }
+}

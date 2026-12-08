@@ -1,0 +1,876 @@
+{
+  "schema": "tabula-contrast-pairs.v1",
+  "groups": {
+    "textPairs": {
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "pairs": [
+        {
+          "on": "foreground",
+          "ground": "background"
+        },
+        {
+          "on": "foreground",
+          "ground": "surface"
+        },
+        {
+          "on": "foreground",
+          "ground": "card"
+        },
+        {
+          "on": "foreground",
+          "ground": "popover"
+        },
+        {
+          "on": "foreground",
+          "ground": "composer"
+        },
+        {
+          "on": "foreground",
+          "ground": "muted"
+        },
+        {
+          "on": "foreground",
+          "ground": "accent"
+        },
+        {
+          "on": "card-foreground",
+          "ground": "card"
+        },
+        {
+          "on": "popover-foreground",
+          "ground": "popover"
+        },
+        {
+          "on": "secondary-foreground",
+          "ground": "secondary"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "background"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "surface"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "card"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "popover"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "composer"
+        },
+        {
+          "on": "muted-foreground",
+          "ground": "muted"
+        },
+        {
+          "on": "accent-foreground",
+          "ground": "background"
+        },
+        {
+          "on": "accent-foreground",
+          "ground": "surface"
+        },
+        {
+          "on": "accent-foreground",
+          "ground": "card"
+        },
+        {
+          "on": "accent-foreground",
+          "ground": "accent"
+        },
+        {
+          "on": "primary-foreground",
+          "ground": "primary"
+        },
+        {
+          "on": "primary-foreground",
+          "ground": "primary-busy"
+        },
+        {
+          "on": "destructive-foreground",
+          "ground": "destructive-fill"
+        },
+        {
+          "on": "btn-secondary-fg",
+          "ground": "btn-secondary-bg"
+        },
+        {
+          "on": "btn-secondary-fg",
+          "ground": "btn-secondary-hover"
+        },
+        {
+          "on": "tooltip-fg",
+          "ground": "tooltip-bg"
+        },
+        {
+          "on": "sidebar-foreground",
+          "ground": "sidebar"
+        },
+        {
+          "on": "sidebar-accent-foreground",
+          "ground": "sidebar-accent"
+        },
+        {
+          "on": "sidebar-primary-foreground",
+          "ground": "sidebar-primary"
+        },
+        {
+          "on": "link-fg",
+          "ground": "background"
+        },
+        {
+          "on": "link-hover-fg",
+          "ground": "background"
+        },
+        {
+          "on": "destructive",
+          "ground": "background"
+        },
+        {
+          "on": "danger-fg",
+          "ground": "background"
+        },
+        {
+          "on": "danger-fg",
+          "over": "danger-soft",
+          "ground": "background"
+        },
+        {
+          "on": "ok",
+          "ground": "background"
+        },
+        {
+          "on": "warn",
+          "ground": "background"
+        },
+        {
+          "on": "info",
+          "ground": "background"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-bg",
+          "ground": "background"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-hover",
+          "ground": "background"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-bg",
+          "ground": "background"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-hover",
+          "ground": "background"
+        },
+        {
+          "on": "btn-chip-hover-fg",
+          "over": "btn-chip-hover-bg",
+          "ground": "background"
+        },
+        {
+          "on": "chip-selected-fg",
+          "over": "chip-selected-bg",
+          "ground": "background"
+        },
+        {
+          "on": "link-fg",
+          "ground": "card"
+        },
+        {
+          "on": "link-hover-fg",
+          "ground": "card"
+        },
+        {
+          "on": "destructive",
+          "ground": "card"
+        },
+        {
+          "on": "danger-fg",
+          "ground": "card"
+        },
+        {
+          "on": "danger-fg",
+          "over": "danger-soft",
+          "ground": "card"
+        },
+        {
+          "on": "ok",
+          "ground": "card"
+        },
+        {
+          "on": "warn",
+          "ground": "card"
+        },
+        {
+          "on": "info",
+          "ground": "card"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-bg",
+          "ground": "card"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-hover",
+          "ground": "card"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-bg",
+          "ground": "card"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-hover",
+          "ground": "card"
+        },
+        {
+          "on": "btn-chip-hover-fg",
+          "over": "btn-chip-hover-bg",
+          "ground": "card"
+        },
+        {
+          "on": "chip-selected-fg",
+          "over": "chip-selected-bg",
+          "ground": "card"
+        },
+        {
+          "on": "link-fg",
+          "ground": "surface"
+        },
+        {
+          "on": "link-hover-fg",
+          "ground": "surface"
+        },
+        {
+          "on": "destructive",
+          "ground": "surface"
+        },
+        {
+          "on": "danger-fg",
+          "ground": "surface"
+        },
+        {
+          "on": "danger-fg",
+          "over": "danger-soft",
+          "ground": "surface"
+        },
+        {
+          "on": "ok",
+          "ground": "surface"
+        },
+        {
+          "on": "warn",
+          "ground": "surface"
+        },
+        {
+          "on": "info",
+          "ground": "surface"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-hover",
+          "ground": "surface"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-hover",
+          "ground": "surface"
+        },
+        {
+          "on": "btn-chip-hover-fg",
+          "over": "btn-chip-hover-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "chip-selected-fg",
+          "over": "chip-selected-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "link-fg",
+          "ground": "popover"
+        },
+        {
+          "on": "link-hover-fg",
+          "ground": "popover"
+        },
+        {
+          "on": "destructive",
+          "ground": "popover"
+        },
+        {
+          "on": "danger-fg",
+          "ground": "popover"
+        },
+        {
+          "on": "danger-fg",
+          "over": "danger-soft",
+          "ground": "popover"
+        },
+        {
+          "on": "ok",
+          "ground": "popover"
+        },
+        {
+          "on": "warn",
+          "ground": "popover"
+        },
+        {
+          "on": "info",
+          "ground": "popover"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "btn-tonal-fg",
+          "over": "btn-tonal-hover",
+          "ground": "popover"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "btn-danger-fg",
+          "over": "btn-danger-hover",
+          "ground": "popover"
+        },
+        {
+          "on": "btn-chip-hover-fg",
+          "over": "btn-chip-hover-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "chip-selected-fg",
+          "over": "chip-selected-bg",
+          "ground": "popover"
+        }
+      ]
+    },
+    "badgePairs": {
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "pairs": [
+        {
+          "on": "badge-ok-fg",
+          "over": "badge-ok-bg",
+          "ground": "background"
+        },
+        {
+          "on": "badge-ok-fg",
+          "over": "badge-ok-bg",
+          "ground": "card"
+        },
+        {
+          "on": "badge-ok-fg",
+          "over": "badge-ok-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "badge-ok-fg",
+          "over": "badge-ok-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "badge-warn-fg",
+          "over": "badge-warn-bg",
+          "ground": "background"
+        },
+        {
+          "on": "badge-warn-fg",
+          "over": "badge-warn-bg",
+          "ground": "card"
+        },
+        {
+          "on": "badge-warn-fg",
+          "over": "badge-warn-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "badge-warn-fg",
+          "over": "badge-warn-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "badge-danger-fg",
+          "over": "badge-danger-bg",
+          "ground": "background"
+        },
+        {
+          "on": "badge-danger-fg",
+          "over": "badge-danger-bg",
+          "ground": "card"
+        },
+        {
+          "on": "badge-danger-fg",
+          "over": "badge-danger-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "badge-danger-fg",
+          "over": "badge-danger-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "badge-info-fg",
+          "over": "badge-info-bg",
+          "ground": "background"
+        },
+        {
+          "on": "badge-info-fg",
+          "over": "badge-info-bg",
+          "ground": "card"
+        },
+        {
+          "on": "badge-info-fg",
+          "over": "badge-info-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "badge-info-fg",
+          "over": "badge-info-bg",
+          "ground": "popover"
+        },
+        {
+          "on": "badge-purple-fg",
+          "over": "badge-purple-bg",
+          "ground": "background"
+        },
+        {
+          "on": "badge-purple-fg",
+          "over": "badge-purple-bg",
+          "ground": "card"
+        },
+        {
+          "on": "badge-purple-fg",
+          "over": "badge-purple-bg",
+          "ground": "surface"
+        },
+        {
+          "on": "badge-purple-fg",
+          "over": "badge-purple-bg",
+          "ground": "popover"
+        }
+      ]
+    },
+    "focusBloomPairs": {
+      "minRatio": 3,
+      "wcag": "1.4.11",
+      "pairs": [
+        {
+          "on": "focus-bloom-accent",
+          "ground": "background"
+        },
+        {
+          "on": "focus-bloom-accent",
+          "ground": "card"
+        },
+        {
+          "on": "focus-bloom-accent",
+          "ground": "surface"
+        },
+        {
+          "on": "focus-bloom-accent",
+          "ground": "popover"
+        },
+        {
+          "on": "focus-bloom-destructive",
+          "ground": "background"
+        },
+        {
+          "on": "focus-bloom-destructive",
+          "ground": "card"
+        },
+        {
+          "on": "focus-bloom-destructive",
+          "ground": "surface"
+        },
+        {
+          "on": "focus-bloom-destructive",
+          "ground": "popover"
+        },
+        {
+          "on": "focus-bloom-neutral",
+          "ground": "background"
+        },
+        {
+          "on": "focus-bloom-neutral",
+          "ground": "card"
+        },
+        {
+          "on": "focus-bloom-neutral",
+          "ground": "surface"
+        },
+        {
+          "on": "focus-bloom-neutral",
+          "ground": "popover"
+        }
+      ]
+    },
+    "switchPairs": {
+      "minRatio": 3,
+      "wcag": "1.4.11",
+      "pairs": [
+        {
+          "on": "switch-track-off",
+          "ground": "background"
+        },
+        {
+          "on": "switch-track-on",
+          "ground": "background"
+        },
+        {
+          "on": "switch-track-off",
+          "ground": "card"
+        },
+        {
+          "on": "switch-track-on",
+          "ground": "card"
+        },
+        {
+          "on": "switch-track-off",
+          "ground": "surface"
+        },
+        {
+          "on": "switch-track-on",
+          "ground": "surface"
+        },
+        {
+          "on": "switch-track-off",
+          "ground": "popover"
+        },
+        {
+          "on": "switch-track-on",
+          "ground": "popover"
+        },
+        {
+          "on": "switch-track-off",
+          "ground": "accent"
+        },
+        {
+          "on": "switch-track-on",
+          "ground": "accent"
+        },
+        {
+          "on": "switch-thumb",
+          "ground": "switch-track-off"
+        },
+        {
+          "on": "switch-thumb",
+          "ground": "switch-track-on"
+        }
+      ]
+    },
+    "partPairs": {
+      "minRatio": 3,
+      "wcag": "1.4.11",
+      "pairs": [
+        {
+          "on": "border-control",
+          "ground": "background"
+        },
+        {
+          "on": "border-control-hover",
+          "ground": "background"
+        },
+        {
+          "on": "input",
+          "ground": "background"
+        },
+        {
+          "on": "ring",
+          "ground": "background"
+        },
+        {
+          "on": "border-control",
+          "ground": "card"
+        },
+        {
+          "on": "border-control-hover",
+          "ground": "card"
+        },
+        {
+          "on": "input",
+          "ground": "card"
+        },
+        {
+          "on": "ring",
+          "ground": "card"
+        },
+        {
+          "on": "border-control",
+          "ground": "surface"
+        },
+        {
+          "on": "border-control-hover",
+          "ground": "surface"
+        },
+        {
+          "on": "input",
+          "ground": "surface"
+        },
+        {
+          "on": "ring",
+          "ground": "surface"
+        },
+        {
+          "on": "border-control",
+          "ground": "popover"
+        },
+        {
+          "on": "border-control-hover",
+          "ground": "popover"
+        },
+        {
+          "on": "input",
+          "ground": "popover"
+        },
+        {
+          "on": "ring",
+          "ground": "popover"
+        },
+        {
+          "on": "primary",
+          "ground": "background"
+        },
+        {
+          "on": "primary",
+          "ground": "composer"
+        },
+        {
+          "on": "destructive-fill",
+          "ground": "background"
+        },
+        {
+          "on": "destructive-fill",
+          "ground": "card"
+        }
+      ]
+    }
+  },
+  "terminalInk": "#1B1F3B",
+  "terminalPairs": [
+    {
+      "hex": "#E8EEF5",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "titles, names and plain lines; keyboard ring"
+    },
+    {
+      "hex": "#D5E0ECB2",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "labels, counts and notes"
+    },
+    {
+      "hex": "#E8EEF5D1",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "printed output and reasoning"
+    },
+    {
+      "hex": "#E8EEF5D1",
+      "over": "#FFFFFF14",
+      "minRatio": 3,
+      "what": "close button cross on resting ground"
+    },
+    {
+      "hex": "#E8EEF5D1",
+      "over": "#FFFFFF29",
+      "minRatio": 3,
+      "what": "close button cross on hover ground"
+    },
+    {
+      "hex": "#D9E3EE",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "parameter value"
+    },
+    {
+      "hex": "#E08A9E",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "error output"
+    },
+    {
+      "hex": "#5CE1E6",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "cyan: URLs and tool chip"
+    },
+    {
+      "hex": "#FF7EDB",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "magenta: IDs"
+    },
+    {
+      "hex": "#B39DFF",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "violet: subtask chip"
+    },
+    {
+      "hex": "#F5C56B",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "amber: paths"
+    },
+    {
+      "hex": "#7EE787",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "green: numbers"
+    },
+    {
+      "hex": "#FFA657",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "orange: literals"
+    },
+    {
+      "hex": "#3DDC97",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "ok: DONE, prompt, exit code 0"
+    },
+    {
+      "hex": "#3DDC97",
+      "over": "#3DDC9724",
+      "minRatio": 4.5,
+      "what": "ok: copied term on tint"
+    },
+    {
+      "hex": "#F5A524",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "run: RUN"
+    },
+    {
+      "hex": "#FF5C7A",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "fail: FAIL, STOP, non-zero exit code"
+    },
+    {
+      "hex": "#8B93B8",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "idle: brackets, WAIT, times"
+    },
+    {
+      "hex": "#7D89B8",
+      "over": "",
+      "minRatio": 4.5,
+      "what": "key: key column"
+    },
+    {
+      "hex": "#2F6FD0",
+      "over": "",
+      "minRatio": 3,
+      "what": "head square mark"
+    },
+    {
+      "hex": "#FFFFFF80",
+      "over": "",
+      "minRatio": 3,
+      "what": "sheet handle hovered/focused/dragged"
+    }
+  ],
+  "goldenVectors": {
+    "contrast": [
+      {
+        "a": "#000000",
+        "b": "#FFFFFF",
+        "expected": 21,
+        "tolerance": 0.01
+      },
+      {
+        "a": "#FFFFFF",
+        "b": "#000000",
+        "expected": 21,
+        "tolerance": 0.01
+      },
+      {
+        "a": "#777777",
+        "b": "#777777",
+        "expected": 1,
+        "tolerance": 0.01
+      },
+      {
+        "a": "#767676",
+        "b": "#FFFFFF",
+        "expected": 4.54,
+        "tolerance": 0.01
+      }
+    ],
+    "over": [
+      {
+        "top": "#ffffff",
+        "ground": "#000000",
+        "expected": "#ffffff"
+      },
+      {
+        "top": "#ffffff80",
+        "ground": "#000000",
+        "expected": "#808080"
+      },
+      {
+        "top": "#00000000",
+        "ground": "#123456",
+        "expected": "#123456"
+      },
+      {
+        "top": "#ff0000ff",
+        "ground": "#123456",
+        "expected": "#ff0000"
+      }
+    ],
+    "alphaBorder": {
+      "token": "border",
+      "css": "#0F172A12",
+      "argbHex": "#120F172A",
+      "kotlinLiteral": "0x120F172AL",
+      "rgbaBytes": {
+        "r": 15,
+        "g": 23,
+        "b": 42,
+        "a": 18
+      },
+      "swiftNormalized": {
+        "r": 0.058823529411764705,
+        "g": 0.09019607843137255,
+        "b": 0.16470588235294117,
+        "a": 0.07058823529411765
+      }
+    }
+  }
+}

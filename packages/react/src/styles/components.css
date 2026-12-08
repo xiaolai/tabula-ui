@@ -1,0 +1,1048 @@
+/* --- Tabula UI Base Layer, Layered Slot Focus Contracts, Press Physics, Touch & RTL Layout --- */
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    scroll-padding-block-start: calc(var(--layout-header-h) + var(--space-4));
+    background-color: var(--gv-surface-canvas);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: calc(1rem * var(--tb-font-scale));
+    line-height: var(--tb-prose-line-height);
+    font-feature-settings: "cv11", "ss01";
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Wave N P1-11: Re-evaluate font-family on nested [lang] boundaries so regional :lang() CJK tokens take effect */
+  :where([lang]) {
+    font-family: var(--tb-font-sans, var(--font-sans));
+  }
+
+  /* Fallback keyboard focus bloom at 0,0,0 specificity so slot blooms always win (P1-10) */
+  :where([href]:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible) {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+}
+
+/* All [data-slot="..."] and component helpers strictly inside @layer components (P1-10) */
+@layer components {
+  /* Resting elevation shadows on interactive slots live in @layer components BEFORE :focus-visible so focus blooms always win cleanly */
+  [data-slot="button"][data-variant="default"],
+  [data-slot="icon-button"][data-variant="filled"],
+  [data-slot="pagination-button"][aria-current="page"],
+  [data-slot="split-button"][data-variant="filled"],
+  [data-slot="calendar-day"][data-selected="true"] {
+    box-shadow: var(--btn-primary-shadow);
+  }
+
+  [data-slot="button"][data-variant="destructiveSolid"] {
+    box-shadow: var(--btn-danger-solid-shadow);
+  }
+
+  [data-slot="segmented-item"][aria-checked="true"],
+  [data-slot="tab"][data-state="active"],
+  [data-slot="slider-thumb"],
+  [data-slot="video-player"] {
+    box-shadow: var(--shadow-card);
+  }
+
+  [data-slot="icon-button"][data-elevated="true"] {
+    box-shadow: var(--shadow-popover);
+  }
+
+  /* Chart & Mermaid SVG text contrast across all 10 light/dark modes */
+  [data-slot="chart"] svg text,
+  [data-slot="chart"] svg tspan,
+  [data-slot="chart"] .recharts-text,
+  [data-slot="chart"] .recharts-cartesian-axis-tick-value,
+  [data-slot="chart"] .recharts-polar-angle-axis-tick-value,
+  [data-slot="chart"] .recharts-polar-radius-axis-tick-value {
+    fill: var(--muted-foreground);
+  }
+
+  [data-slot="mermaid-diagram"] svg text,
+  [data-slot="mermaid-diagram"] svg tspan {
+    fill: var(--foreground);
+  }
+  /*
+   * Focus Bloom Contract (WCAG 2.2 AA SC 1.4.11 — Zero-Gap Seamless 2px Outer Bloom):
+   * Every keyboard-focused control paints a crisp 2px zero-gap outer bloom (--focus-bloom-*)
+   * calibrated to >= 3.0:1 against all 4 host surfaces across all 10 modes (zero cut-out gap rings).
+   * Solid filled controls additionally paint a subtle 1px inset luminous specular rim on :focus-visible
+   * so the focus boundary reads cleanly against both the outer surface AND the solid interior fill.
+   */
+  /* Solid Primary / Tonal Primary / Binary / Range: seamless 2px zero-gap accent bloom (>= 3.0:1 across all 10 modes) */
+  [data-slot="button"][data-variant="default"]:focus-visible,
+  [data-slot="button"][data-variant="tonal"]:focus-visible,
+  [data-slot="button"][data-variant="link"]:focus-visible,
+  [data-slot="icon-button"][data-variant="filled"]:focus-visible,
+  [data-slot="icon-button"][data-variant="tonal"]:focus-visible,
+  [data-slot="switch"]:focus-visible,
+  [data-slot="checkbox"]:focus-visible,
+  [data-slot="radio-item"]:focus-visible,
+  [data-slot="slider-thumb"]:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-accent);
+  }
+
+  /* Solid filled primary/checked controls: add inset 1px luminous specular rim alongside zero-gap outer bloom (Wave E P1-8) */
+  [data-slot="button"][data-variant="default"]:focus-visible,
+  [data-slot="icon-button"][data-variant="filled"]:focus-visible,
+  [data-slot="switch"][data-state="checked"]:focus-visible,
+  [data-slot="checkbox"][data-state="checked"]:focus-visible,
+  [data-slot="checkbox"][data-state="indeterminate"]:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--primary-foreground) 80%, transparent),
+      0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-accent);
+  }
+
+  [data-slot="button"][data-variant="default"][data-focused="true"],
+  [data-slot="button"][data-variant="tonal"][data-focused="true"],
+  [data-slot="button"][data-variant="link"][data-focused="true"],
+  [data-slot="icon-button"][data-variant="filled"][data-focused="true"],
+  [data-slot="icon-button"][data-variant="tonal"][data-focused="true"] {
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-accent);
+  }
+
+  [data-slot="button"][data-variant="default"][data-focused="true"],
+  [data-slot="icon-button"][data-variant="filled"][data-focused="true"] {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--primary-foreground) 80%, transparent),
+      0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-accent);
+  }
+
+  /* Destructive Controls: seamless 2px zero-gap destructive bloom (>= 3.0:1 across all 10 modes) */
+  [data-slot="button"][data-variant="destructiveSolid"]:focus-visible,
+  [data-slot="button"][data-variant="destructive"]:focus-visible,
+  [data-slot="icon-button"][data-variant="destructive"]:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  [data-slot="button"][data-variant="destructiveSolid"]:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--destructive-foreground) 80%, transparent),
+      0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  [data-slot="button"][data-variant="destructiveSolid"][data-focused="true"],
+  [data-slot="button"][data-variant="destructive"][data-focused="true"],
+  [data-slot="icon-button"][data-variant="destructive"][data-focused="true"] {
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  [data-slot="button"][data-variant="destructiveSolid"][data-focused="true"] {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--destructive-foreground) 80%, transparent),
+      0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  /* Neutral / Outlined / Navigation Controls: seamless 2px zero-gap neutral bloom (>= 3.0:1 across all 10 modes) */
+  [data-slot="button"][data-variant="secondary"]:focus-visible,
+  [data-slot="button"][data-variant="ghost"]:focus-visible,
+  [data-slot="button"][data-variant="outline"]:focus-visible,
+  [data-slot="button"][data-variant="chip"]:focus-visible,
+  [data-slot="button"]:not([data-variant]):focus-visible,
+  [data-slot="icon-button"][data-variant="standard"]:focus-visible,
+  [data-slot="icon-button"][data-variant="outlined"]:focus-visible,
+  [data-slot="icon-button"]:not([data-variant]):focus-visible,
+  [data-slot="chip"]:focus-visible,
+  [data-slot="nav-row"]:focus-visible,
+  [data-slot="tab"]:focus-visible,
+  [data-slot="segmented-item"]:focus-visible,
+  [data-slot="radio-card"]:focus-visible,
+  [data-slot="sidebar-menu-button"]:focus-visible,
+  [data-slot="accordion-trigger"]:focus-visible,
+  [data-slot="collapsible-trigger"]:focus-visible,
+  [data-slot="file-dropzone"]:focus-visible,
+  [data-slot="pagination-button"]:focus-visible,
+  [data-slot="pagination-load-older"]:focus-visible,
+  [data-slot="sidebar-trigger"]:focus-visible,
+  [data-slot="video-player"]:focus-visible,
+  [data-slot="breadcrumb-button"]:focus-visible,
+  [data-slot="stepper-trigger"]:focus-visible,
+  [data-slot="mobile-nav-item"]:focus-visible,
+  [data-slot="toast-action"]:focus-visible,
+  [data-slot="toast-close"]:focus-visible,
+  [data-slot="table-scroll"]:focus-visible,
+  [data-slot="code-scroll"]:focus-visible,
+  [data-slot="skip-link"]:focus-visible,
+  [data-slot="markdown-link"]:focus-visible,
+  [data-slot="source-link"]:focus-visible,
+  [data-slot="citation-link"]:focus-visible,
+  [data-slot="breadcrumb-link"]:focus-visible,
+  [data-slot="multiselect-tag-remove"]:focus-visible,
+  [data-slot="calendar-day"]:focus-visible,
+  [data-slot="tree-item"]:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  [data-slot="pagination-button"][aria-current="page"]:focus-visible,
+  [data-slot="calendar-day"][data-selected="true"]:focus-visible {
+    outline: 0;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--primary-foreground) 80%, transparent),
+      0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  [data-slot="button"][data-variant="outline"]:focus-visible,
+  [data-slot="button"][data-variant="chip"]:focus-visible,
+  [data-slot="icon-button"][data-variant="outlined"]:focus-visible {
+    border-color: var(--border-focus);
+  }
+
+  [data-slot="button"][data-variant="secondary"][data-focused="true"],
+  [data-slot="button"][data-variant="ghost"][data-focused="true"],
+  [data-slot="button"][data-variant="outline"][data-focused="true"],
+  [data-slot="button"][data-variant="chip"][data-focused="true"],
+  [data-slot="button"]:not([data-variant])[data-focused="true"],
+  [data-slot="icon-button"][data-variant="standard"][data-focused="true"],
+  [data-slot="icon-button"][data-variant="outlined"][data-focused="true"],
+  [data-slot="icon-button"]:not([data-variant])[data-focused="true"] {
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  /* Disabled Slider & Disabled Button asChild styling (P1-04, P1-08) */
+  [data-slot="slider"][data-disabled],
+  [data-slot="slider-thumb"][data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  [data-slot="button"][data-disabled="true"],
+  [data-slot="icon-button"][data-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Form Fields: whisper-quiet pointer focus, high-contrast 2px zero-gap keyboard bloom (P1-10) */
+  [data-slot="input"]:focus:not(:focus-visible),
+  [data-slot="textarea"]:focus:not(:focus-visible),
+  [data-slot="select-trigger"]:focus:not(:focus-visible),
+  [data-slot="combobox-trigger"]:focus:not(:focus-visible),
+  [data-slot="date-trigger"]:focus:not(:focus-visible),
+  [data-slot="multiselect"]:focus:not(:focus-visible),
+  [data-slot="multiselect"]:focus-within:not(:has(:focus-visible)),
+  [data-slot="field-shell"]:focus-within:not(:has(:focus-visible)),
+  [data-slot="input-shell"]:focus-within:not(:has(:focus-visible)),
+  [data-slot="command-palette"]:focus-within:not(:has(:focus-visible)),
+  .tb-pill-input-shell:focus-within:not(:has(:focus-visible)),
+  .tb-editor-shell:focus-within:not(:has(:focus-visible)) {
+    outline: 0;
+    border-color: var(--border-focus);
+    box-shadow: none;
+  }
+
+  [data-slot="input"]:focus-visible,
+  [data-slot="textarea"]:focus-visible,
+  [data-slot="select-trigger"]:focus-visible,
+  [data-slot="combobox-trigger"]:focus-visible,
+  [data-slot="date-trigger"]:focus-visible,
+  [data-slot="multiselect"]:focus-visible,
+  [data-slot="multiselect"]:has(:focus-visible),
+  [data-slot="field-shell"]:has(:focus-visible),
+  [data-slot="input-shell"]:has(:focus-visible),
+  [data-slot="command-palette"]:has(:focus-visible),
+  .tb-pill-input-shell:has(:focus-visible),
+  .tb-editor-shell:has(:focus-visible),
+  .tb-composer-shell:has(:focus-visible) {
+    outline: 0;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  /* High-contrast focus blooms on always-dark terminal surfaces and scrollable <pre> regions */
+  [data-slot="terminal"] [data-slot="icon-button"]:focus-visible,
+  [data-slot="terminal"] [data-slot="button"]:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--terminal-fg);
+  }
+
+  [data-slot="code-block"] pre:focus-visible,
+  [data-slot="mermaid-diagram"] pre:focus-visible,
+  .tb-bidi-plaintext:focus-visible,
+  .tb-scroll-thin:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  [data-slot="terminal"] pre:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--terminal-fg);
+  }
+
+  /* Invalid Form Fields: destructive border + destructive bloom NEVER overwritten by neutral focus (P1-10) */
+  [data-slot="input"][aria-invalid="true"],
+  [data-slot="textarea"][aria-invalid="true"],
+  [data-slot="select-trigger"][aria-invalid="true"],
+  [data-slot="combobox-trigger"][aria-invalid="true"],
+  [data-slot="date-trigger"][aria-invalid="true"],
+  [data-slot="multiselect"][aria-invalid="true"],
+  [data-slot="field-shell"]:has([aria-invalid="true"]),
+  [data-slot="input-shell"]:has([aria-invalid="true"]) {
+    border-color: var(--destructive);
+  }
+
+  [data-slot="input"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="textarea"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="select-trigger"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="combobox-trigger"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="date-trigger"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="multiselect"][aria-invalid="true"]:focus:not(:focus-visible),
+  [data-slot="multiselect"][aria-invalid="true"]:focus-within:not(:has(:focus-visible)),
+  [data-slot="field-shell"]:has([aria-invalid="true"]):focus-within:not(:has(:focus-visible)),
+  [data-slot="input-shell"]:has([aria-invalid="true"]):focus-within:not(:has(:focus-visible)) {
+    outline: 0;
+    border-color: var(--destructive);
+    box-shadow: none;
+  }
+
+  [data-slot="input"][aria-invalid="true"]:focus-visible,
+  [data-slot="textarea"][aria-invalid="true"]:focus-visible,
+  [data-slot="select-trigger"][aria-invalid="true"]:focus-visible,
+  [data-slot="combobox-trigger"][aria-invalid="true"]:focus-visible,
+  [data-slot="date-trigger"][aria-invalid="true"]:focus-visible,
+  [data-slot="multiselect"][aria-invalid="true"]:focus-visible,
+  [data-slot="multiselect"][aria-invalid="true"]:has(:focus-visible),
+  [data-slot="field-shell"]:has([aria-invalid="true"]):has(:focus-visible),
+  [data-slot="input-shell"]:has([aria-invalid="true"]):has(:focus-visible) {
+    outline: 0;
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  /* Inner inputs inside composite shells stay borderless so the shell carries the single focus edge */
+  .tb-composer-shell [data-slot="composer-textarea"]:focus,
+  .tb-composer-shell [data-slot="composer-textarea"]:focus-visible,
+  [data-slot="field-shell"] [data-slot="input-inner"]:focus,
+  [data-slot="field-shell"] [data-slot="input-inner"]:focus-visible,
+  [data-slot="input-shell"] [data-slot="input-inner"]:focus,
+  [data-slot="input-shell"] [data-slot="input-inner"]:focus-visible,
+  [data-slot="field-shell"] [data-slot="search-input"]:focus,
+  [data-slot="field-shell"] [data-slot="search-input"]:focus-visible,
+  [data-slot="field-shell"] [data-slot="secret-input"]:focus,
+  [data-slot="field-shell"] [data-slot="secret-input"]:focus-visible,
+  [data-slot="field-shell"] [data-slot="combobox-input"]:focus,
+  [data-slot="field-shell"] [data-slot="combobox-input"]:focus-visible,
+  [data-slot="command-palette"] [data-slot="command-input"]:focus,
+  [data-slot="command-palette"] [data-slot="command-input"]:focus-visible,
+  .tb-pill-input-shell [data-slot="input-inner"]:focus,
+  .tb-pill-input-shell [data-slot="input-inner"]:focus-visible,
+  .tb-editor-shell [data-slot="textarea-inner"]:focus,
+  .tb-editor-shell [data-slot="textarea-inner"]:focus-visible {
+    outline: 0;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* Menu / Option Items: subtle neutral tonal highlight + >= 3.0:1 focus edge across all 10 modes (P1-10, Stage 4 P1-17, Wave I scoped to Tabula containers) */
+  [data-slot="menu-item"]:focus-visible,
+  [data-slot="menu-item"][data-highlighted],
+  [data-slot="dropdown-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="dropdown-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="context-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="context-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"]:focus-visible {
+    outline: 0;
+    background-color: var(--accent);
+    box-shadow: inset 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  [data-slot="menu-item"][data-tone="destructive"] {
+    color: var(--danger-fg);
+  }
+
+  [data-slot="menu-item"][data-tone="destructive"]:focus-visible,
+  [data-slot="menu-item"][data-tone="destructive"][data-highlighted],
+  [data-slot="menu-item"][data-tone="destructive"]:hover {
+    outline: 0;
+    background-color: var(--danger-soft);
+    color: var(--danger-fg);
+    box-shadow: inset 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+  }
+
+  /* Bidi plaintext isolation on technical/code/terminal/trace/prose/link surfaces (P1-15, Stage 4 P1-18) */
+  [data-slot="code-block"],
+  [data-slot="terminal"],
+  [data-slot="stack-trace"],
+  [data-slot="approval-card"] pre,
+  [data-slot="markdown-link"],
+  .tb-prose,
+  .tb-bidi-plaintext {
+    unicode-bidi: plaintext;
+  }
+
+  .tb-group-label {
+    font-size: var(--tb-text-micro);
+    font-weight: 500;
+    line-height: var(--tb-leading-compact);
+    letter-spacing: normal;
+    color: var(--muted-foreground);
+  }
+
+  .tb-press:active:not(:disabled):not([data-disabled="true"]) {
+    transform: scale(var(--scale-press));
+  }
+
+  .tb-press-sm:active:not(:disabled):not([data-disabled="true"]) {
+    transform: scale(var(--scale-press-sm));
+  }
+
+  .tb-motion-interactive {
+    transition-property: background-color, border-color, color, transform, opacity;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard, ease);
+  }
+
+  /* Logical RTL-safe spacing & alignment (P1-17) */
+  .tb-file-tree-item {
+    padding-inline-start: calc(var(--space-2) + var(--tree-depth, 0) * var(--space-3));
+  }
+
+  .tb-audio-bar {
+    height: var(--bar-h, 25%);
+  }
+
+  .tb-scrub-pill {
+    inset-inline-start: var(--scrub-hover-pct, 0%);
+  }
+
+  .tb-workflow-stage {
+    transform: scale(var(--canvas-zoom, 1));
+    transform-origin: top center;
+  }
+
+  .tb-shell--flush {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .tb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--tb-grid-min), 100%), 1fr));
+    gap: var(--space-4);
+  }
+
+  .tb-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--tb-grid-stat-min), 100%), 1fr));
+    gap: var(--space-3);
+  }
+
+  .tb-heading {
+    text-wrap: balance;
+    line-break: strict;
+  }
+
+  .tb-prose {
+    font-family: var(--tb-font-sans, var(--font-sans));
+    max-width: min(var(--tb-prose-measure), 100%);
+    min-width: 0;
+    font-size: var(--text-chat);
+    line-height: var(--tb-prose-line-height);
+    line-break: strict;
+    hanging-punctuation: allow-end;
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-kerning: normal;
+    font-variant-east-asian: normal;
+    text-autospace: normal;
+    text-wrap: pretty;
+  }
+
+  .tb-prose code,
+  .tb-prose pre,
+  .tb-prose kbd {
+    font-family: var(--tb-font-mono, var(--font-mono));
+    text-autospace: no-autospace;
+  }
+
+  .prose-latin {
+    line-height: var(--tb-lh-latin);
+    max-width: min(var(--tb-measure-latin), 100%);
+  }
+
+  .prose-mixed {
+    line-height: var(--tb-lh-mixed);
+    max-width: min(var(--tb-prose-measure), 100%);
+  }
+
+  .prose-cjk {
+    line-height: var(--tb-lh-cjk);
+    max-width: min(var(--tb-prose-measure), 100%);
+  }
+
+  .tb-prose:lang(ko),
+  .prose-cjk:lang(ko) {
+    word-break: keep-all;
+  }
+
+  @supports (width: 36ic) {
+    .prose-mixed {
+      max-width: min(var(--tb-measure-cjk-ic), var(--tb-prose-measure), 100%);
+    }
+    .prose-cjk {
+      max-width: min(var(--tb-measure-cjk-ic), 100%);
+    }
+  }
+
+  .tb-inline-code,
+  .tb-kbd-inline {
+    display: inline;
+    padding: 0.1em 0.35em;
+    margin-inline: 0.12em;
+    border: var(--tb-border-w) solid var(--border);
+    border-radius: var(--radius-kbd);
+    background-color: var(--surface-code);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: var(--code-scale);
+    line-height: 1.15;
+    vertical-align: baseline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    text-autospace: no-autospace;
+    text-align: start;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    unicode-bidi: plaintext;
+  }
+
+  .tb-composer-dock {
+    position: relative;
+    background: linear-gradient(to top, var(--background) 78%, transparent);
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom, 0rem));
+  }
+
+  .tb-scroll-fade-top {
+    background: linear-gradient(to bottom, var(--background), transparent);
+  }
+
+  .tb-composer-shell {
+    border-color: var(--border);
+    box-shadow: var(--shadow-composer);
+  }
+
+  .tb-composer-shell:focus-within:not(:has(:focus-visible)) {
+    border-color: var(--tb-composer-border-focus);
+    box-shadow: var(--shadow-composer);
+  }
+
+  .tb-composer__textarea {
+    min-height: 1.5rem;
+    max-height: var(--tb-composer-max-h);
+  }
+
+  .tb-safe-bottom {
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0rem));
+  }
+
+  .tb-touch-target {
+    min-height: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+  }
+
+  .tb-scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .tb-btn--active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: transparent;
+    box-shadow: var(--btn-primary-shadow);
+  }
+
+  .tb-btn--active:hover:not(:disabled) {
+    background-color: var(--primary-busy);
+    color: var(--primary-foreground);
+  }
+
+  .tb-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tb-preview-focus {
+    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+  }
+
+  .tb-progress-indeterminate {
+    width: 40%;
+    animation: tb-indeterminate var(--duration-indeterminate) var(--ease-standard) infinite;
+  }
+
+  .tb-shimmer-text {
+    background-image: linear-gradient(
+      90deg,
+      var(--muted-foreground) 0%,
+      var(--foreground) 45%,
+      var(--muted-foreground) 90%
+    );
+    background-size: 220% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: tb-shimmer-sweep var(--duration-shimmer) linear infinite;
+  }
+
+  /* Responsive Split / Single-Pane Layout (effectiveFontScale >= 1.5) */
+  .tb-chat-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tb-chat-layout--thread .tb-sidebar {
+    display: none;
+  }
+
+  .tb-chat-layout--hub .tb-transcript-wrap {
+    display: none;
+  }
+
+  .tb-thread-bar {
+    display: flex;
+    min-height: var(--layout-header-h);
+  }
+
+  @media (min-width: 64rem) {
+    .tb-chat-layout--thread .tb-sidebar {
+      display: flex;
+    }
+
+    .tb-chat-layout--hub .tb-transcript-wrap {
+      display: grid;
+    }
+
+    .tb-chat-layout--with-sidebar {
+      grid-template-columns: var(--layout-sidebar-w) minmax(0, 1fr);
+    }
+
+    .tb-chat-layout--with-solo {
+      grid-template-columns: var(--layout-sidebar-w) minmax(0, 1fr) 18rem;
+    }
+
+    .tb-chat-layout--collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-chat-layout--collapsed .tb-sidebar {
+      display: none;
+    }
+
+    .tb-thread-back {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.999rem) {
+    .tb-chat-layout--thread .tb-sidebar,
+    .tb-chat-layout--hub .tb-sidebar {
+      display: none;
+    }
+
+    .tb-chat-layout--hub .tb-transcript-wrap,
+    .tb-chat-layout--thread .tb-transcript-wrap {
+      display: grid;
+    }
+  }
+
+  html[data-single-pane="true"] .tb-chat-layout--with-sidebar,
+  html[data-single-pane="true"] .tb-chat-layout--with-solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-single-pane="true"] .tb-chat-layout--thread .tb-sidebar {
+    display: none;
+  }
+
+  html[data-single-pane="true"] .tb-chat-layout--hub .tb-transcript-wrap {
+    display: none;
+  }
+
+  html[data-single-pane="true"] .tb-thread-bar {
+    display: flex;
+  }
+
+  html[data-single-pane="true"] .tb-thread-back {
+    display: inline-flex;
+  }
+
+  html[data-single-pane="true"] .tb-solo-pane {
+    display: none;
+  }
+}
+
+/* Coarse-pointer real box sizing >= 44x44px with non-overlapping spacing (P1-16) */
+@media (pointer: coarse) {
+  @layer components {
+    [data-slot="button"],
+    [data-slot="icon-button"],
+    [data-slot="tab"],
+    [data-slot="segmented-item"],
+    [data-slot="chip"],
+    [data-slot="pagination-button"],
+    [data-slot="pagination-load-older"],
+    [data-slot="sidebar-trigger"],
+    [data-slot="breadcrumb-button"],
+    [data-slot="breadcrumb-link"],
+    [data-slot="stepper-trigger"],
+    [data-slot="mobile-nav-item"],
+    [data-slot="select-trigger"],
+    [data-slot="combobox-trigger"],
+    [data-slot="date-trigger"],
+    [data-slot="slider-thumb"],
+    [data-slot="toast-close"],
+    [data-slot="toast-action"],
+    [data-slot="nav-row"],
+    [data-slot="sidebar-menu-button"],
+    [data-slot="accordion-trigger"],
+    [data-slot="collapsible-trigger"],
+    [data-slot="multiselect-tag-remove"],
+    [data-slot="source-link"],
+    [data-slot="citation-link"],
+    [data-slot="calendar-day"] {
+      min-width: var(--touch-target-min);
+      min-height: var(--touch-target-min);
+    }
+
+    [data-slot="tree-item-row"],
+    [data-slot="menu-item"],
+    [data-slot="select-item"],
+    :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"],
+    :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"]) :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+      min-height: var(--touch-target-min);
+    }
+
+    /* Wave H: !important in @layer components beats Tailwind @layer utilities (p-3, gap-1, min-w-[18rem]) so 7x44px fits at 320px */
+    .tb-calendar-popover {
+      min-width: min(22.5rem, 100vw) !important;
+      max-width: 100vw !important;
+      padding: var(--space-2) !important;
+    }
+
+    @media (max-width: 23rem) {
+      .tb-calendar-popover {
+        padding: 0.125rem !important;
+      }
+
+      .tb-calendar-grid-row {
+        gap: 1px !important;
+      }
+    }
+
+    [data-slot="input"],
+    [data-slot="input-inner"],
+    [data-slot="search-input"],
+    [data-slot="secret-input"],
+    [data-slot="textarea"],
+    [data-slot="slider"] {
+      min-height: var(--touch-target-min);
+    }
+
+    [data-slot="switch"],
+    [data-slot="checkbox"],
+    [data-slot="radio-item"] {
+      position: relative;
+    }
+
+    [data-slot="switch"]::after,
+    [data-slot="checkbox"]::after,
+    [data-slot="radio-item"]::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      width: var(--touch-target-min);
+      height: var(--touch-target-min);
+      margin-block-start: calc(var(--touch-target-min) / -2);
+      margin-inline-start: calc(var(--touch-target-min) / -2);
+    }
+
+    /* Wave E P1-6 & Wave G: Ensure RadioGroup rows have >= 28px gap (beating Tailwind @layer utilities gap-2 via @layer components !important) so 44px ::after hit-slop targets never overlap on coarse pointers */
+    [data-slot="radio-group"] {
+      gap: 1.75rem !important;
+    }
+
+    /* Wave F & Wave G: Ensure coarse-pointer Checkbox/Radio/Switch labels & rows maintain >= 44px vertical pitch so 44px ::after hit-slop never overlaps */
+    label:has([data-slot="checkbox"]),
+    label:has([data-slot="radio-item"]),
+    label:has([data-slot="switch"]),
+    .tb-switch-field,
+    [data-slot="radio-group"] > * {
+      min-height: var(--touch-target-min);
+    }
+
+    .tb-switch-field {
+      align-items: center;
+    }
+
+    [data-slot="toolbar"],
+    .tb-touch-row {
+      gap: var(--space-2);
+    }
+  }
+}
+
+@media (hover: none) {
+  @layer components {
+    .tb-touch-chrome {
+      opacity: 1;
+    }
+  }
+}
+
+/* Windows High Contrast / Forced Colors support (P1-10, Stage 4 P1-16: !important guarantees victory over (0,3,0) variant/invalid rules) */
+@media (forced-colors: active) {
+  @layer components {
+    [data-slot="button"]:focus-visible,
+    [data-slot="icon-button"]:focus-visible,
+    [data-slot="switch"]:focus-visible,
+    [data-slot="checkbox"]:focus-visible,
+    [data-slot="radio-item"]:focus-visible,
+    [data-slot="slider-thumb"]:focus-visible,
+    [data-slot="input"]:focus-visible,
+    [data-slot="textarea"]:focus-visible,
+    [data-slot="select-trigger"]:focus-visible,
+    [data-slot="combobox-trigger"]:focus-visible,
+    [data-slot="date-trigger"]:focus-visible,
+    [data-slot="calendar-day"]:focus-visible,
+    [data-slot="multiselect"]:focus-visible,
+    [data-slot="multiselect"]:has(:focus-visible),
+    [data-slot="field-shell"]:has(:focus-visible),
+    [data-slot="input-shell"]:has(:focus-visible),
+    [data-slot="command-palette"]:has(:focus-visible),
+    [data-slot="command-palette"]:focus-within,
+    .tb-pill-input-shell:has(:focus-visible),
+    .tb-pill-input-shell:focus-within,
+    .tb-composer-shell:has(:focus-visible),
+    .tb-composer-shell:focus-within,
+    .tb-editor-shell:has(:focus-visible),
+    .tb-editor-shell:focus-within,
+    [data-slot="tree-item"]:focus-visible,
+    [data-slot="chip"]:focus-visible,
+    [data-slot="nav-row"]:focus-visible,
+    [data-slot="tab"]:focus-visible,
+    [data-slot="segmented-item"]:focus-visible,
+    [data-slot="radio-card"]:focus-visible,
+    [data-slot="sidebar-menu-button"]:focus-visible,
+    [data-slot="accordion-trigger"]:focus-visible,
+    [data-slot="collapsible-trigger"]:focus-visible,
+    [data-slot="file-dropzone"]:focus-visible,
+    [data-slot="pagination-button"]:focus-visible,
+    [data-slot="pagination-load-older"]:focus-visible,
+    [data-slot="sidebar-trigger"]:focus-visible,
+    [data-slot="video-player"]:focus-visible,
+    [data-slot="breadcrumb-button"]:focus-visible,
+    [data-slot="breadcrumb-link"]:focus-visible,
+    [data-slot="stepper-trigger"]:focus-visible,
+    [data-slot="mobile-nav-item"]:focus-visible,
+    [data-slot="toast-action"]:focus-visible,
+    [data-slot="toast-close"]:focus-visible,
+    [data-slot="table-scroll"]:focus-visible,
+    [data-slot="code-scroll"]:focus-visible,
+    [data-slot="skip-link"]:focus-visible,
+    [data-slot="markdown-link"]:focus-visible,
+    [data-slot="source-link"]:focus-visible,
+    [data-slot="citation-link"]:focus-visible,
+    [data-slot="multiselect-tag-remove"]:focus-visible,
+    :where([href]:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible) {
+      outline: 2px solid Highlight !important;
+      outline-offset: 0 !important;
+      box-shadow: none !important;
+    }
+
+    [data-slot="menu-item"]:focus-visible,
+    [data-slot="menu-item"][data-highlighted],
+    [data-slot="menu-item"][data-tone="destructive"]:focus-visible,
+    [data-slot="menu-item"][data-tone="destructive"][data-highlighted],
+    :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"]) :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+    :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"]:focus-visible,
+    :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"][data-highlighted] {
+      outline: 2px solid Highlight !important;
+      outline-offset: 0 !important;
+      background: Highlight !important;
+      color: HighlightText !important;
+      box-shadow: none !important;
+    }
+
+    [data-slot="menu-item"][aria-selected="true"],
+    :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"][aria-selected="true"] {
+      forced-color-adjust: auto;
+      border: 1px solid Highlight !important;
+    }
+
+    /* P1-12 & Wave E P1-9: Preserve visible fill & boundary geometry for binary/range/progress/selected controls in Windows High Contrast */
+    [data-slot="slider-track"] {
+      forced-color-adjust: auto;
+      border: 1px solid CanvasText !important;
+      background-color: Canvas !important;
+    }
+
+    [data-slot="slider-range"] {
+      forced-color-adjust: auto;
+      background-color: Highlight !important;
+    }
+
+    [data-slot="slider-thumb"] {
+      forced-color-adjust: auto;
+      border: 2px solid Highlight !important;
+      background-color: Canvas !important;
+    }
+
+    [data-slot="radio-indicator"] {
+      forced-color-adjust: auto;
+      background-color: Highlight !important;
+      border: 2px solid Highlight !important;
+    }
+
+    [data-slot="progress"] {
+      forced-color-adjust: auto;
+      border: 1px solid CanvasText !important;
+      background-color: Canvas !important;
+    }
+
+    [data-slot="progress-indicator"] {
+      forced-color-adjust: auto;
+      background-color: Highlight !important;
+    }
+
+    [data-slot="switch"] {
+      forced-color-adjust: auto;
+      border-color: CanvasText !important;
+    }
+
+    [data-slot="switch-thumb"] {
+      forced-color-adjust: auto;
+      background-color: ButtonText !important;
+      border: 1px solid CanvasText !important;
+    }
+
+    [data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] {
+      background-color: Highlight !important;
+      border-color: Highlight !important;
+    }
+
+    /* Wave D, E, F & J: Persistent selected/active indicators across segmented controls, tabs, calendar, pagination, nav-rows, mobile-nav, icon-buttons, and chips in Forced Colors */
+    [data-slot="segmented-item"][aria-checked="true"],
+    [data-slot="segmented-item"][data-selected="true"],
+    [data-slot="tab"][data-state="active"],
+    [data-slot="tab"][aria-selected="true"],
+    [data-slot="calendar-day"][data-selected="true"],
+    [data-slot="calendar-day"][aria-selected="true"],
+    [data-slot="pagination-button"][aria-current="page"],
+    [data-slot="nav-row"][data-active="true"],
+    [data-slot="nav-row"][aria-current],
+    [data-slot="mobile-nav-item"][aria-current="page"],
+    [data-slot="icon-button"][aria-pressed="true"],
+    [data-slot="chip"][aria-pressed="true"],
+    [data-slot="chip"][data-selected="true"] {
+      forced-color-adjust: auto;
+      border: 2px solid Highlight !important;
+      background-color: Highlight !important;
+      color: HighlightText !important;
+    }
+
+    [data-slot="calendar-day"][data-in-range="true"] {
+      forced-color-adjust: auto;
+      border: 1px dashed Highlight !important;
+      background-color: Canvas !important;
+      color: Highlight !important;
+    }
+
+    [data-slot="icon-button"][aria-pressed="true"]:focus-visible {
+      outline: 2px solid CanvasText !important;
+      outline-offset: 2px !important;
+    }
+
+    [data-slot="tabs-list"][data-variant="underline"] [data-slot="tab"][data-state="active"],
+    [data-slot="tabs-list"][data-variant="underline"] [data-slot="tab"][aria-selected="true"] {
+      border: 0 !important;
+      border-block-end: 2px solid Highlight !important;
+      background-color: Canvas !important;
+      color: Highlight !important;
+    }
+  }
+}
+
+@keyframes tb-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes tb-shimmer-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Wave E P1-3: Scoped reduced-motion gate that mathematically beats Tailwind @layer utilities
+ * (animate-spin, animate-pulse, animate-bounce, transition-*) without ever clobbering unlayered consumer CSS:
+ * - [data-slot] rules live in @layer components with !important (CSS Cascade Layers invert !important priority so @layer components !important beats @layer utilities)
+ * - .tb-* motion/press helpers live in @layer utilities with full specificity parity */
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    [data-slot],
+    [data-slot]::before,
+    [data-slot]::after,
+    [data-slot] .animate-spin,
+    [data-slot] .animate-pulse,
+    [data-slot] .animate-bounce {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  @layer utilities {
+    .tb-motion-interactive,
+    .tb-press,
+    .tb-press-sm,
+    .tb-progress-indeterminate,
+    .tb-shimmer-text {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .tb-press:active:not(:disabled):not([data-disabled="true"]),
+    .tb-press-sm:active:not(:disabled):not([data-disabled="true"]) {
+      transform: none;
+    }
+
+    .tb-shimmer-text {
+      background-image: none;
+      color: var(--muted-foreground);
+    }
+
+    .tb-reduced-motion-label {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+  }
+}

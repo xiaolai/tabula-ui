@@ -1,0 +1,26 @@
+{
+  "name": "tabula-ui",
+  "private": true,
+  "description": "Accessible, multi-theme design system & automated verifier for modern web and AI interfaces.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaolai/tabula-ui.git"
+  },
+  "homepage": "https://github.com/xiaolai/tabula-ui#readme",
+  "bugs": {
+    "url": "https://github.com/xiaolai/tabula-ui/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "compile:tokens": "node packages/tokens/src/compile.mjs",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm compile:tokens && pnpm build && pnpm typecheck && pnpm test"
+  }
+}

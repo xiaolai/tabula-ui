@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="washi" data-appearance="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabula UI — Vanilla Sidecar Starter</title>
+    <link rel="stylesheet" href="./node_modules/@tabula-ui/tokens/dist/sidecar/gv-tokens.css" />
+    <style>
+      @layer base {
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+        }
+        body {
+          margin: 0;
+          min-height: 100dvh;
+          background: var(--gv-surface-canvas);
+          color: var(--gv-fg);
+          font-family: var(--gv-font-sans);
+          font-size: 14px;
+          line-height: 1.5;
+          -webkit-font-smoothing: antialiased;
+        }
+      }
+
+      @layer components {
+        .tb-page {
+          margin-inline: auto;
+          max-width: 760px;
+          padding: 28px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+        .tb-topbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .tb-card {
+          background: var(--gv-surface-card);
+          border: 1px solid var(--gv-border-subtle);
+          border-radius: var(--gv-radius-surface);
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .tb-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
+        }
+        [data-slot="button"] {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          height: 36px;
+          padding-inline: 16px;
+          border-radius: 9999px;
+          border: 1px solid var(--gv-border-control);
+          background: var(--gv-surface-secondary);
+          color: var(--gv-fg);
+          font: inherit;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        [data-slot="button"][data-variant="primary"] {
+          border-color: transparent;
+          background: var(--gv-btn-primary-bg);
+          color: var(--gv-btn-primary-fg);
+        }
+        [data-slot="button"]:focus-visible {
+          outline: 0;
+          box-shadow: 0 0 0 2px var(--gv-focus-bloom-accent);
+        }
+        [data-slot="input"] {
+          width: 100%;
+          height: 36px;
+          padding-inline: 12px;
+          border-radius: var(--gv-radius-control);
+          border: 1px solid var(--gv-border-control);
+          background: var(--gv-field-bg);
+          color: var(--gv-fg);
+          font: inherit;
+        }
+        [data-slot="input"]:hover {
+          border-color: var(--gv-border-control-hover);
+        }
+        [data-slot="input"]:focus:not(:focus-visible) {
+          outline: 0;
+          border-color: var(--gv-border-control-hover);
+          box-shadow: none;
+        }
+        [data-slot="input"]:focus-visible {
+          outline: 0;
+          border-color: var(--gv-border-control-hover);
+          box-shadow: 0 0 0 2px var(--gv-focus-bloom-neutral);
+        }
+        .tb-muted {
+          margin: 0;
+          color: var(--gv-fg-muted);
+          font-size: 13px;
+        }
+      }
+
+      @media (forced-colors: active) {
+        [data-slot="button"]:focus-visible,
+        [data-slot="input"]:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tb-page">
+      <header class="tb-topbar">
+        <div>
+          <h1 style="margin: 0; font-size: 20px">Tabula Vanilla Sidecar</h1>
+          <p class="tb-muted">Zero-bundler HTML powered by <code>@tabula-ui/tokens/gv-tokens.css</code></p>
+        </div>
+        <div class="tb-row">
+          <button type="button" data-slot="button" id="theme-toggle">Toggle Washi / Sumi</button>
+          <button type="button" data-slot="button" data-variant="primary" id="nord-toggle">Nord Dark</button>
+        </div>
+      </header>
+
+      <section class="tb-card" aria-labelledby="profile-heading">
+        <h2 id="profile-heading" style="margin: 0; font-size: 15px">Workspace Quick Setup</h2>
+        <p class="tb-muted">Soft neutral borders at rest, seamless 2px zero-gap focus blooms on Tab.</p>
+        <label for="ws-name" style="font-size: 13px; font-weight: 500">Workspace Name</label>
+        <input id="ws-name" data-slot="input" type="text" value="Tabula Sidecar" />
+        <div class="tb-row">
+          <button type="button" data-slot="button" data-variant="primary">Save</button>
+          <button type="button" data-slot="button">Cancel</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "sumi";
+        root.setAttribute("data-theme", isDark ? "washi" : "sumi");
+        root.setAttribute("data-appearance", isDark ? "light" : "dark");
+      });
+      document.getElementById("nord-toggle").addEventListener("click", () => {
+        const isNord = root.getAttribute("data-theme") === "nord-dark";
+        root.setAttribute("data-theme", isNord ? "washi" : "nord-dark");
+        root.setAttribute("data-appearance", isNord ? "light" : "dark");
+      });
+    </script>
+  </body>
+</html>
