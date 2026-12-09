@@ -214,14 +214,14 @@ export function TerminalInk({
             <Button
               size="icon"
               variant="ghost"
-              className="size-8 shrink-0 rounded-full bg-muted text-[var(--btn-danger-fg)] hover:bg-accent hover:text-[var(--btn-danger-fg)]"
+              className="size-8 shrink-0 rounded-full bg-muted text-[var(--btn-danger-fg)] hover:bg-accent hover:text-[var(--btn-danger-fg)] [&_svg]:size-3"
               disabled={stopping}
               aria-busy={stopping}
               aria-label={stopping ? "Stopping run" : "Stop run"}
               title={stopping ? "Stopping..." : "Stop run"}
               onClick={onStop}
             >
-              <Square className="size-3.5 fill-current" aria-hidden="true" />
+              <Square className="fill-current" strokeWidth={0} aria-hidden="true" />
               <span className="sr-only">{stopping ? "Stopping..." : "Stop run"}</span>
             </Button>
           ) : null}
