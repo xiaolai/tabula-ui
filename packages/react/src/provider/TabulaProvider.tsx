@@ -347,6 +347,59 @@ export function TabulaProvider({
     setRootAttrsApplied(true);
   }, [theme, appearance, density, rootEl, isNestedAutoScoped]);
 
+  // Track global pointer vs keyboard input modality on <html> so clicked text inputs keep a quiet 1px
+  // accent hairline while keyboard Tab navigation always paints the WCAG 2.2 AA 1.5px focus bloom.
+  React.useEffect(() => {
+    if (isNestedAutoScoped) return;
+    const doc = rootEl?.ownerDocument ?? (typeof document !== "undefined" ? document : null);
+    const htmlEl = doc?.documentElement;
+    if (!doc || !htmlEl) return;
+    const prevModality = htmlEl.getAttribute("data-tb-input-modality");
+
+    const onPointerDown = () => {
+      if (htmlEl.dataset.tbInputModality !== "pointer") {
+        htmlEl.dataset.tbInputModality = "pointer";
+      }
+    };
+
+    const isTextEditingElement = (el: EventTarget | null): boolean => {
+      if (!el || typeof el !== "object") return false;
+      const node = el as HTMLElement;
+      const tag = node.tagName?.toUpperCase();
+      if (tag === "TEXTAREA") return true;
+      if (tag === "INPUT") {
+        const type = ((node as HTMLInputElement).type || "text").toLowerCase();
+        return !["button", "submit", "reset", "checkbox", "radio", "range", "color", "file"].includes(type);
+      }
+      return Boolean(node.isContentEditable);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key;
+      if (key === "Tab" || key === "Escape") {
+        if (htmlEl.dataset.tbInputModality !== "keyboard") {
+          htmlEl.dataset.tbInputModality = "keyboard";
+        }
+        return;
+      }
+      if ((key.startsWith("Arrow") || key === "Enter") && !isTextEditingElement(e.target)) {
+        if (htmlEl.dataset.tbInputModality !== "keyboard") {
+          htmlEl.dataset.tbInputModality = "keyboard";
+        }
+      }
+    };
+
+    doc.addEventListener("pointerdown", onPointerDown, { capture: true, passive: true });
+    doc.addEventListener("keydown", onKeyDown, { capture: true });
+    return () => {
+      doc.removeEventListener("pointerdown", onPointerDown, true);
+      doc.removeEventListener("keydown", onKeyDown, true);
+      if (prevModality === null) htmlEl.removeAttribute("data-tb-input-modality");
+      else htmlEl.setAttribute("data-tb-input-modality", prevModality);
+    };
+  }, [rootEl, isNestedAutoScoped]);
+
   const value = React.useMemo<TabulaContextValue>(
     () => ({
       theme,

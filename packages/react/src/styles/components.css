@@ -224,7 +224,7 @@
     cursor: not-allowed;
   }
 
-  /* Form Fields: whisper-quiet pointer focus, high-contrast 2px zero-gap keyboard bloom (P1-10) */
+  /* Form Fields: whisper-quiet 1px hairline accent on pointer click, crisp 1.5px accent bloom on keyboard Tab */
   [data-slot="input"]:focus:not(:focus-visible),
   [data-slot="textarea"]:focus:not(:focus-visible),
   [data-slot="select-trigger"]:focus:not(:focus-visible),
@@ -234,11 +234,13 @@
   [data-slot="multiselect"]:focus-within:not(:has(:focus-visible)),
   [data-slot="field-shell"]:focus-within:not(:has(:focus-visible)),
   [data-slot="input-shell"]:focus-within:not(:has(:focus-visible)),
+  .tb-input-shell:focus-within:not(:has(:focus-visible)),
   [data-slot="command-palette"]:focus-within:not(:has(:focus-visible)),
   .tb-pill-input-shell:focus-within:not(:has(:focus-visible)),
-  .tb-editor-shell:focus-within:not(:has(:focus-visible)) {
+  .tb-editor-shell:focus-within:not(:has(:focus-visible)),
+  .tb-composer-shell:focus-within:not(:has(:focus-visible)) {
     outline: 0;
-    border-color: var(--border-focus);
+    border-color: var(--primary);
     box-shadow: none;
   }
 
@@ -251,13 +253,34 @@
   [data-slot="multiselect"]:has(:focus-visible),
   [data-slot="field-shell"]:has(:focus-visible),
   [data-slot="input-shell"]:has(:focus-visible),
+  .tb-input-shell:has(:focus-visible),
   [data-slot="command-palette"]:has(:focus-visible),
   .tb-pill-input-shell:has(:focus-visible),
   .tb-editor-shell:has(:focus-visible),
   .tb-composer-shell:has(:focus-visible) {
     outline: 0;
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1.5px var(--focus-bloom-accent);
+  }
+
+  /* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs; keep click focus a clean 1px hairline */
+  html[data-tb-input-modality="pointer"] [data-slot="input"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="textarea"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="select-trigger"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="combobox-trigger"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="date-trigger"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="multiselect"]:not([aria-invalid="true"]):focus,
+  html[data-tb-input-modality="pointer"] [data-slot="multiselect"]:not([aria-invalid="true"]):focus-within,
+  html[data-tb-input-modality="pointer"] [data-slot="field-shell"]:not(:has([aria-invalid="true"])):focus-within,
+  html[data-tb-input-modality="pointer"] [data-slot="input-shell"]:not(:has([aria-invalid="true"])):focus-within,
+  html[data-tb-input-modality="pointer"] .tb-input-shell:not(:has([aria-invalid="true"])):focus-within,
+  html[data-tb-input-modality="pointer"] [data-slot="command-palette"]:focus-within,
+  html[data-tb-input-modality="pointer"] .tb-pill-input-shell:focus-within,
+  html[data-tb-input-modality="pointer"] .tb-editor-shell:focus-within,
+  html[data-tb-input-modality="pointer"] .tb-composer-shell:focus-within {
+    outline: 0;
+    border-color: var(--primary);
+    box-shadow: none;
   }
 
   /* High-contrast focus blooms on always-dark terminal surfaces and scrollable <pre> regions */
@@ -344,17 +367,31 @@
     box-shadow: none;
   }
 
-  /* Menu / Option Items: subtle neutral tonal highlight + >= 3.0:1 focus edge across all 10 modes (P1-10, Stage 4 P1-17, Wave I scoped to Tabula containers) */
+  /* Menu / Option Items: refined borderless Apple/Linear tonal pill highlight across all 10 modes (zero harsh charcoal box) */
   [data-slot="menu-item"]:focus-visible,
   [data-slot="menu-item"][data-highlighted],
+  [data-slot="select-item"]:focus-visible,
+  [data-slot="select-item"][data-highlighted],
+  [data-slot="dropdown-menu-item"]:focus-visible,
+  [data-slot="dropdown-menu-item"][data-highlighted],
+  [data-slot="context-menu-item"]:focus-visible,
+  [data-slot="context-menu-item"][data-highlighted],
+  [data-slot="command-item"]:focus-visible,
+  [data-slot="command-item"][data-highlighted],
   [data-slot="dropdown-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="dropdown-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"])[data-highlighted],
   [data-slot="dropdown-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="dropdown-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"])[data-highlighted],
   [data-slot="context-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
+  [data-slot="context-menu-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"])[data-highlighted],
   [data-slot="context-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible,
-  :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"]:focus-visible {
+  [data-slot="context-menu-sub-content"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"])[data-highlighted],
+  :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"]:focus-visible,
+  :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"][data-highlighted] {
     outline: 0;
-    background-color: var(--accent);
-    box-shadow: inset 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-neutral);
+    background-color: var(--btn-tonal-bg);
+    color: var(--btn-tonal-fg);
+    box-shadow: none;
   }
 
   [data-slot="menu-item"][data-tone="destructive"] {
@@ -367,7 +404,36 @@
     outline: 0;
     background-color: var(--danger-soft);
     color: var(--danger-fg);
-    box-shadow: inset 0 0 0 var(--tb-focus-bloom-w) var(--focus-bloom-destructive);
+    box-shadow: none;
+  }
+
+  /* Floating Menu / Select / Popover Surfaces: concentric rounded-xl shell, hairline border, glass blur & layered elevation */
+  [data-slot="select-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="popover-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"] {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background-color: color-mix(in srgb, var(--popover) 94%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.12), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+  }
+
+  :is(.dark, [data-appearance="dark"], [data-theme="sumi"], [data-theme="nord-dark"], [data-theme="dracula-dark"], [data-theme="gruvbox-dark"], [data-theme="solarized-dark"]) :is(
+    [data-slot="select-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="popover-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="context-menu-sub-content"]
+  ) {
+    box-shadow:
+      0 12px 32px -6px rgba(0, 0, 0, 0.52),
+      0 2px 10px -2px rgba(0, 0, 0, 0.34),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   }
 
   /* Bidi plaintext isolation on technical/code/terminal/trace/prose/link surfaces (P1-15, Stage 4 P1-18) */

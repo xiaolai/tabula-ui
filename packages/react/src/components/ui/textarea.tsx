@@ -108,7 +108,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         aria-describedby={resolvedDescribedBy}
         onChange={handleChange}
         className={cn(
-          "flex min-h-16 w-full min-w-0 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground hover:border-border-control-hover disabled:cursor-not-allowed disabled:opacity-50",
+          "flex min-h-16 w-full min-w-0 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
           autoResize && "resize-none overflow-y-auto",
           Boolean(resolvedInvalid) && "border-destructive",
           className,

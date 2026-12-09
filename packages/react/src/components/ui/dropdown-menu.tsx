@@ -48,7 +48,7 @@ export const DropdownMenuContent = React.forwardRef<
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-[var(--z-popover)] max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-44 overflow-y-auto rounded-[var(--radius-surface)] border border-border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-popover)]",
+          "z-[var(--z-popover)] max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-44 overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-popover)]",
           className,
         )}
         {...props}
@@ -72,10 +72,10 @@ export const DropdownMenuItem = React.forwardRef<
     data-slot="menu-item"
     data-tone={destructive ? "destructive" : undefined}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-compact transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-1.5 text-compact transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       destructive
         ? "text-danger-fg focus:bg-danger-soft focus:text-danger-fg"
-        : "text-popover-foreground focus:bg-accent focus:text-accent-foreground",
+        : "text-popover-foreground focus:bg-btn-tonal-bg focus:text-btn-tonal-fg",
       className,
     )}
     {...props}
@@ -92,7 +92,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
     data-slot="menu-item"
     checked={checked}
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-[var(--radius-control)] py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}
@@ -115,7 +115,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-[var(--radius-control)] py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}
@@ -191,7 +191,7 @@ export const DropdownMenuSubContent = React.forwardRef<
         ref={ref}
         data-slot="dropdown-menu-sub-content"
         className={cn(
-          "z-[var(--z-popover)] min-w-44 overflow-hidden rounded-[var(--radius-surface)] border border-border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-popover)]",
+          "z-[var(--z-popover)] min-w-44 overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-popover)]",
           className,
         )}
         {...props}

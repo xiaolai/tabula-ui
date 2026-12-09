@@ -40,7 +40,7 @@ export const SelectTrigger = React.forwardRef<
       aria-invalid={props["aria-invalid"] ?? (field?.invalid ? true : undefined)}
       aria-required={props["aria-required"] ?? (field?.required ? true : undefined)}
       className={cn(
-        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 py-1.5 text-sm text-foreground transition-colors data-[placeholder]:text-muted-foreground hover:border-border-control-hover disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 py-1.5 text-sm text-foreground transition-colors data-[placeholder]:text-muted-foreground hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
         field?.invalid && "border-destructive",
         className,
       )}
@@ -71,7 +71,7 @@ export const SelectContent = React.forwardRef<
         data-slot="select-content"
         position={position}
         className={cn(
-          "relative z-[var(--z-popover)] max-h-80 min-w-[max(9rem,var(--radix-select-trigger-width))] overflow-hidden rounded-[var(--radius-surface)] border border-border bg-popover text-popover-foreground shadow-[var(--shadow-card)]",
+          "relative z-[var(--z-popover)] max-h-80 min-w-[max(9rem,var(--radix-select-trigger-width))] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[var(--shadow-popover)]",
           className,
         )}
         {...props}
@@ -123,7 +123,7 @@ export const SelectItem = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-[var(--radius-control)] py-1.5 ps-8 pe-2 text-sm text-popover-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2.5 text-sm text-popover-foreground transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

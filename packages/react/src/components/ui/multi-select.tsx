@@ -274,7 +274,7 @@ export const MultiSelect = React.forwardRef<HTMLInputElement, MultiSelectProps>(
               }
             }}
             className={cn(
-              "flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1.5 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-2.5 py-1 text-sm text-foreground transition-colors hover:border-border-control-hover",
+              "flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1.5 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-2.5 py-1 text-sm text-foreground transition-colors hover:border-border-control-hover focus-within:border-primary",
               resolvedInvalid && "border-destructive",
               disabled && "cursor-not-allowed opacity-50",
               className,

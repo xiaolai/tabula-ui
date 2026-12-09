@@ -614,7 +614,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
               aria-describedby={field?.describedBy}
               aria-required={field?.required || undefined}
               className={cn(
-                "flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 text-start text-sm text-foreground transition-colors hover:border-border-control-hover disabled:cursor-not-allowed disabled:opacity-50",
+                "flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 text-start text-sm text-foreground transition-colors hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
                 resolvedInvalid && "border-destructive",
               )}
             >
@@ -821,7 +821,7 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
               aria-describedby={field?.describedBy}
               aria-required={field?.required || undefined}
               className={cn(
-                "flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 text-start text-sm text-foreground transition-colors hover:border-border-control-hover disabled:cursor-not-allowed disabled:opacity-50",
+                "flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 text-start text-sm text-foreground transition-colors hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
                 resolvedInvalid && "border-destructive",
               )}
             >

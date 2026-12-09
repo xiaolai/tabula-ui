@@ -82,7 +82,7 @@ export const SecretInput = React.forwardRef<HTMLInputElement, SecretInputProps>(
       <div
         data-slot="field-shell"
         className={cn(
-          "tb-pill-input-shell flex h-9 w-full min-w-0 items-center gap-1 rounded-[var(--radius-control)] border border-border-control bg-field-bg ps-3 pe-1.5 text-sm text-foreground transition-colors hover:border-border-control-hover",
+          "tb-pill-input-shell flex h-9 w-full min-w-0 items-center gap-1 rounded-[var(--radius-control)] border border-border-control bg-field-bg ps-3 pe-1.5 text-sm text-foreground transition-colors hover:border-border-control-hover focus-within:border-primary",
           Boolean(resolvedInvalid) && "border-destructive",
           disabled && "cursor-not-allowed opacity-50",
           className,
