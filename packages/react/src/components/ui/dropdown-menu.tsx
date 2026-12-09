@@ -72,7 +72,7 @@ export const DropdownMenuItem = React.forwardRef<
     data-slot="menu-item"
     data-tone={destructive ? "destructive" : undefined}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-1.5 text-compact transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-lg border-0 px-2.5 py-1.5 text-compact outline-none ring-0 transition-colors focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       destructive
         ? "text-danger-fg focus:bg-danger-soft focus:text-danger-fg"
         : "text-popover-foreground focus:bg-btn-tonal-bg focus:text-btn-tonal-fg",
@@ -92,7 +92,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
     data-slot="menu-item"
     checked={checked}
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground outline-none ring-0 transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}
@@ -115,7 +115,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground outline-none ring-0 transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}
@@ -164,7 +164,7 @@ export const DropdownMenuSubTrigger = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "flex cursor-pointer select-none items-center rounded-[var(--radius-control)] px-2.5 py-1.5 text-compact focus:bg-accent data-[state=open]:bg-accent",
+      "flex cursor-pointer select-none items-center rounded-[var(--radius-control)] border-0 px-2.5 py-1.5 text-compact outline-none ring-0 focus:bg-accent focus:outline-none focus-visible:outline-none data-[state=open]:bg-accent",
       className,
     )}
     {...props}

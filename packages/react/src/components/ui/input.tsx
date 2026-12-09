@@ -80,7 +80,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={resolvedInvalid}
           aria-describedby={resolvedDescribedBy}
           className={cn(
-            "flex w-full min-w-0 border border-border-control bg-field-bg px-3 py-1 text-foreground transition-colors placeholder:text-muted-foreground hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+            "flex w-full min-w-0 border border-border-control bg-field-bg px-3 py-1 text-foreground outline-none transition-colors placeholder:text-muted-foreground hover:border-border-control-hover focus:border-primary focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
             SIZE_CLASSES[inputSize],
             radiusClass,
             Boolean(resolvedInvalid) && "border-destructive",
