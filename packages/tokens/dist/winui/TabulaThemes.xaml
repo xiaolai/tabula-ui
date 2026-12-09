@@ -40,6 +40,12 @@
       <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
       <Color x:Key="TabulaBorderControlHoverColor">#8E0F172A</Color>
       <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+      <Color x:Key="TabulaBorderFieldColor">#210F172A</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+      <Color x:Key="TabulaBorderFieldFocusColor">#5C0F172A</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+      <Color x:Key="TabulaBorderFieldHoverColor">#380F172A</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
       <Color x:Key="TabulaBorderFocusColor">#470F172A</Color>
       <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
       <Color x:Key="TabulaBorderHoverColor">#240F172A</Color>
@@ -120,7 +126,7 @@
       <SolidColorBrush x:Key="TabulaFocusBloomAccentBrush" Color="{StaticResource TabulaFocusBloomAccentColor}" />
       <Color x:Key="TabulaFocusBloomDestructiveColor">#DBB91C1C</Color>
       <SolidColorBrush x:Key="TabulaFocusBloomDestructiveBrush" Color="{StaticResource TabulaFocusBloomDestructiveColor}" />
-      <Color x:Key="TabulaFocusBloomNeutralColor">#990F172A</Color>
+      <Color x:Key="TabulaFocusBloomNeutralColor">#850F172A</Color>
       <SolidColorBrush x:Key="TabulaFocusBloomNeutralBrush" Color="{StaticResource TabulaFocusBloomNeutralColor}" />
       <Color x:Key="TabulaFocusRingColor">#8F0F172A</Color>
       <SolidColorBrush x:Key="TabulaFocusRingBrush" Color="{StaticResource TabulaFocusRingColor}" />
@@ -259,6 +265,12 @@
       <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
       <Color x:Key="TabulaBorderControlHoverColor">#6EFFFFFF</Color>
       <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+      <Color x:Key="TabulaBorderFieldColor">#1FFFFFFF</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+      <Color x:Key="TabulaBorderFieldFocusColor">#57FFFFFF</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+      <Color x:Key="TabulaBorderFieldHoverColor">#33FFFFFF</Color>
+      <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
       <Color x:Key="TabulaBorderFocusColor">#47FFFFFF</Color>
       <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
       <Color x:Key="TabulaBorderHoverColor">#24FFFFFF</Color>
@@ -479,6 +491,12 @@
       <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <StaticResource x:Key="TabulaBorderControlHoverColor" ResourceKey="SystemColorHighlightColor" />
       <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <StaticResource x:Key="TabulaBorderFieldColor" ResourceKey="SystemColorWindowTextColor" />
+      <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <StaticResource x:Key="TabulaBorderFieldFocusColor" ResourceKey="SystemColorHighlightColor" />
+      <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <StaticResource x:Key="TabulaBorderFieldHoverColor" ResourceKey="SystemColorWindowTextColor" />
+      <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <StaticResource x:Key="TabulaBorderFocusColor" ResourceKey="SystemColorHighlightColor" />
       <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <StaticResource x:Key="TabulaBorderHoverColor" ResourceKey="SystemColorWindowTextColor" />
@@ -701,6 +719,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#8E0F172A</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#210F172A</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#5C0F172A</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#380F172A</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#470F172A</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#240F172A</Color>
@@ -781,7 +805,7 @@
     <SolidColorBrush x:Key="TabulaFocusBloomAccentBrush" Color="{StaticResource TabulaFocusBloomAccentColor}" />
     <Color x:Key="TabulaFocusBloomDestructiveColor">#DBB91C1C</Color>
     <SolidColorBrush x:Key="TabulaFocusBloomDestructiveBrush" Color="{StaticResource TabulaFocusBloomDestructiveColor}" />
-    <Color x:Key="TabulaFocusBloomNeutralColor">#990F172A</Color>
+    <Color x:Key="TabulaFocusBloomNeutralColor">#850F172A</Color>
     <SolidColorBrush x:Key="TabulaFocusBloomNeutralBrush" Color="{StaticResource TabulaFocusBloomNeutralColor}" />
     <Color x:Key="TabulaFocusRingColor">#8F0F172A</Color>
     <SolidColorBrush x:Key="TabulaFocusRingBrush" Color="{StaticResource TabulaFocusRingColor}" />
@@ -922,6 +946,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#6EFFFFFF</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#1FFFFFFF</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#57FFFFFF</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#33FFFFFF</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47FFFFFF</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24FFFFFF</Color>
@@ -1143,6 +1173,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#A52E3440</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#212E3440</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#5C2E3440</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#382E3440</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#472E3440</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#242E3440</Color>
@@ -1364,6 +1400,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#99ECEFF4</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#1FECEFF4</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#57ECEFF4</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#33ECEFF4</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47ECEFF4</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24ECEFF4</Color>
@@ -1585,6 +1627,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#9621222C</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#2121222C</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#5C21222C</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#3821222C</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#4721222C</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#2421222C</Color>
@@ -1806,6 +1854,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#7FF8F8F2</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#1FF8F8F2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#57F8F8F2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#33F8F8F2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47F8F8F2</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24F8F8F2</Color>
@@ -2027,6 +2081,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#AB3C3836</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#213C3836</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#5C3C3836</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#383C3836</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#473C3836</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#243C3836</Color>
@@ -2248,6 +2308,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#90EBDBB2</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#1FEBDBB2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#57EBDBB2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#33EBDBB2</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47EBDBB2</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24EBDBB2</Color>
@@ -2469,6 +2535,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#A0073642</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#21073642</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#5C073642</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#38073642</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47073642</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24073642</Color>
@@ -2690,6 +2762,12 @@
     <SolidColorBrush x:Key="TabulaBorderControlBrush" Color="{StaticResource TabulaBorderControlColor}" />
     <Color x:Key="TabulaBorderControlHoverColor">#8DEEE8D5</Color>
     <SolidColorBrush x:Key="TabulaBorderControlHoverBrush" Color="{StaticResource TabulaBorderControlHoverColor}" />
+    <Color x:Key="TabulaBorderFieldColor">#1FEEE8D5</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldBrush" Color="{StaticResource TabulaBorderFieldColor}" />
+    <Color x:Key="TabulaBorderFieldFocusColor">#57EEE8D5</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldFocusBrush" Color="{StaticResource TabulaBorderFieldFocusColor}" />
+    <Color x:Key="TabulaBorderFieldHoverColor">#33EEE8D5</Color>
+    <SolidColorBrush x:Key="TabulaBorderFieldHoverBrush" Color="{StaticResource TabulaBorderFieldHoverColor}" />
     <Color x:Key="TabulaBorderFocusColor">#47EEE8D5</Color>
     <SolidColorBrush x:Key="TabulaBorderFocusBrush" Color="{StaticResource TabulaBorderFocusColor}" />
     <Color x:Key="TabulaBorderHoverColor">#24EEE8D5</Color>

@@ -66,7 +66,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       <div
         data-slot="field-shell"
         className={cn(
-          "tb-pill-input-shell flex w-full min-w-0 items-center gap-2 border border-border-control bg-surface-subtle/70 px-3 text-foreground transition-[border-color,background-color] hover:border-border-control-hover focus-within:border-primary focus-within:bg-field-bg",
+          "tb-pill-input-shell tb-field-surface flex w-full min-w-0 items-center gap-2 border border-border-field bg-surface-subtle/70 px-3 text-foreground transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-field-hover focus-within:border-border-field-focus focus-within:bg-field-bg",
           inputSize === "sm" ? "h-8 text-xs" : "h-9 text-sm",
           shape === "pill" ? "rounded-full" : "rounded-[var(--radius-control)]",
           disabled && "cursor-not-allowed opacity-50",

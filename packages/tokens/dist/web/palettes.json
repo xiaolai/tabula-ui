@@ -84,7 +84,7 @@
     "ring": "#0064CC",
     "focus-bloom-accent": "#0064CCDB",
     "focus-bloom-destructive": "#B91C1CDB",
-    "focus-bloom-neutral": "#0F172A99",
+    "focus-bloom-neutral": "#0F172A85",
     "switch-track-off": "#64748B",
     "switch-track-on": "#0064CC",
     "switch-thumb": "#FFFFFF",
@@ -165,6 +165,9 @@
     "border-strong": "#0F172A24",
     "field": "#0F172A24",
     "border-focus": "#0F172A47",
+    "border-field": "#0F172A21",
+    "border-field-hover": "#0F172A38",
+    "border-field-focus": "#0F172A5C",
     "sidebar-border": "#0F172A0B"
   },
   "dark": {
@@ -274,6 +277,9 @@
     "border-strong": "#FFFFFF24",
     "field": "#FFFFFF24",
     "border-focus": "#FFFFFF47",
+    "border-field": "#FFFFFF1F",
+    "border-field-hover": "#FFFFFF33",
+    "border-field-focus": "#FFFFFF57",
     "sidebar-border": "#FFFFFF0D"
   },
   "modes": {
@@ -303,7 +309,7 @@
       "ring": "#0064CC",
       "focus-bloom-accent": "#0064CCDB",
       "focus-bloom-destructive": "#B91C1CDB",
-      "focus-bloom-neutral": "#0F172A99",
+      "focus-bloom-neutral": "#0F172A85",
       "switch-track-off": "#64748B",
       "switch-track-on": "#0064CC",
       "switch-thumb": "#FFFFFF",
@@ -384,6 +390,9 @@
       "border-strong": "#0F172A24",
       "field": "#0F172A24",
       "border-focus": "#0F172A47",
+      "border-field": "#0F172A21",
+      "border-field-hover": "#0F172A38",
+      "border-field-focus": "#0F172A5C",
       "sidebar-border": "#0F172A0B"
     },
     "sumi": {
@@ -493,6 +502,9 @@
       "border-strong": "#FFFFFF24",
       "field": "#FFFFFF24",
       "border-focus": "#FFFFFF47",
+      "border-field": "#FFFFFF1F",
+      "border-field-hover": "#FFFFFF33",
+      "border-field-focus": "#FFFFFF57",
       "sidebar-border": "#FFFFFF0D"
     },
     "nord-light": {
@@ -602,6 +614,9 @@
       "border-strong": "#2E344024",
       "field": "#2E344024",
       "border-focus": "#2E344047",
+      "border-field": "#2E344021",
+      "border-field-hover": "#2E344038",
+      "border-field-focus": "#2E34405C",
       "sidebar-border": "#2E34400B"
     },
     "nord-dark": {
@@ -711,6 +726,9 @@
       "border-strong": "#ECEFF424",
       "field": "#ECEFF424",
       "border-focus": "#ECEFF447",
+      "border-field": "#ECEFF41F",
+      "border-field-hover": "#ECEFF433",
+      "border-field-focus": "#ECEFF457",
       "sidebar-border": "#ECEFF40D"
     },
     "dracula-light": {
@@ -820,6 +838,9 @@
       "border-strong": "#21222C24",
       "field": "#21222C24",
       "border-focus": "#21222C47",
+      "border-field": "#21222C21",
+      "border-field-hover": "#21222C38",
+      "border-field-focus": "#21222C5C",
       "sidebar-border": "#21222C0B"
     },
     "dracula-dark": {
@@ -929,6 +950,9 @@
       "border-strong": "#F8F8F224",
       "field": "#F8F8F224",
       "border-focus": "#F8F8F247",
+      "border-field": "#F8F8F21F",
+      "border-field-hover": "#F8F8F233",
+      "border-field-focus": "#F8F8F257",
       "sidebar-border": "#F8F8F20D"
     },
     "gruvbox-light": {
@@ -1038,6 +1062,9 @@
       "border-strong": "#3C383624",
       "field": "#3C383624",
       "border-focus": "#3C383647",
+      "border-field": "#3C383621",
+      "border-field-hover": "#3C383638",
+      "border-field-focus": "#3C38365C",
       "sidebar-border": "#3C38360B"
     },
     "gruvbox-dark": {
@@ -1147,6 +1174,9 @@
       "border-strong": "#EBDBB224",
       "field": "#EBDBB224",
       "border-focus": "#EBDBB247",
+      "border-field": "#EBDBB21F",
+      "border-field-hover": "#EBDBB233",
+      "border-field-focus": "#EBDBB257",
       "sidebar-border": "#EBDBB20D"
     },
     "solarized-light": {
@@ -1256,6 +1286,9 @@
       "border-strong": "#07364224",
       "field": "#07364224",
       "border-focus": "#07364247",
+      "border-field": "#07364221",
+      "border-field-hover": "#07364238",
+      "border-field-focus": "#0736425C",
       "sidebar-border": "#0736420B"
     },
     "solarized-dark": {
@@ -1365,6 +1398,9 @@
       "border-strong": "#EEE8D524",
       "field": "#EEE8D524",
       "border-focus": "#EEE8D547",
+      "border-field": "#EEE8D51F",
+      "border-field-hover": "#EEE8D533",
+      "border-field-focus": "#EEE8D557",
       "sidebar-border": "#EEE8D50D"
     }
   }

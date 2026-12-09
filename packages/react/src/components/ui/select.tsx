@@ -40,7 +40,7 @@ export const SelectTrigger = React.forwardRef<
       aria-invalid={props["aria-invalid"] ?? (field?.invalid ? true : undefined)}
       aria-required={props["aria-required"] ?? (field?.required ? true : undefined)}
       className={cn(
-        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-control bg-field-bg px-3 py-1.5 text-sm text-foreground outline-none transition-colors data-[placeholder]:text-muted-foreground hover:border-border-control-hover focus:border-primary focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-field bg-field-bg px-3 py-1.5 text-sm text-foreground outline-none transition-[border-color,box-shadow,background-color] duration-150 data-[placeholder]:text-muted-foreground hover:border-border-field-hover focus:border-border-field-focus focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
         field?.invalid && "border-destructive",
         className,
       )}
@@ -123,7 +123,7 @@ export const SelectItem = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-sm text-popover-foreground outline-none ring-0 transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-sm text-popover-foreground shadow-none outline-none ring-0 transition-colors focus:bg-accent focus:text-accent-foreground focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

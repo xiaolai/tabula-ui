@@ -142,6 +142,9 @@ describe("@tabula-ui/tokens — 10-Mode Cross-Platform Parity (Web / JSON / Swif
         "border-strong",
         "field",
         "border-focus",
+        "border-field",
+        "border-field-hover",
+        "border-field-focus",
         "border-control",
         "border-control-hover",
         "sidebar-border",
@@ -235,6 +238,9 @@ describe("@tabula-ui/tokens — 10-Mode Cross-Platform Parity (Web / JSON / Swif
       assert.match(block, /--focus-bloom-neutral:/, `${modeId} missing --focus-bloom-neutral`);
       assert.match(block, /--border-control:/, `${modeId} missing --border-control`);
       assert.match(block, /--border-control-hover:/, `${modeId} missing --border-control-hover`);
+      assert.match(block, /--shadow-field:/, `${modeId} missing --shadow-field`);
+      assert.match(block, /--shadow-field-hover:/, `${modeId} missing --shadow-field-hover`);
+      assert.match(block, /--shadow-field-focus:/, `${modeId} missing --shadow-field-focus`);
 
       // Soft neutral border ramp invariant
       if (lightModes.includes(modeId)) {
@@ -242,11 +248,17 @@ describe("@tabula-ui/tokens — 10-Mode Cross-Platform Parity (Web / JSON / Swif
         assert.match(block, /--border:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.07\);/);
         assert.match(block, /--field:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.14\);/);
         assert.match(block, /--border-focus:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.28\);/);
+        assert.match(block, /--border-field:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.13\);/);
+        assert.match(block, /--border-field-hover:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.22\);/);
+        assert.match(block, /--border-field-focus:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.36\);/);
       } else if (darkModes.includes(modeId)) {
         assert.match(block, /--border-subtle:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.05\);/);
         assert.match(block, /--border:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.075\);/);
         assert.match(block, /--field:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.14\);/);
         assert.match(block, /--border-focus:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.28\);/);
+        assert.match(block, /--border-field:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.12\);/);
+        assert.match(block, /--border-field-hover:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.2\);/);
+        assert.match(block, /--border-field-focus:\s*rgb\(var\(--border-ink\)\s*\/\s*0\.34\);/);
       }
     }
 

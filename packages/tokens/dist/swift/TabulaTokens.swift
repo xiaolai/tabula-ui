@@ -41,6 +41,9 @@ public struct TabulaPalette: Sendable, Hashable, Codable {
     public let border: TabulaRGBA
     public let borderControl: TabulaRGBA
     public let borderControlHover: TabulaRGBA
+    public let borderField: TabulaRGBA
+    public let borderFieldFocus: TabulaRGBA
+    public let borderFieldHover: TabulaRGBA
     public let borderFocus: TabulaRGBA
     public let borderHover: TabulaRGBA
     public let borderStrong: TabulaRGBA
@@ -150,6 +153,9 @@ public struct TabulaPalette: Sendable, Hashable, Codable {
         border: TabulaRGBA,
         borderControl: TabulaRGBA,
         borderControlHover: TabulaRGBA,
+        borderField: TabulaRGBA,
+        borderFieldFocus: TabulaRGBA,
+        borderFieldHover: TabulaRGBA,
         borderFocus: TabulaRGBA,
         borderHover: TabulaRGBA,
         borderStrong: TabulaRGBA,
@@ -258,6 +264,9 @@ public struct TabulaPalette: Sendable, Hashable, Codable {
         self.border = border
         self.borderControl = borderControl
         self.borderControlHover = borderControlHover
+        self.borderField = borderField
+        self.borderFieldFocus = borderFieldFocus
+        self.borderFieldHover = borderFieldHover
         self.borderFocus = borderFocus
         self.borderHover = borderHover
         self.borderStrong = borderStrong
@@ -369,6 +378,9 @@ public struct TabulaPalette: Sendable, Hashable, Codable {
         case "border": return border
         case "border-control": return borderControl
         case "border-control-hover": return borderControlHover
+        case "border-field": return borderField
+        case "border-field-focus": return borderFieldFocus
+        case "border-field-hover": return borderFieldHover
         case "border-focus": return borderFocus
         case "border-hover": return borderHover
         case "border-strong": return borderStrong
@@ -562,6 +574,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 18.0 / 255.0, hex: "#0F172A12"),
             borderControl: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 122.0 / 255.0, hex: "#0F172A7A"),
             borderControlHover: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 142.0 / 255.0, hex: "#0F172A8E"),
+            borderField: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 33.0 / 255.0, hex: "#0F172A21"),
+            borderFieldFocus: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 92.0 / 255.0, hex: "#0F172A5C"),
+            borderFieldHover: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 56.0 / 255.0, hex: "#0F172A38"),
             borderFocus: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 71.0 / 255.0, hex: "#0F172A47"),
             borderHover: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 36.0 / 255.0, hex: "#0F172A24"),
             borderStrong: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 36.0 / 255.0, hex: "#0F172A24"),
@@ -602,7 +617,7 @@ public enum TabulaTokens {
             fieldBg: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 255.0 / 255.0, hex: "#FFFFFF"),
             focusBloomAccent: TabulaRGBA(r: 0.0 / 255.0, g: 100.0 / 255.0, b: 204.0 / 255.0, a: 219.0 / 255.0, hex: "#0064CCDB"),
             focusBloomDestructive: TabulaRGBA(r: 185.0 / 255.0, g: 28.0 / 255.0, b: 28.0 / 255.0, a: 219.0 / 255.0, hex: "#B91C1CDB"),
-            focusBloomNeutral: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 153.0 / 255.0, hex: "#0F172A99"),
+            focusBloomNeutral: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 133.0 / 255.0, hex: "#0F172A85"),
             focusRing: TabulaRGBA(r: 15.0 / 255.0, g: 23.0 / 255.0, b: 42.0 / 255.0, a: 143.0 / 255.0, hex: "#0F172A8F"),
             foreground: TabulaRGBA(r: 17.0 / 255.0, g: 24.0 / 255.0, b: 39.0 / 255.0, a: 255.0 / 255.0, hex: "#111827"),
             info: TabulaRGBA(r: 0.0 / 255.0, g: 91.0 / 255.0, b: 181.0 / 255.0, a: 255.0 / 255.0, hex: "#005BB5"),
@@ -678,6 +693,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 19.0 / 255.0, hex: "#FFFFFF13"),
             borderControl: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 90.0 / 255.0, hex: "#FFFFFF5A"),
             borderControlHover: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 110.0 / 255.0, hex: "#FFFFFF6E"),
+            borderField: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 31.0 / 255.0, hex: "#FFFFFF1F"),
+            borderFieldFocus: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 87.0 / 255.0, hex: "#FFFFFF57"),
+            borderFieldHover: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 51.0 / 255.0, hex: "#FFFFFF33"),
             borderFocus: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 71.0 / 255.0, hex: "#FFFFFF47"),
             borderHover: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 36.0 / 255.0, hex: "#FFFFFF24"),
             borderStrong: TabulaRGBA(r: 255.0 / 255.0, g: 255.0 / 255.0, b: 255.0 / 255.0, a: 36.0 / 255.0, hex: "#FFFFFF24"),
@@ -794,6 +812,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 18.0 / 255.0, hex: "#2E344012"),
             borderControl: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 143.0 / 255.0, hex: "#2E34408F"),
             borderControlHover: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 165.0 / 255.0, hex: "#2E3440A5"),
+            borderField: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 33.0 / 255.0, hex: "#2E344021"),
+            borderFieldFocus: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 92.0 / 255.0, hex: "#2E34405C"),
+            borderFieldHover: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 56.0 / 255.0, hex: "#2E344038"),
             borderFocus: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 71.0 / 255.0, hex: "#2E344047"),
             borderHover: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 36.0 / 255.0, hex: "#2E344024"),
             borderStrong: TabulaRGBA(r: 46.0 / 255.0, g: 52.0 / 255.0, b: 64.0 / 255.0, a: 36.0 / 255.0, hex: "#2E344024"),
@@ -910,6 +931,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 19.0 / 255.0, hex: "#ECEFF413"),
             borderControl: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 125.0 / 255.0, hex: "#ECEFF47D"),
             borderControlHover: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 153.0 / 255.0, hex: "#ECEFF499"),
+            borderField: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 31.0 / 255.0, hex: "#ECEFF41F"),
+            borderFieldFocus: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 87.0 / 255.0, hex: "#ECEFF457"),
+            borderFieldHover: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 51.0 / 255.0, hex: "#ECEFF433"),
             borderFocus: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 71.0 / 255.0, hex: "#ECEFF447"),
             borderHover: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 36.0 / 255.0, hex: "#ECEFF424"),
             borderStrong: TabulaRGBA(r: 236.0 / 255.0, g: 239.0 / 255.0, b: 244.0 / 255.0, a: 36.0 / 255.0, hex: "#ECEFF424"),
@@ -1026,6 +1050,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 18.0 / 255.0, hex: "#21222C12"),
             borderControl: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 130.0 / 255.0, hex: "#21222C82"),
             borderControlHover: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 150.0 / 255.0, hex: "#21222C96"),
+            borderField: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 33.0 / 255.0, hex: "#21222C21"),
+            borderFieldFocus: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 92.0 / 255.0, hex: "#21222C5C"),
+            borderFieldHover: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 56.0 / 255.0, hex: "#21222C38"),
             borderFocus: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 71.0 / 255.0, hex: "#21222C47"),
             borderHover: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 36.0 / 255.0, hex: "#21222C24"),
             borderStrong: TabulaRGBA(r: 33.0 / 255.0, g: 34.0 / 255.0, b: 44.0 / 255.0, a: 36.0 / 255.0, hex: "#21222C24"),
@@ -1142,6 +1169,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 19.0 / 255.0, hex: "#F8F8F213"),
             borderControl: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 104.0 / 255.0, hex: "#F8F8F268"),
             borderControlHover: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 127.0 / 255.0, hex: "#F8F8F27F"),
+            borderField: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 31.0 / 255.0, hex: "#F8F8F21F"),
+            borderFieldFocus: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 87.0 / 255.0, hex: "#F8F8F257"),
+            borderFieldHover: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 51.0 / 255.0, hex: "#F8F8F233"),
             borderFocus: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 71.0 / 255.0, hex: "#F8F8F247"),
             borderHover: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 36.0 / 255.0, hex: "#F8F8F224"),
             borderStrong: TabulaRGBA(r: 248.0 / 255.0, g: 248.0 / 255.0, b: 242.0 / 255.0, a: 36.0 / 255.0, hex: "#F8F8F224"),
@@ -1258,6 +1288,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 18.0 / 255.0, hex: "#3C383612"),
             borderControl: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 150.0 / 255.0, hex: "#3C383696"),
             borderControlHover: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 171.0 / 255.0, hex: "#3C3836AB"),
+            borderField: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 33.0 / 255.0, hex: "#3C383621"),
+            borderFieldFocus: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 92.0 / 255.0, hex: "#3C38365C"),
+            borderFieldHover: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 56.0 / 255.0, hex: "#3C383638"),
             borderFocus: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 71.0 / 255.0, hex: "#3C383647"),
             borderHover: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 36.0 / 255.0, hex: "#3C383624"),
             borderStrong: TabulaRGBA(r: 60.0 / 255.0, g: 56.0 / 255.0, b: 54.0 / 255.0, a: 36.0 / 255.0, hex: "#3C383624"),
@@ -1374,6 +1407,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 19.0 / 255.0, hex: "#EBDBB213"),
             borderControl: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 119.0 / 255.0, hex: "#EBDBB277"),
             borderControlHover: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 144.0 / 255.0, hex: "#EBDBB290"),
+            borderField: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 31.0 / 255.0, hex: "#EBDBB21F"),
+            borderFieldFocus: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 87.0 / 255.0, hex: "#EBDBB257"),
+            borderFieldHover: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 51.0 / 255.0, hex: "#EBDBB233"),
             borderFocus: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 71.0 / 255.0, hex: "#EBDBB247"),
             borderHover: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 36.0 / 255.0, hex: "#EBDBB224"),
             borderStrong: TabulaRGBA(r: 235.0 / 255.0, g: 219.0 / 255.0, b: 178.0 / 255.0, a: 36.0 / 255.0, hex: "#EBDBB224"),
@@ -1490,6 +1526,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 18.0 / 255.0, hex: "#07364212"),
             borderControl: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 139.0 / 255.0, hex: "#0736428B"),
             borderControlHover: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 160.0 / 255.0, hex: "#073642A0"),
+            borderField: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 33.0 / 255.0, hex: "#07364221"),
+            borderFieldFocus: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 92.0 / 255.0, hex: "#0736425C"),
+            borderFieldHover: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 56.0 / 255.0, hex: "#07364238"),
             borderFocus: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 71.0 / 255.0, hex: "#07364247"),
             borderHover: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 36.0 / 255.0, hex: "#07364224"),
             borderStrong: TabulaRGBA(r: 7.0 / 255.0, g: 54.0 / 255.0, b: 66.0 / 255.0, a: 36.0 / 255.0, hex: "#07364224"),
@@ -1606,6 +1645,9 @@ public enum TabulaTokens {
             border: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 19.0 / 255.0, hex: "#EEE8D513"),
             borderControl: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 116.0 / 255.0, hex: "#EEE8D574"),
             borderControlHover: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 141.0 / 255.0, hex: "#EEE8D58D"),
+            borderField: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 31.0 / 255.0, hex: "#EEE8D51F"),
+            borderFieldFocus: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 87.0 / 255.0, hex: "#EEE8D557"),
+            borderFieldHover: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 51.0 / 255.0, hex: "#EEE8D533"),
             borderFocus: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 71.0 / 255.0, hex: "#EEE8D547"),
             borderHover: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 36.0 / 255.0, hex: "#EEE8D524"),
             borderStrong: TabulaRGBA(r: 238.0 / 255.0, g: 232.0 / 255.0, b: 213.0 / 255.0, a: 36.0 / 255.0, hex: "#EEE8D524"),

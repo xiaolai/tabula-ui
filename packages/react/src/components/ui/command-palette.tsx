@@ -286,7 +286,7 @@ export function CommandPalette({
                           className={cn(
                             "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-2 text-start text-compact [&_svg]:size-4 [&_svg]:shrink-0",
                             isActive
-                              ? "bg-[var(--btn-tonal-bg)] text-[var(--btn-tonal-fg)]"
+                              ? "bg-accent text-accent-foreground shadow-none"
                               : "text-foreground hover:bg-accent",
                           )}
                         >

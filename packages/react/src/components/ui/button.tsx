@@ -18,7 +18,7 @@ export const buttonVariants = cva(
         chip:
           "border border-[var(--btn-chip-border)] bg-[var(--btn-chip-bg)] text-foreground hover:border-[var(--btn-chip-hover-border)] hover:bg-[var(--btn-chip-hover-bg)] hover:text-[var(--btn-chip-hover-fg)]",
         outline:
-          "border border-border bg-card text-foreground hover:border-border-strong hover:bg-[var(--btn-secondary-bg)]",
+          "border border-border-field bg-card text-foreground hover:border-border-field-hover hover:bg-[var(--btn-secondary-bg)]",
         ghost:
           "bg-transparent text-foreground hover:bg-[var(--btn-ghost-hover)] hover:text-foreground",
         destructive:

@@ -195,8 +195,9 @@ describe("Wave C Slice 2 — P0-1, P1-1, P1-4, P1-6..25 Regression Suite", () =>
     expect(forcedBlock).toContain('[data-slot="progress"]');
     expect(forcedBlock).toContain('[data-slot="switch-thumb"]');
 
-    // P1-13: theme.css maps --color-border-control and form controls apply border-border-control
+    // P1-13: theme.css maps --color-border-control (binary controls) & --color-border-field (text fields)
     expect(themeCss).toContain("--color-border-control:");
+    expect(themeCss).toContain("--color-border-field:");
     const { container } = render(
       <TabulaProvider>
         <Input aria-label="Control border input" />
@@ -207,7 +208,9 @@ describe("Wave C Slice 2 — P0-1, P1-1, P1-4, P1-6..25 Regression Suite", () =>
         <ProgressBar value={50} label="Progress" />
       </TabulaProvider>,
     );
-    expect(container.querySelector('[data-slot="input"]')?.className).toContain("border-border-control");
+    expect(container.querySelector('[data-slot="input"]')?.className).toContain("border-border-field");
+    expect(container.querySelector('[data-slot="input"]')?.className).toContain("focus:border-border-field-focus");
+    expect(css).toContain("box-shadow: var(--shadow-field);");
     expect(container.querySelector('[data-slot="checkbox"]')?.className).toContain("border-border-control");
     expect(container.querySelector('[data-slot="radio-item"]')?.className).toContain("border-border-control");
     expect(container.querySelector('[data-slot="radio-indicator"]')).not.toBeNull();

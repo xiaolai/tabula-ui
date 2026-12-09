@@ -82,7 +82,7 @@
         "ring": "#0064CC",
         "focus-bloom-accent": "#0064CCDB",
         "focus-bloom-destructive": "#B91C1CDB",
-        "focus-bloom-neutral": "#0F172A99",
+        "focus-bloom-neutral": "#0F172A85",
         "switch-track-off": "#64748B",
         "switch-track-on": "#0064CC",
         "switch-thumb": "#FFFFFF",
@@ -159,7 +159,10 @@
         "pencil-text": "#1F2024"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(15, 23, 42, 0.035), 0 2px 6px -2px rgba(15, 23, 42, 0.03)",
+        "field": "0 1px 2px rgba(15, 23, 42, 0.045), 0 2px 5px -2px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+        "fieldHover": "0 1px 3px rgba(15, 23, 42, 0.065), 0 3px 8px -2px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.06), 0 1px 3px rgba(15, 23, 42, 0.07)",
         "card": "0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -4px rgba(15, 23, 42, 0.06)",
         "composer": "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.09)",
         "popover": "0 8px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)",
@@ -279,7 +282,10 @@
         "pencil-text": "#ECEEF2"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "field": "0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "fieldHover": "0 2px 5px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.08), 0 2px 6px rgba(0, 0, 0, 0.36)",
         "card": "0 2px 10px rgba(0, 0, 0, 0.34)",
         "composer": "0 2px 14px rgba(0, 0, 0, 0.40)",
         "popover": "0 10px 30px rgba(0, 0, 0, 0.48), 0 1px 4px rgba(0, 0, 0, 0.30)",
@@ -399,7 +405,10 @@
         "pencil-text": "#2E3440"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(46, 52, 64, 0.035), 0 2px 6px -2px rgba(46, 52, 64, 0.03)",
+        "field": "0 1px 2px rgba(46, 52, 64, 0.045), 0 2px 5px -2px rgba(46, 52, 64, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+        "fieldHover": "0 1px 3px rgba(46, 52, 64, 0.065), 0 3px 8px -2px rgba(46, 52, 64, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.06), 0 1px 3px rgba(46, 52, 64, 0.07)",
         "card": "0 1px 2px rgba(46, 52, 64, 0.05), 0 4px 14px -4px rgba(46, 52, 64, 0.08)",
         "composer": "0 1px 2px rgba(46, 52, 64, 0.05), 0 8px 24px -8px rgba(46, 52, 64, 0.11)",
         "popover": "0 8px 24px rgba(46, 52, 64, 0.10), 0 1px 3px rgba(46, 52, 64, 0.05)",
@@ -519,7 +528,10 @@
         "pencil-text": "#ECEFF4"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "field": "0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "fieldHover": "0 2px 5px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.08), 0 2px 6px rgba(0, 0, 0, 0.36)",
         "card": "0 2px 10px rgba(0, 0, 0, 0.30)",
         "composer": "0 2px 14px rgba(0, 0, 0, 0.36)",
         "popover": "0 10px 30px rgba(0, 0, 0, 0.42)",
@@ -639,7 +651,10 @@
         "pencil-text": "#21222C"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(33, 34, 44, 0.035), 0 2px 6px -2px rgba(33, 34, 44, 0.03)",
+        "field": "0 1px 2px rgba(33, 34, 44, 0.045), 0 2px 5px -2px rgba(33, 34, 44, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+        "fieldHover": "0 1px 3px rgba(33, 34, 44, 0.065), 0 3px 8px -2px rgba(33, 34, 44, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.06), 0 1px 3px rgba(33, 34, 44, 0.07)",
         "card": "0 1px 2px rgba(33, 34, 44, 0.04), 0 4px 14px -4px rgba(33, 34, 44, 0.07)",
         "composer": "0 1px 2px rgba(33, 34, 44, 0.04), 0 8px 24px -8px rgba(33, 34, 44, 0.10)",
         "popover": "0 8px 24px rgba(33, 34, 44, 0.09), 0 1px 3px rgba(33, 34, 44, 0.05)",
@@ -759,7 +774,10 @@
         "pencil-text": "#F8F8F2"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "field": "0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "fieldHover": "0 2px 5px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.08), 0 2px 6px rgba(0, 0, 0, 0.36)",
         "card": "0 2px 10px rgba(0, 0, 0, 0.34)",
         "composer": "0 2px 14px rgba(0, 0, 0, 0.40)",
         "popover": "0 10px 30px rgba(0, 0, 0, 0.48)",
@@ -879,7 +897,10 @@
         "pencil-text": "#3C3836"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(60, 56, 54, 0.035), 0 2px 6px -2px rgba(60, 56, 54, 0.03)",
+        "field": "0 1px 2px rgba(60, 56, 54, 0.045), 0 2px 5px -2px rgba(60, 56, 54, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.65)",
+        "fieldHover": "0 1px 3px rgba(60, 56, 54, 0.065), 0 3px 8px -2px rgba(60, 56, 54, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.7)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.06), 0 1px 3px rgba(60, 56, 54, 0.07)",
         "card": "0 1px 2px rgba(60, 56, 54, 0.05), 0 4px 14px -4px rgba(60, 56, 54, 0.08)",
         "composer": "0 1px 2px rgba(60, 56, 54, 0.05), 0 8px 24px -8px rgba(60, 56, 54, 0.11)",
         "popover": "0 8px 24px rgba(60, 56, 54, 0.10), 0 1px 3px rgba(60, 56, 54, 0.05)",
@@ -999,7 +1020,10 @@
         "pencil-text": "#EBDBB2"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "field": "0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "fieldHover": "0 2px 5px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.08), 0 2px 6px rgba(0, 0, 0, 0.36)",
         "card": "0 2px 10px rgba(0, 0, 0, 0.34)",
         "composer": "0 2px 14px rgba(0, 0, 0, 0.40)",
         "popover": "0 10px 30px rgba(0, 0, 0, 0.48)",
@@ -1119,7 +1143,10 @@
         "pencil-text": "#073642"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(7, 54, 66, 0.035), 0 2px 6px -2px rgba(7, 54, 66, 0.03)",
+        "field": "0 1px 2px rgba(7, 54, 66, 0.045), 0 2px 5px -2px rgba(7, 54, 66, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.7)",
+        "fieldHover": "0 1px 3px rgba(7, 54, 66, 0.065), 0 3px 8px -2px rgba(7, 54, 66, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.06), 0 1px 3px rgba(7, 54, 66, 0.07)",
         "card": "0 1px 2px rgba(7, 54, 66, 0.05), 0 4px 14px -4px rgba(7, 54, 66, 0.08)",
         "composer": "0 1px 2px rgba(7, 54, 66, 0.05), 0 8px 24px -8px rgba(7, 54, 66, 0.11)",
         "popover": "0 8px 24px rgba(7, 54, 66, 0.10), 0 1px 3px rgba(7, 54, 66, 0.05)",
@@ -1239,7 +1266,10 @@
         "pencil-text": "#EEE8D5"
       },
       "shadows": {
-        "xs": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "field": "0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "fieldHover": "0 2px 5px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "fieldFocus": "0 0 0 3px rgb(var(--border-ink) / 0.08), 0 2px 6px rgba(0, 0, 0, 0.36)",
         "card": "0 2px 10px rgba(0, 0, 0, 0.36)",
         "composer": "0 2px 14px rgba(0, 0, 0, 0.42)",
         "popover": "0 10px 30px rgba(0, 0, 0, 0.50)",

@@ -11,20 +11,45 @@ const COMPONENTS_CSS = readFileSync(
 );
 
 describe("Input & Textarea focus modality & refined bloom contract", () => {
-  it("components.css uses 1.5px --focus-bloom-accent on keyboard focus and 1px --primary hairline on pointer focus", () => {
-    expect(COMPONENTS_CSS).toContain("box-shadow: 0 0 0 1.5px var(--focus-bloom-accent);");
+  it("components.css uses tactile neutral --border-field-focus + --shadow-field-focus on pointer click and 1.5px --focus-bloom-neutral on keyboard Tab (zero blue)", () => {
+    const restingShadowIdx = COMPONENTS_CSS.indexOf("box-shadow: var(--shadow-field);");
+    const focusVisibleIdx = COMPONENTS_CSS.indexOf('[data-slot="input"]:focus-visible');
+    expect(restingShadowIdx).toBeGreaterThan(-1);
+    expect(restingShadowIdx).toBeLessThan(focusVisibleIdx);
+    expect(COMPONENTS_CSS).toContain("box-shadow: var(--shadow-field-hover);");
+    expect(COMPONENTS_CSS).toContain("box-shadow: var(--shadow-xs);");
+    expect(COMPONENTS_CSS).toContain("box-shadow: 0 0 0 1.5px var(--focus-bloom-neutral), var(--shadow-field-focus);");
     expect(COMPONENTS_CSS).toContain('html[data-tb-input-modality="pointer"] [data-slot="textarea"]:not([aria-invalid="true"]):focus');
     expect(COMPONENTS_CSS).toContain('html[data-tb-input-modality="pointer"] [data-slot="input"]:not([aria-invalid="true"]):focus');
     expect(COMPONENTS_CSS).toContain('html[data-tb-input-modality="pointer"] .tb-composer-shell:focus-within');
-    // Form-field :focus-visible block must not use harsh charcoal --focus-bloom-neutral
+    // Form-field pointer & keyboard focus blocks must be 100% zero-blue neutral
+    const formPointerBlock = COMPONENTS_CSS.slice(
+      COMPONENTS_CSS.indexOf('[data-slot="input"]:focus:not(:focus-visible)'),
+      COMPONENTS_CSS.indexOf('[data-slot="input"]:focus-visible'),
+    );
+    expect(formPointerBlock).toContain("border-color: var(--border-field-focus);");
+    expect(formPointerBlock).toContain("box-shadow: var(--shadow-field-focus);");
+    expect(formPointerBlock).not.toContain("--primary");
+    expect(formPointerBlock).not.toContain("--focus-bloom-accent");
+
     const formFocusBlock = COMPONENTS_CSS.slice(
       COMPONENTS_CSS.indexOf('[data-slot="input"]:focus-visible'),
       COMPONENTS_CSS.indexOf('html[data-tb-input-modality="pointer"]'),
     );
-    expect(formFocusBlock).toContain("border-color: var(--primary);");
-    expect(formFocusBlock).toContain("box-shadow: 0 0 0 1.5px var(--focus-bloom-accent);");
-    expect(formFocusBlock).not.toContain("--focus-bloom-neutral");
-    // Menu / select items must use borderless tonal highlight on :focus, :focus-visible & [data-highlighted] (no harsh charcoal box)
+    expect(formFocusBlock).toContain("border-color: var(--border-field-focus);");
+    expect(formFocusBlock).toContain("box-shadow: 0 0 0 1.5px var(--focus-bloom-neutral), var(--shadow-field-focus);");
+    expect(formFocusBlock).not.toContain("--primary");
+    expect(formFocusBlock).not.toContain("--focus-bloom-accent");
+
+    const pointerOverrideBlock = COMPONENTS_CSS.slice(
+      COMPONENTS_CSS.indexOf('html[data-tb-input-modality="pointer"]'),
+      COMPONENTS_CSS.indexOf('[data-slot="terminal"] [data-slot="icon-button"]:focus-visible'),
+    );
+    expect(pointerOverrideBlock).toContain("border-color: var(--border-field-focus);");
+    expect(pointerOverrideBlock).toContain("box-shadow: var(--shadow-field-focus);");
+    expect(pointerOverrideBlock).not.toContain("--primary");
+
+    // Menu / select items must use borderless neutral tonal pill highlight (zero blue, zero charcoal box)
     const menuItemBlock = COMPONENTS_CSS.slice(
       COMPONENTS_CSS.indexOf('[data-slot="menu-item"]:focus,'),
       COMPONENTS_CSS.indexOf('[data-slot="menu-item"][data-tone="destructive"]'),
@@ -32,9 +57,10 @@ describe("Input & Textarea focus modality & refined bloom contract", () => {
     expect(menuItemBlock).toContain('[data-slot="menu-item"]:focus,');
     expect(menuItemBlock).toContain("outline: 0;");
     expect(menuItemBlock).toContain("border-color: transparent;");
-    expect(menuItemBlock).toContain("background-color: var(--btn-tonal-bg);");
-    expect(menuItemBlock).toContain("color: var(--btn-tonal-fg);");
+    expect(menuItemBlock).toContain("background-color: var(--accent);");
+    expect(menuItemBlock).toContain("color: var(--accent-foreground);");
     expect(menuItemBlock).toContain("box-shadow: none;");
+    expect(menuItemBlock).not.toContain("--btn-tonal-bg");
     expect(menuItemBlock).not.toContain("--focus-bloom-neutral");
     // Floating popover/select/menu surfaces carry refined glass blur + concentric 12px radius
     expect(COMPONENTS_CSS).toContain("backdrop-filter: blur(16px);");
@@ -57,11 +83,18 @@ describe("Input & Textarea focus modality & refined bloom contract", () => {
     );
 
     const textarea = container.querySelector('[data-slot="textarea"]');
+    expect(textarea?.className).toContain("border-border-field");
+    expect(textarea?.className).toContain("focus:border-border-field-focus");
+    expect(textarea?.className).not.toContain("shadow-[var(--shadow-field)]");
+    expect(textarea?.className).not.toContain("focus:border-primary");
     expect(textarea?.className).toContain("outline-none");
     expect(textarea?.className).toContain("focus:outline-none");
     expect(textarea?.className).toContain("focus-visible:outline-none");
 
     const option = document.querySelector('[data-slot="menu-item"]');
+    expect(option?.className).toContain("focus:bg-accent");
+    expect(option?.className).toContain("focus:text-accent-foreground");
+    expect(option?.className).not.toContain("btn-tonal-bg");
     expect(option?.className).toContain("outline-none");
     expect(option?.className).toContain("focus:outline-none");
     expect(option?.className).toContain("focus-visible:outline-none");

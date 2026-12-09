@@ -44,6 +44,32 @@
     box-shadow: var(--btn-danger-solid-shadow);
   }
 
+  [data-slot="button"][data-variant="outline"] {
+    box-shadow: var(--shadow-xs);
+  }
+
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"],
+  [data-slot="combobox-trigger"],
+  [data-slot="date-trigger"],
+  [data-slot="multiselect"],
+  [data-slot="input-shell"],
+  .tb-field-surface {
+    box-shadow: var(--shadow-field);
+  }
+
+  [data-slot="input"]:hover:not(:disabled):not([data-disabled="true"]),
+  [data-slot="textarea"]:hover:not(:disabled):not([data-disabled="true"]),
+  [data-slot="select-trigger"]:hover:not(:disabled):not([data-disabled="true"]),
+  [data-slot="combobox-trigger"]:hover:not(:disabled):not([data-disabled="true"]),
+  [data-slot="date-trigger"]:hover:not(:disabled):not([data-disabled="true"]),
+  [data-slot="multiselect"]:hover:not([data-disabled="true"]),
+  [data-slot="input-shell"]:hover:not([data-disabled="true"]),
+  .tb-field-surface:hover:not([data-disabled="true"]) {
+    box-shadow: var(--shadow-field-hover);
+  }
+
   [data-slot="segmented-item"][aria-checked="true"],
   [data-slot="tab"][data-state="active"],
   [data-slot="slider-thumb"],
@@ -224,7 +250,7 @@
     cursor: not-allowed;
   }
 
-  /* Form Fields: whisper-quiet 1px hairline accent on pointer click, crisp 1.5px accent bloom on keyboard Tab */
+  /* Form Fields: tactile neutral focus lift on pointer click, crisp 1.5px neutral bloom + focus lift on keyboard Tab (zero blue) */
   [data-slot="input"]:focus:not(:focus-visible),
   [data-slot="textarea"]:focus:not(:focus-visible),
   [data-slot="select-trigger"]:focus:not(:focus-visible),
@@ -240,8 +266,8 @@
   .tb-editor-shell:focus-within:not(:has(:focus-visible)),
   .tb-composer-shell:focus-within:not(:has(:focus-visible)) {
     outline: 0;
-    border-color: var(--primary);
-    box-shadow: none;
+    border-color: var(--border-field-focus);
+    box-shadow: var(--shadow-field-focus);
   }
 
   [data-slot="input"]:focus-visible,
@@ -259,11 +285,11 @@
   .tb-editor-shell:has(:focus-visible),
   .tb-composer-shell:has(:focus-visible) {
     outline: 0;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1.5px var(--focus-bloom-accent);
+    border-color: var(--border-field-focus);
+    box-shadow: 0 0 0 1.5px var(--focus-bloom-neutral), var(--shadow-field-focus);
   }
 
-  /* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs; keep click focus a clean 1px hairline */
+  /* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs; keep click focus a soft neutral hairline + whisper lift */
   html[data-tb-input-modality="pointer"] [data-slot="input"]:not([aria-invalid="true"]):focus,
   html[data-tb-input-modality="pointer"] [data-slot="textarea"]:not([aria-invalid="true"]):focus,
   html[data-tb-input-modality="pointer"] [data-slot="select-trigger"]:not([aria-invalid="true"]):focus,
@@ -279,8 +305,8 @@
   html[data-tb-input-modality="pointer"] .tb-editor-shell:focus-within,
   html[data-tb-input-modality="pointer"] .tb-composer-shell:focus-within {
     outline: 0;
-    border-color: var(--primary);
-    box-shadow: none;
+    border-color: var(--border-field-focus);
+    box-shadow: var(--shadow-field-focus);
   }
 
   /* High-contrast focus blooms on always-dark terminal surfaces and scrollable <pre> regions */
@@ -367,7 +393,7 @@
     box-shadow: none;
   }
 
-  /* Menu / Option Items: refined borderless Apple/Linear tonal pill highlight across all 10 modes (zero harsh charcoal box) */
+  /* Menu / Option Items: refined borderless neutral tonal pill highlight across all 10 modes (zero blue, zero black outline) */
   [data-slot="menu-item"]:focus,
   [data-slot="menu-item"]:focus-visible,
   [data-slot="menu-item"][data-highlighted],
@@ -400,8 +426,8 @@
   :is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="command-palette"]) [role="option"][data-highlighted] {
     outline: 0;
     border-color: transparent;
-    background-color: var(--btn-tonal-bg);
-    color: var(--btn-tonal-fg);
+    background-color: var(--accent);
+    color: var(--accent-foreground);
     box-shadow: none;
   }
 

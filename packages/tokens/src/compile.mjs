@@ -54,6 +54,9 @@ const BORDER_RAMP_ALPHA = {
     "border-strong": 0.14,
     field: 0.14,
     "border-focus": 0.28,
+    "border-field": 0.13,
+    "border-field-hover": 0.22,
+    "border-field-focus": 0.36,
     "sidebar-border": 0.045,
   },
   dark: {
@@ -63,6 +66,9 @@ const BORDER_RAMP_ALPHA = {
     "border-strong": 0.14,
     field: 0.14,
     "border-focus": 0.28,
+    "border-field": 0.12,
+    "border-field-hover": 0.20,
+    "border-field-focus": 0.34,
     "sidebar-border": 0.05,
   },
 };
@@ -402,6 +408,9 @@ function formatModeCssDeclarations(mode, resolvedPalette, catalog, indent = "  "
   lines.push(`${indent}--border-strong: rgb(var(--border-ink) / ${ramp["border-strong"]});`);
   lines.push(`${indent}--field: rgb(var(--border-ink) / ${ramp.field});`);
   lines.push(`${indent}--border-focus: rgb(var(--border-ink) / ${ramp["border-focus"]});`);
+  lines.push(`${indent}--border-field: rgb(var(--border-ink) / ${ramp["border-field"]});`);
+  lines.push(`${indent}--border-field-hover: rgb(var(--border-ink) / ${ramp["border-field-hover"]});`);
+  lines.push(`${indent}--border-field-focus: rgb(var(--border-ink) / ${ramp["border-field-focus"]});`);
   lines.push(`${indent}--sidebar-border: var(--border-subtle);`);
 
   // All non-ramp color roles emitted with exact resolved hex / rgba values
@@ -424,11 +433,17 @@ function formatModeCssDeclarations(mode, resolvedPalette, catalog, indent = "  "
 
   // Shadows
   lines.push(`${indent}--tb-shadow-xs: ${mode.shadows.xs};`);
+  lines.push(`${indent}--tb-shadow-field: ${mode.shadows.field};`);
+  lines.push(`${indent}--tb-shadow-field-hover: ${mode.shadows.fieldHover};`);
+  lines.push(`${indent}--tb-shadow-field-focus: ${mode.shadows.fieldFocus};`);
   lines.push(`${indent}--tb-shadow-card: ${mode.shadows.card};`);
   lines.push(`${indent}--tb-shadow-composer: ${mode.shadows.composer};`);
   lines.push(`${indent}--tb-shadow-popover: ${mode.shadows.popover};`);
   lines.push(`${indent}--tb-shadow-modal: ${mode.shadows.modal};`);
   lines.push(`${indent}--shadow-xs: var(--tb-shadow-xs);`);
+  lines.push(`${indent}--shadow-field: var(--tb-shadow-field);`);
+  lines.push(`${indent}--shadow-field-hover: var(--tb-shadow-field-hover);`);
+  lines.push(`${indent}--shadow-field-focus: var(--tb-shadow-field-focus);`);
   lines.push(`${indent}--shadow-card: var(--tb-shadow-card);`);
   lines.push(`${indent}--shadow-composer: var(--tb-shadow-composer);`);
   lines.push(`${indent}--shadow-popover: var(--tb-shadow-popover);`);
@@ -485,6 +500,9 @@ function buildThemeInlineBridge(tokenKeys, scales) {
     }
   }
   lines.push("  --shadow-xs: var(--tb-shadow-xs);");
+  lines.push("  --shadow-field: var(--tb-shadow-field);");
+  lines.push("  --shadow-field-hover: var(--tb-shadow-field-hover);");
+  lines.push("  --shadow-field-focus: var(--tb-shadow-field-focus);");
   lines.push("  --shadow-card: var(--tb-shadow-card);");
   lines.push("  --shadow-composer: var(--tb-shadow-composer);");
   lines.push("  --shadow-popover: var(--tb-shadow-popover);");
@@ -667,6 +685,9 @@ function formatGvThemeDecls(mode, p, indent = "  ") {
     ["--gv-border-strong", `rgb(var(--gv-border-ink) / ${ramp["border-strong"]})`],
     ["--gv-field", `rgb(var(--gv-border-ink) / ${ramp.field})`],
     ["--gv-border-focus", `rgb(var(--gv-border-ink) / ${ramp["border-focus"]})`],
+    ["--gv-border-field", `rgb(var(--gv-border-ink) / ${ramp["border-field"]})`],
+    ["--gv-border-field-hover", `rgb(var(--gv-border-ink) / ${ramp["border-field-hover"]})`],
+    ["--gv-border-field-focus", `rgb(var(--gv-border-ink) / ${ramp["border-field-focus"]})`],
     ["--gv-border-control", hexToCssValue(p["border-control"])],
     ["--gv-border-control-hover", hexToCssValue(p["border-control-hover"])],
     ["--gv-ring", hexToCssValue(p["focus-bloom-accent"])],
@@ -1370,6 +1391,9 @@ export function generateWinuiXaml(catalog, scales, resolvedModes, tokenKeys) {
     "border-hover": "SystemColorWindowTextColor",
     "border-strong": "SystemColorWindowTextColor",
     "border-focus": "SystemColorHighlightColor",
+    "border-field": "SystemColorWindowTextColor",
+    "border-field-hover": "SystemColorWindowTextColor",
+    "border-field-focus": "SystemColorHighlightColor",
     "border-control": "SystemColorWindowTextColor",
     "border-control-hover": "SystemColorHighlightColor",
     field: "SystemColorWindowTextColor",

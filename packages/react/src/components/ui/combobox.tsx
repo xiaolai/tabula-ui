@@ -229,7 +229,7 @@ export function Combobox({
           {...(testId ? { "data-testid": testId } : {})}
           disabled={disabled}
           className={cn(
-            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 border border-border-control bg-field-bg px-3 text-start text-sm text-foreground transition-colors hover:border-border-control-hover focus:border-primary aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 border border-border-field bg-field-bg px-3 text-start text-sm text-foreground transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-field-hover focus:border-border-field-focus aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
             triggerShape === "pill"
               ? "h-8 w-auto rounded-full border-border bg-[var(--btn-secondary-bg)] px-3.5 text-compact font-medium hover:border-border-strong hover:bg-[var(--btn-secondary-hover)]"
               : "h-9 rounded-[var(--radius-control)]",

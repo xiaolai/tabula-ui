@@ -80,7 +80,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={resolvedInvalid}
           aria-describedby={resolvedDescribedBy}
           className={cn(
-            "flex w-full min-w-0 border border-border-control bg-field-bg px-3 py-1 text-foreground outline-none transition-colors placeholder:text-muted-foreground hover:border-border-control-hover focus:border-primary focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+            "flex w-full min-w-0 border border-border-field bg-field-bg px-3 py-1 text-foreground outline-none transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-muted-foreground hover:border-border-field-hover focus:border-border-field-focus focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
             SIZE_CLASSES[inputSize],
             radiusClass,
             Boolean(resolvedInvalid) && "border-destructive",
@@ -100,10 +100,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           }
         }}
         className={cn(
-          "tb-pill-input-shell flex w-full min-w-0 items-center gap-2 border border-border-control bg-field-bg px-3 text-foreground transition-colors hover:border-border-control-hover focus-within:border-primary",
+          "tb-pill-input-shell tb-field-surface flex w-full min-w-0 items-center gap-2 border border-border-field bg-field-bg px-3 text-foreground transition-[border-color,box-shadow,background-color] duration-150 hover:border-border-field-hover focus-within:border-border-field-focus",
           SIZE_CLASSES[inputSize],
           radiusClass,
-          Boolean(resolvedInvalid) && "border-destructive",
+          Boolean(resolvedInvalid) && "border-destructive focus-within:border-destructive",
           props.disabled && "cursor-not-allowed opacity-50",
           className,
         )}

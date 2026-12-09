@@ -75,7 +75,7 @@ export const DropdownMenuItem = React.forwardRef<
       "relative flex cursor-pointer select-none items-center gap-2 rounded-lg border-0 px-2.5 py-1.5 text-compact outline-none ring-0 transition-colors focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       destructive
         ? "text-danger-fg focus:bg-danger-soft focus:text-danger-fg"
-        : "text-popover-foreground focus:bg-btn-tonal-bg focus:text-btn-tonal-fg",
+        : "text-popover-foreground shadow-none focus:bg-accent focus:text-accent-foreground",
       className,
     )}
     {...props}
@@ -92,7 +92,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
     data-slot="menu-item"
     checked={checked}
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground outline-none ring-0 transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground shadow-none outline-none ring-0 transition-colors focus:bg-accent focus:text-accent-foreground focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}
@@ -115,7 +115,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
     ref={ref}
     data-slot="menu-item"
     className={cn(
-      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground outline-none ring-0 transition-colors focus:bg-btn-tonal-bg focus:text-btn-tonal-fg focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
+      "relative flex cursor-pointer select-none items-center rounded-lg border-0 py-1.5 ps-8 pe-2.5 text-compact text-popover-foreground shadow-none outline-none ring-0 transition-colors focus:bg-accent focus:text-accent-foreground focus:outline-none focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
       className,
     )}
     {...props}

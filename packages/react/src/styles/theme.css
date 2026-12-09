@@ -57,6 +57,9 @@
   --color-border-strong: var(--border-strong);
   --color-border-control: var(--border-control, var(--border-strong));
   --color-border-control-hover: var(--border-control-hover, var(--border-focus));
+  --color-border-field: var(--border-field);
+  --color-border-field-hover: var(--border-field-hover);
+  --color-border-field-focus: var(--border-field-focus);
   --color-field: var(--field);
   --color-border-focus: var(--border-focus);
   --color-focus-ring: var(--focus-ring);
@@ -104,6 +107,9 @@
   --radius-composer: var(--tb-radius-composer);
   --radius-pill: var(--tb-radius-pill);
   --shadow-xs: var(--tb-shadow-xs);
+  --shadow-field: var(--tb-shadow-field);
+  --shadow-field-hover: var(--tb-shadow-field-hover);
+  --shadow-field-focus: var(--tb-shadow-field-focus);
   --shadow-card: var(--tb-shadow-card);
   --shadow-composer: var(--tb-shadow-composer);
   --shadow-popover: var(--tb-shadow-popover);

@@ -498,8 +498,8 @@ describe("Stage 4 Blind Audit — All 16 P1 + P2 Regression Suite", () => {
   it("P1-#16, #17, #18: Forced-colors !important overrides, borderless tonal menu highlight, and MarkdownView bidi stripping + distinct h4/h5", () => {
     const css = fs.readFileSync(path.join(REACT_ROOT, "src/styles/components.css"), "utf8");
     expect(css).toContain("outline: 2px solid Highlight !important;");
-    expect(css).toContain("background-color: var(--btn-tonal-bg);");
-    expect(css).toContain("color: var(--btn-tonal-fg);");
+    expect(css).toContain("background-color: var(--accent);");
+    expect(css).toContain("color: var(--accent-foreground);");
     expect(css).toContain(".tb-prose");
     expect(css).toContain('[data-slot="markdown-link"]');
 

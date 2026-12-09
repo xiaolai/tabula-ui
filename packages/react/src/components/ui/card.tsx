@@ -9,7 +9,7 @@ export const cardVariants = cva(
       variant: {
         default: "border border-border bg-card shadow-[var(--shadow-xs)]",
         subtle: "border border-transparent bg-surface-subtle",
-        outlined: "border border-border-strong bg-transparent",
+        outlined: "border border-border-field bg-transparent",
         interactive:
           "border border-border bg-card shadow-[var(--shadow-card)] hover:border-border-strong hover:shadow-[var(--shadow-popover)]",
       },
