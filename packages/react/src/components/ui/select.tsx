@@ -40,7 +40,7 @@ export const SelectTrigger = React.forwardRef<
       aria-invalid={props["aria-invalid"] ?? (field?.invalid ? true : undefined)}
       aria-required={props["aria-required"] ?? (field?.required ? true : undefined)}
       className={cn(
-        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-field bg-field-bg px-3 py-1.5 text-sm text-foreground outline-none transition-[border-color,box-shadow,background-color] duration-150 data-[placeholder]:text-muted-foreground hover:border-border-field-hover focus:border-border-field-focus focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-9 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border-field bg-field-bg px-3 py-1.5 text-sm text-foreground outline-none data-[placeholder]:text-muted-foreground focus:outline-none focus-visible:outline-none aria-[invalid=true]:focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
         field?.invalid && "border-destructive",
         className,
       )}

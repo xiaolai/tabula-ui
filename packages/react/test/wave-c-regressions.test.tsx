@@ -209,7 +209,7 @@ describe("Wave C Slice 2 — P0-1, P1-1, P1-4, P1-6..25 Regression Suite", () =>
       </TabulaProvider>,
     );
     expect(container.querySelector('[data-slot="input"]')?.className).toContain("border-border-field");
-    expect(container.querySelector('[data-slot="input"]')?.className).toContain("focus:border-border-field-focus");
+    expect(container.querySelector('[data-slot="input"]')?.className).not.toContain("focus:border-border-field-focus");
     expect(css).toContain("box-shadow: var(--shadow-field);");
     expect(container.querySelector('[data-slot="checkbox"]')?.className).toContain("border-border-control");
     expect(container.querySelector('[data-slot="radio-item"]')?.className).toContain("border-border-control");

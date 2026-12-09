@@ -57,6 +57,10 @@
   [data-slot="input-shell"],
   .tb-field-surface {
     box-shadow: var(--shadow-field);
+    transition:
+      border-color var(--duration-fast) var(--ease-standard, ease),
+      box-shadow var(--duration-fast) var(--ease-standard, ease),
+      background-color var(--duration-fast) var(--ease-standard, ease);
   }
 
   [data-slot="input"]:hover:not(:disabled):not([data-disabled="true"]),
@@ -250,7 +254,7 @@
     cursor: not-allowed;
   }
 
-  /* Form Fields: tactile neutral focus lift on pointer click, crisp 1.5px neutral bloom + focus lift on keyboard Tab (zero blue) */
+  /* Form Fields: border-color stays strictly unchanged (--border-field); pointer click lifts with directional bottom-right card elevation shadow, keyboard Tab adds 1.5px neutral bloom (zero blue, zero all-around halo) */
   [data-slot="input"]:focus:not(:focus-visible),
   [data-slot="textarea"]:focus:not(:focus-visible),
   [data-slot="select-trigger"]:focus:not(:focus-visible),
@@ -266,7 +270,7 @@
   .tb-editor-shell:focus-within:not(:has(:focus-visible)),
   .tb-composer-shell:focus-within:not(:has(:focus-visible)) {
     outline: 0;
-    border-color: var(--border-field-focus);
+    border-color: var(--border-field);
     box-shadow: var(--shadow-field-focus);
   }
 
@@ -285,11 +289,12 @@
   .tb-editor-shell:has(:focus-visible),
   .tb-composer-shell:has(:focus-visible) {
     outline: 0;
-    border-color: var(--border-field-focus);
+    border-color: var(--border-field);
     box-shadow: 0 0 0 1.5px var(--focus-bloom-neutral), var(--shadow-field-focus);
+    transition-property: border-color, background-color;
   }
 
-  /* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs; keep click focus a soft neutral hairline + whisper lift */
+  /* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs; keep border unchanged and lift with pure directional bottom-right card shadow */
   html[data-tb-input-modality="pointer"] [data-slot="input"]:not([aria-invalid="true"]):focus,
   html[data-tb-input-modality="pointer"] [data-slot="textarea"]:not([aria-invalid="true"]):focus,
   html[data-tb-input-modality="pointer"] [data-slot="select-trigger"]:not([aria-invalid="true"]):focus,
@@ -305,8 +310,9 @@
   html[data-tb-input-modality="pointer"] .tb-editor-shell:focus-within,
   html[data-tb-input-modality="pointer"] .tb-composer-shell:focus-within {
     outline: 0;
-    border-color: var(--border-field-focus);
+    border-color: var(--border-field);
     box-shadow: var(--shadow-field-focus);
+    transition-property: border-color, box-shadow, background-color;
   }
 
   /* High-contrast focus blooms on always-dark terminal surfaces and scrollable <pre> regions */
