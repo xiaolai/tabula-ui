@@ -13,7 +13,7 @@ import { runStaticCheck } from "../src/static-check.mjs";
 import { runDomCheck, validateThemes } from "../src/dom-check.mjs";
 import { formatReport } from "../src/report.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const HELP_TEXT = `tabula-check v${VERSION} — Tabula UI Contract & Live DOM Verifier
 

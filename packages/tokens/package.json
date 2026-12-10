@@ -1,6 +1,6 @@
 {
   "name": "@tabula-ui/tokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Single-source 10-mode WCAG 2.2 AA design tokens, contrast engine, and cross-platform outputs for Tabula UI.",
   "license": "MIT",
   "repository": {

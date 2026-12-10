@@ -1,6 +1,6 @@
 {
   "name": "@tabula-ui/check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Static AST/CSS contract verifier and Playwright live DOM, contrast, axe-core, keyboard, touch, and zoom harness for Tabula UI.",
   "license": "MIT",
   "repository": {

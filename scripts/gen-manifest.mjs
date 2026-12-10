@@ -443,7 +443,7 @@ components.sort((a, b) => a.subpath.localeCompare(b.subpath) || a.name.localeCom
 
 const manifest = {
   schema: "tabula-components-manifest.v1",
-  version: "1.0.0",
+  version: "1.0.1",
   packages: {
     tokens: "@tabula-ui/tokens",
     react: "@tabula-ui/react",
