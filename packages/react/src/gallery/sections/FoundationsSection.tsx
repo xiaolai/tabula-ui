@@ -296,8 +296,8 @@ export function FoundationsSection({
                 Heading 2XL — Crisp Neutral
               </p>
               <p className="m-0 text-lg font-medium text-foreground">Heading LG — Calm Hierarchy</p>
-              <p className="m-0 text-[var(--text-chat)] leading-[var(--leading-chat)] text-foreground">
-                Chat prose (15px / 1.65) designed for sustained reading on pure white and cool graphite canvases.
+              <p className="m-0 text-[length:var(--text-chat)] leading-[var(--leading-chat)] text-foreground">
+                Chat prose (16px / 1.65) designed for sustained reading on pure white and cool graphite canvases.
               </p>
               <p className="m-0 font-mono text-xs text-muted-foreground tb-tabular">
                 Geist Mono · 0123456789 · tabular-nums

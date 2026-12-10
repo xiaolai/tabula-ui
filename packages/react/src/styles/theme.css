@@ -120,6 +120,7 @@
   --font-hand: var(--tb-font-hand);
   --text-micro: var(--tb-text-micro);
   --text-compact: var(--tb-text-compact);
+  --text-code: var(--tb-text-code);
   --leading-compact: var(--tb-leading-compact);
   --leading-bubble: var(--tb-leading-bubble);
   --tracking-control: var(--tb-tracking-control);

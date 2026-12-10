@@ -81,7 +81,7 @@ export function Commit({
             <ChevronDown className="size-3.5" aria-hidden="true" />
           </CollapsibleTrigger>
           <CollapsibleContent className="border-t border-border px-3.5 py-2">
-            <ul className="tb-bidi-plaintext m-0 flex list-none flex-col gap-1.5 p-0 font-mono text-xs">
+            <ul className="tb-bidi-plaintext m-0 flex list-none flex-col gap-1.5 p-0 font-mono text-code">
               {files.map((f, idx) => (
                 <li key={`${idx}-${f.path}`} className="flex items-center justify-between gap-2">
                   <span className="tb-bidi-plaintext truncate text-foreground">

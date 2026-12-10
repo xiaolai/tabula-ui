@@ -37,7 +37,7 @@ export const PromptInputTextarea = React.forwardRef<
     ref={ref}
     data-slot="composer-textarea"
     className={cn(
-      "tb-composer__textarea w-full resize-none rounded-none border-0 bg-transparent px-0.5 py-0.5 text-[var(--text-chat)] leading-bubble text-foreground placeholder:text-muted-foreground hover:border-transparent",
+      "tb-composer__textarea w-full resize-none rounded-none border-0 bg-transparent px-0.5 py-0.5 text-[length:var(--text-chat)] leading-bubble text-foreground placeholder:text-muted-foreground hover:border-transparent",
       className,
     )}
     {...props}

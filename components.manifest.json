@@ -2843,6 +2843,7 @@
       "source": "packages/react/src/components/ai/code-block.tsx",
       "dataSlots": [
         "code-block",
+        "code-scroll",
         "toolbar"
       ],
       "keyProps": [
@@ -3512,6 +3513,7 @@
       "category": "ai",
       "source": "packages/react/src/components/ai/terminal.tsx",
       "dataSlots": [
+        "code-scroll",
         "terminal",
         "toolbar"
       ],

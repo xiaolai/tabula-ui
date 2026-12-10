@@ -36,7 +36,7 @@ export function MessageContent({
     return (
       <div
         className={cn(
-          "min-w-0 max-w-[var(--chat-message-max-width)] rounded-[var(--radius-composer)] bg-muted px-4 py-2.5 text-sm leading-bubble text-foreground",
+          "min-w-0 max-w-[var(--chat-message-max-width)] rounded-[var(--radius-composer)] bg-muted px-4 py-2.5 text-[length:var(--text-chat)] leading-[var(--leading-chat)] text-foreground",
           className,
         )}
         {...props}

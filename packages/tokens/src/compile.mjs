@@ -513,6 +513,7 @@ function buildThemeInlineBridge(tokenKeys, scales) {
   lines.push("  --font-hand: var(--tb-font-hand);");
   lines.push("  --text-micro: var(--tb-text-micro);");
   lines.push("  --text-compact: var(--tb-text-compact);");
+  lines.push("  --text-code: var(--tb-text-code);");
   lines.push("  --leading-compact: var(--tb-leading-compact);");
   lines.push("  --leading-bubble: var(--tb-leading-bubble);");
   lines.push("  --tracking-control: var(--tb-tracking-control);");

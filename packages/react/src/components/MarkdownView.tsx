@@ -717,7 +717,7 @@ export function MarkdownView({
                 data-slot="code-scroll"
                 className="overflow-x-auto"
               >
-                <pre className="tb-bidi-plaintext m-0 font-mono text-xs text-muted-foreground">
+                <pre className="tb-bidi-plaintext m-0 font-mono text-code text-muted-foreground">
                   {stripBidiOverrides(block.content)}
                 </pre>
               </Surface>
@@ -740,27 +740,27 @@ export function MarkdownView({
           const headingId = headingIds.get(idx);
           if (block.level === 1) {
             return (
-              <h2 key={idx} id={headingId} className="tb-heading text-base font-semibold tracking-tight">
+              <h2 key={idx} id={headingId} className="tb-heading text-[1.35em] leading-tight font-semibold tracking-tight">
                 {content}
               </h2>
             );
           }
           if (block.level === 2) {
             return (
-              <h3 key={idx} id={headingId} className="tb-heading text-sm font-semibold">
+              <h3 key={idx} id={headingId} className="tb-heading text-[1.22em] leading-tight font-semibold">
                 {content}
               </h3>
             );
           }
           if (block.level === 3) {
             return (
-              <h4 key={idx} id={headingId} className="tb-heading text-sm font-medium">
+              <h4 key={idx} id={headingId} className="tb-heading text-[1.12em] leading-tight font-medium">
                 {content}
               </h4>
             );
           }
           return (
-            <h5 key={idx} id={headingId} className="tb-heading text-xs font-medium text-muted-foreground">
+            <h5 key={idx} id={headingId} className="tb-heading text-[1.04em] leading-tight font-medium text-muted-foreground">
               {content}
             </h5>
           );
@@ -768,7 +768,7 @@ export function MarkdownView({
         if (block.type === "table") {
           return (
             <Surface key={idx} tone="card" radius="control" className="w-full max-w-full overflow-hidden">
-              <Table className="text-xs">
+              <Table className="text-compact">
                 <TableHeader>
                   <TableRow className="bg-surface-subtle hover:bg-surface-subtle">
                     {block.headers.map((header, hIdx) => (
@@ -782,7 +782,7 @@ export function MarkdownView({
                   {block.rows.map((row, rIdx) => (
                     <TableRow key={rIdx}>
                       {block.headers.map((_, cIdx) => (
-                        <TableCell key={cIdx} className="px-3 py-2 text-xs text-foreground">
+                        <TableCell key={cIdx} className="px-3 py-2 text-compact text-foreground">
                           {renderInline(row[cIdx] ?? "", effectiveUrlBase, headingLinkMap)}
                         </TableCell>
                       ))}

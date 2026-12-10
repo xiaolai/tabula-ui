@@ -1,6 +1,10 @@
 /* --- Tabula UI Base Layer, Layered Slot Focus Contracts, Press Physics, Touch & RTL Layout --- */
 
 @layer base {
+  html {
+    font-size: calc(var(--tb-font-size-base, 1rem) * var(--tb-font-scale, 1));
+  }
+
   html,
   body {
     margin: 0;
@@ -8,13 +12,16 @@
     scroll-padding-block-start: calc(var(--layout-header-h) + var(--space-4));
     background-color: var(--gv-surface-canvas);
     color: var(--foreground);
-    font-family: var(--font-sans);
-    font-size: calc(1rem * var(--tb-font-scale));
+    font-family: var(--font-sans, var(--tb-font-sans));
     line-height: var(--tb-prose-line-height);
     font-feature-settings: "cv11", "ss01";
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 1rem;
   }
 
   /* Wave N P1-11: Re-evaluate font-family on nested [lang] boundaries so regional :lang() CJK tokens take effect */
@@ -616,8 +623,8 @@
     border-radius: var(--radius-kbd);
     background-color: var(--surface-code);
     color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: var(--code-scale);
+    font-family: var(--tb-font-mono, var(--font-mono));
+    font-size: var(--code-scale, 0.9em);
     line-height: 1.15;
     vertical-align: baseline;
     box-decoration-break: clone;
@@ -727,6 +734,7 @@
 
   .tb-thread-bar {
     display: flex;
+    height: var(--layout-header-h);
     min-height: var(--layout-header-h);
   }
 
@@ -795,6 +803,21 @@
 
   html[data-single-pane="true"] .tb-solo-pane {
     display: none;
+  }
+}
+
+/* Utility-layer typography & layout locks so primitive utilities (e.g. Button .text-compact or header .h-12) cannot clobber inline code scale or topbar height */
+@layer utilities {
+  .tb-inline-code,
+  .tb-kbd-inline {
+    font-family: var(--tb-font-mono, var(--font-mono));
+    font-size: var(--code-scale, 0.9em);
+    line-height: 1.15;
+  }
+
+  .tb-thread-bar {
+    height: var(--layout-header-h);
+    min-height: var(--layout-header-h);
   }
 }
 

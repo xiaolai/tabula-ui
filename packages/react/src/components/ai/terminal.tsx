@@ -105,7 +105,13 @@ export function Terminal({
           ) : null}
         </div>
       </div>
-      <pre className="tb-scroll-thin tb-bidi-plaintext m-0 max-h-60 overflow-auto p-3.5 font-mono text-xs leading-relaxed">
+      <pre
+        tabIndex={0}
+        role="region"
+        aria-label={`${stripBidiOverrides(title) || "Terminal"} output`}
+        data-slot="code-scroll"
+        className="tb-scroll-thin tb-bidi-plaintext m-0 max-h-60 overflow-auto p-3.5 font-mono text-code leading-relaxed"
+      >
         {visibleLines.length === 0 ? (
           <span className="text-terminal-muted">No output.</span>
         ) : (

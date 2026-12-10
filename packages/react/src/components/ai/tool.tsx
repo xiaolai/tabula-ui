@@ -246,7 +246,7 @@ export function ToolInput({ input }: { input: unknown }) {
       </div>
       <pre
         className={cn(
-          "tb-bidi-plaintext m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-[var(--radius-control)] p-2.5 font-mono text-xs leading-compact",
+          "tb-bidi-plaintext m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-[var(--radius-control)] p-2.5 font-mono text-code leading-normal",
           isTerminal
             ? "border border-terminal-rule bg-terminal-ink text-terminal-fg"
             : isFlat
@@ -270,7 +270,7 @@ export function ToolOutput({ output, error }: { output?: string | null; error?: 
   return (
     <div
       className={cn(
-        "tb-bidi-plaintext rounded-[var(--radius-control)] p-3 font-mono text-xs leading-compact",
+        "tb-bidi-plaintext rounded-[var(--radius-control)] p-3 font-mono text-code leading-normal",
         isTerminal
           ? "border border-terminal-rule bg-terminal-ink text-terminal-fg"
           : isFlat

@@ -97,7 +97,7 @@ export const StackTrace = React.forwardRef<HTMLDivElement, StackTraceProps>(
             <CopyButton value={rawTrace} label={copyLabel} ariaLabel={copyLabel} />
           </div>
           <CollapsibleContent className="border-t border-border p-3">
-            <ol className="m-0 flex list-none flex-col gap-1.5 p-0 font-mono text-xs">
+            <ol className="m-0 flex list-none flex-col gap-1.5 p-0 font-mono text-code">
               {visibleFrames.map((frame) => {
                 const { internal: isInternalFrame } = frame;
                 return (

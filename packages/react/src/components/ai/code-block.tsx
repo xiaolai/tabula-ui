@@ -67,7 +67,15 @@ export function CodeBlock({
         </div>
       </div>
       <pre
-        className={`tb-bidi-plaintext m-0 overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-foreground ${
+        tabIndex={0}
+        role="region"
+        aria-label={
+          filename
+            ? `Code (${stripBidiOverrides(filename)})`
+            : `Code (${stripBidiOverrides(language) || "text"})`
+        }
+        data-slot="code-scroll"
+        className={`tb-bidi-plaintext m-0 overflow-x-auto p-3.5 font-mono text-code leading-relaxed text-foreground ${
           wrapped ? "whitespace-pre-wrap break-words" : ""
         }`}
       >
@@ -150,8 +158,7 @@ export function InlineCodeCopy({ code }: { code: string }) {
   return (
     <Button
       variant="ghost"
-      size="sm"
-      className="tb-inline-code h-auto rounded-[var(--radius-kbd)] font-normal"
+      className="tb-inline-code h-auto rounded-[var(--radius-kbd)] px-[0.35em] py-[0.1em] text-[length:var(--code-scale)] font-normal"
       onClick={() => void handleCopy()}
       title={copied ? messages.copied : `${messages.copy} ${safeCode}`}
       aria-label={copied ? `${messages.copied} ${safeCode}` : `${messages.copy} ${safeCode}`}
