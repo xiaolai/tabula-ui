@@ -320,7 +320,7 @@ describe("Wave N — P0-1, P0-2 & 8 React/A11y/Theme P1 Regressions from Wave M 
     expect(innerWrapper?.hasAttribute("data-theme")).toBe(false);
   });
 
-  it("P1-10: Active pill TabsTrigger and SegmentedControl item render border-border-control achieving >= 3.0:1 non-text contrast against bg-muted & bg-background across all 10 modes", () => {
+  it("P1-10: Active pill TabsTrigger and SegmentedControl item render whisper-soft hairline border-border on distinct bg-background (never harsh border-border-control-hover)", () => {
     render(
       <div>
         <Tabs defaultValue="t1">
