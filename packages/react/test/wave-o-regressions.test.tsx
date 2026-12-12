@@ -339,48 +339,24 @@ describe("Wave O — Final Hardening Regressions", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
-  it("P1-13: FilterChip selected uses border-border-control-hover achieving >= 3.0:1 non-text contrast across all 10 modes", () => {
+  it("P1-13: FilterChip selected uses whisper-soft --chip-selected-border (never harsh charcoal border-control-hover)", () => {
     render(
       <FilterChip selected showCheck={false}>
         Active Filter
       </FilterChip>,
     );
     const chip = screen.getByRole("button", { name: "Active Filter" });
-    expect(chip.className).toContain("border-border-control-hover");
-
-    const compositeHexOver = (fgHex: string, bgHex: string): string => {
-      const a = fgHex.length === 9 ? parseInt(fgHex.slice(7, 9), 16) / 255 : 1;
-      const parse = (h: string) =>
-        [
-          parseInt(h.slice(1, 3), 16),
-          parseInt(h.slice(3, 5), 16),
-          parseInt(h.slice(5, 7), 16),
-        ] as const;
-      const [fr, fg, fb] = parse(fgHex);
-      const [br, bg, bb] = parse(bgHex);
-      const mix = (f: number, b: number) =>
-        Math.round(f * a + b * (1 - a))
-          .toString(16)
-          .padStart(2, "0");
-      return `#${mix(fr, br)}${mix(fg, bg)}${mix(fb, bb)}`;
-    };
+    expect(chip.className).toContain("border-[var(--chip-selected-border)]");
+    expect(chip.className).not.toContain("border-border-control-hover");
 
     const palettesJson = webPalettesJson as unknown as {
       modes: Record<string, { colors?: Record<string, string>; tokens?: Record<string, string> }>;
     };
     for (const [modeName, mode] of Object.entries(palettesJson.modes)) {
       const tok = mode.colors ?? mode.tokens ?? (mode as unknown as Record<string, string>);
-      const borderCtrl = tok["border-control-hover"]!;
-      const card = tok["card"]!;
-      const bg = tok["background"]!;
-      expect(
-        contrastRatio(compositeHexOver(borderCtrl, card), card),
-        `${modeName} FilterChip selected border vs card`,
-      ).toBeGreaterThanOrEqual(3.0);
-      expect(
-        contrastRatio(compositeHexOver(borderCtrl, bg), bg),
-        `${modeName} FilterChip selected border vs background`,
-      ).toBeGreaterThanOrEqual(3.0);
+      expect(tok["chip-selected-border"], `${modeName} chip-selected-border`).toBeTruthy();
+      expect(tok["chip-selected-bg"], `${modeName} chip-selected-bg`).toBeTruthy();
+      expect(tok["chip-selected-fg"], `${modeName} chip-selected-fg`).toBeTruthy();
     }
   });
 

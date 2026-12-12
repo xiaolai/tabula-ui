@@ -82,7 +82,10 @@
   }
 
   [data-slot="segmented-item"][aria-checked="true"],
-  [data-slot="tab"][data-state="active"],
+  [data-slot="tab"][data-state="active"] {
+    box-shadow: var(--shadow-xs);
+  }
+
   [data-slot="slider-thumb"],
   [data-slot="video-player"] {
     box-shadow: var(--shadow-card);

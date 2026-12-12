@@ -1,6 +1,6 @@
 {
   "name": "@tabula-ui/react",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "WCAG 2.2 AA 10-mode React component kit, application shells, AI elements, and precompiled styles for Tabula UI.",
   "license": "MIT",
   "repository": {

@@ -45,7 +45,7 @@ export function FilterChip({
         "tb-motion-interactive tb-press inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border font-medium disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5 [&_svg]:shrink-0",
         CHIP_SIZE_CLASSES[size],
         selected
-          ? "border-border-control-hover bg-[var(--chip-selected-bg)] text-[var(--chip-selected-fg)]"
+          ? "border-[var(--chip-selected-border)] bg-[var(--chip-selected-bg)] text-[var(--chip-selected-fg)]"
           : "border-[var(--btn-chip-border)] bg-[var(--btn-chip-bg)] text-foreground hover:border-[var(--btn-chip-hover-border)] hover:bg-[var(--btn-chip-hover-bg)] hover:text-[var(--btn-chip-hover-fg)]",
         className,
       )}

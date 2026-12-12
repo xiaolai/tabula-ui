@@ -409,6 +409,11 @@ describe("@tabula-ui/tokens — 10-Mode Cross-Platform Parity (Web / JSON / Swif
       /html\[data-tb-input-modality="pointer"\]\s+\.gv-select:not\(\[aria-invalid="true"\]\):focus[\s\S]*border-color:\s*var\(--gv-border-field\);[\s\S]*box-shadow:\s*var\(--gv-shadow-field-focus\);/,
       "gv-tokens.css must keep field border unchanged and apply pure directional shadow on pointer focus"
     );
+    assert.match(
+      gvTokensCss,
+      /\.gv-seg-btn\.active,\s*\.gv-seg-btn\[aria-selected="true"\],[\s\S]*?\{[^}]*border-color:\s*var\(--gv-border\);[^}]*box-shadow:\s*var\(--gv-shadow-xs\);[^}]*\}/,
+      "gv-tokens.css active segmented pill must use whisper-soft var(--gv-border) + var(--gv-shadow-xs), never harsh charcoal --gv-border-control-hover"
+    );
 
     // Layer 4 component primitives must be 100% logical RTL (no physical left/right props)
     const layer4Start = gvTokensCss.indexOf("Layer 4: Base Reset");

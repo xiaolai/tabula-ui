@@ -50,7 +50,7 @@ export function SegmentedControl<T extends string = string>({
               "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-transparent font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5 [&_svg]:shrink-0",
               size === "sm" ? "h-7 px-3 text-xs" : "h-8 px-3.5 text-compact",
               selected
-                ? "border-border-control-hover bg-background text-foreground"
+                ? "border-border bg-background text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
