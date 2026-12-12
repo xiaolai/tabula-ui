@@ -376,11 +376,39 @@ describe("@tabula-ui/tokens — 10-Mode Cross-Platform Parity (Web / JSON / Swif
     assert.match(gvTokensCss, /@media \(forced-colors: active\)/);
     assert.match(gvTokensCss, /@media \(prefers-reduced-motion: reduce\)/);
     assert.match(gvTokensCss, /--gv-border-focus:/);
+    assert.match(gvTokensCss, /--gv-border-field:/);
     assert.match(gvTokensCss, /--gv-border-control:/);
     assert.match(gvTokensCss, /--gv-border-control-hover:/);
+    assert.match(gvTokensCss, /--gv-shadow-field:/);
+    assert.match(gvTokensCss, /--gv-shadow-field-hover:/);
+    assert.match(gvTokensCss, /--gv-shadow-field-focus:/);
+    assert.match(gvTokensCss, /--gv-shadow-composer:/);
+    assert.match(gvTokensCss, /--gv-focus-bloom-field-w:\s*1\.5px;/);
     assert.match(gvTokensCss, /--gv-focus-bloom-accent:/);
     assert.match(gvTokensCss, /--gv-focus-bloom-neutral:/);
     assert.match(gvTokensCss, /--gv-focus-bloom-destructive:/);
+
+    // Sidecar input primitives adopt Tabula UI tactile hairline field borders + directional lift shadows
+    assert.match(
+      gvTokensCss,
+      /\.gv-input\s*\{[^}]*border:\s*var\(--gv-border-width\)\s+solid\s+var\(--gv-border-field\);[^}]*box-shadow:\s*var\(--gv-shadow-field\);/s,
+      "gv-tokens.css .gv-input must use tactile --gv-border-field + --gv-shadow-field"
+    );
+    assert.match(
+      gvTokensCss,
+      /\.gv-input-pill\s*\{[^}]*border:\s*var\(--gv-border-width\)\s+solid\s+var\(--gv-border-field\);[^}]*box-shadow:\s*var\(--gv-shadow-field\);/s,
+      "gv-tokens.css .gv-input-pill must use tactile --gv-border-field + --gv-shadow-field"
+    );
+    assert.match(
+      gvTokensCss,
+      /\.gv-select,\s*\.l13-select\s*\{[^}]*border:\s*var\(--gv-border-width\)\s+solid\s+var\(--gv-border-field\);[^}]*box-shadow:\s*var\(--gv-shadow-field\);/s,
+      "gv-tokens.css .gv-select/.l13-select must use tactile --gv-border-field + --gv-shadow-field"
+    );
+    assert.match(
+      gvTokensCss,
+      /html\[data-tb-input-modality="pointer"\]\s+\.gv-select:not\(\[aria-invalid="true"\]\):focus[\s\S]*border-color:\s*var\(--gv-border-field\);[\s\S]*box-shadow:\s*var\(--gv-shadow-field-focus\);/,
+      "gv-tokens.css must keep field border unchanged and apply pure directional shadow on pointer focus"
+    );
 
     // Layer 4 component primitives must be 100% logical RTL (no physical left/right props)
     const layer4Start = gvTokensCss.indexOf("Layer 4: Base Reset");

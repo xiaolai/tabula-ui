@@ -321,12 +321,12 @@ kbd {
   block-size: var(--gv-control-md);
   color: var(--gv-fg);
   background: var(--gv-field-bg);
-  border: var(--gv-border-width) solid var(--gv-border-control);
+  border: var(--gv-border-width) solid var(--gv-border-field);
   border-radius: var(--gv-radius-pill);
   padding-block: var(--gv-space-0);
   padding-inline-start: var(--gv-space-3);
   padding-inline-end: var(--gv-select-pad-end);
-  box-shadow: var(--gv-shadow-control);
+  box-shadow: var(--gv-shadow-field);
   cursor: pointer;
   max-inline-size: 100%;
   overflow: hidden;
@@ -341,22 +341,24 @@ kbd {
 
 .gv-select:hover:not(:disabled),
 .l13-select:hover:not(:disabled) {
-  background: var(--gv-surface-hover);
-  border-color: var(--gv-border-control-hover);
+  background: var(--gv-field-bg);
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-hover);
 }
 
 .gv-select:focus:not(:focus-visible),
 .l13-select:focus:not(:focus-visible) {
   outline: none;
-  border-color: var(--gv-border-control-hover);
-  box-shadow: var(--gv-shadow-none);
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-focus);
 }
 
 .gv-select:focus-visible,
 .l13-select:focus-visible {
   outline: none;
-  border-color: var(--gv-border-control-hover);
-  box-shadow: 0 0 0 var(--gv-focus-bloom-w) var(--gv-focus-bloom-neutral);
+  border-color: var(--gv-border-field);
+  box-shadow: 0 0 0 var(--gv-focus-bloom-field-w) var(--gv-focus-bloom-neutral), var(--gv-shadow-field-focus);
+  transition-property: border-color, background-color, color, transform;
 }
 
 .gv-select:disabled,
@@ -384,7 +386,7 @@ kbd {
 .gv-select-wrap.has-filter .gv-select,
 .l13-select-wrap.has-filter .l13-select {
   background: var(--gv-accent-soft);
-  border-color: var(--gv-border-focus);
+  border-color: var(--gv-border-field);
   color: var(--gv-accent-tonal-fg);
   font-weight: 600;
 }
@@ -461,30 +463,33 @@ kbd {
   text-align: start;
   color: var(--gv-fg);
   background: var(--gv-field-bg);
-  border: var(--gv-border-width) solid var(--gv-border-control);
+  border: var(--gv-border-width) solid var(--gv-border-field);
   border-radius: var(--gv-radius-control);
   padding-block: var(--gv-space-2);
   padding-inline: var(--gv-space-2-5);
   outline: none;
-  box-shadow: none;
+  box-shadow: var(--gv-shadow-field);
   transition: border-color var(--gv-duration-base) var(--gv-ease-standard),
-    box-shadow var(--gv-duration-base) var(--gv-ease-standard);
+    box-shadow var(--gv-duration-base) var(--gv-ease-standard),
+    background-color var(--gv-duration-base) var(--gv-ease-standard);
 }
 
 .gv-input:hover:not(:disabled) {
-  border-color: var(--gv-border-control-hover);
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-hover);
 }
 
 .gv-input:focus:not(:focus-visible) {
   outline: none;
-  border-color: var(--gv-border-control-hover);
-  box-shadow: none;
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-focus);
 }
 
 .gv-input:focus-visible {
   outline: none;
-  border-color: var(--gv-border-control-hover);
-  box-shadow: 0 0 0 var(--gv-focus-bloom-w) var(--gv-focus-bloom-neutral);
+  border-color: var(--gv-border-field);
+  box-shadow: 0 0 0 var(--gv-focus-bloom-field-w) var(--gv-focus-bloom-neutral), var(--gv-shadow-field-focus);
+  transition-property: border-color, background-color;
 }
 
 .gv-input[aria-invalid="true"] {
@@ -494,7 +499,7 @@ kbd {
 .gv-input[aria-invalid="true"]:focus-visible {
   outline: none;
   border-color: var(--gv-danger);
-  box-shadow: 0 0 0 var(--gv-focus-bloom-w) var(--gv-focus-bloom-destructive);
+  box-shadow: 0 0 0 var(--gv-focus-bloom-field-w) var(--gv-focus-bloom-destructive), var(--gv-shadow-field-focus);
 }
 
 .gv-input-pill {
@@ -506,24 +511,28 @@ kbd {
   padding-inline-start: var(--gv-space-3);
   padding-inline-end: var(--gv-space-2);
   border-radius: var(--gv-radius-pill);
-  border: var(--gv-border-width) solid var(--gv-border-control);
+  border: var(--gv-border-width) solid var(--gv-border-field);
   background: var(--gv-field-bg);
+  box-shadow: var(--gv-shadow-field);
   transition: border-color var(--gv-duration-base) var(--gv-ease-standard),
-    box-shadow var(--gv-duration-base) var(--gv-ease-standard);
+    box-shadow var(--gv-duration-base) var(--gv-ease-standard),
+    background-color var(--gv-duration-base) var(--gv-ease-standard);
 }
 
 .gv-input-pill:hover {
-  border-color: var(--gv-border-control-hover);
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-hover);
 }
 
 .gv-input-pill:focus-within {
-  border-color: var(--gv-border-control-hover);
-  box-shadow: none;
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-focus);
 }
 
 .gv-input-pill:has(:focus-visible) {
-  border-color: var(--gv-border-control-hover);
-  box-shadow: 0 0 0 var(--gv-focus-bloom-w) var(--gv-focus-bloom-neutral);
+  border-color: var(--gv-border-field);
+  box-shadow: 0 0 0 var(--gv-focus-bloom-field-w) var(--gv-focus-bloom-neutral), var(--gv-shadow-field-focus);
+  transition-property: border-color, background-color;
 }
 
 .gv-input-pill:has([aria-invalid="true"]) {
@@ -532,7 +541,18 @@ kbd {
 
 .gv-input-pill:has([aria-invalid="true"]:focus-visible) {
   border-color: var(--gv-danger);
-  box-shadow: 0 0 0 var(--gv-focus-bloom-w) var(--gv-focus-bloom-destructive);
+  box-shadow: 0 0 0 var(--gv-focus-bloom-field-w) var(--gv-focus-bloom-destructive), var(--gv-shadow-field-focus);
+}
+
+/* Pointer-focus quiet override: browsers match :focus-visible on clicked text inputs;
+   keep tactile hairline border unchanged and lift with pure directional bottom-right shadow */
+html[data-tb-input-modality="pointer"] .gv-select:not([aria-invalid="true"]):focus,
+html[data-tb-input-modality="pointer"] .l13-select:not([aria-invalid="true"]):focus,
+html[data-tb-input-modality="pointer"] .gv-input:not([aria-invalid="true"]):focus,
+html[data-tb-input-modality="pointer"] .gv-input-pill:not(:has([aria-invalid="true"])):focus-within {
+  border-color: var(--gv-border-field);
+  box-shadow: var(--gv-shadow-field-focus);
+  transition-property: border-color, box-shadow, background-color;
 }
 
 .gv-input-pill input,
