@@ -102,6 +102,11 @@
           border-color: var(--gv-border-control-hover);
           box-shadow: 0 0 0 2px var(--gv-focus-bloom-neutral);
         }
+        html[data-tb-input-modality="pointer"] [data-slot="input"]:focus {
+          outline: 0;
+          border-color: var(--gv-border-control-hover);
+          box-shadow: none;
+        }
         .tb-muted {
           margin: 0;
           color: var(--gv-fg-muted);
