@@ -156,6 +156,13 @@
         root.setAttribute("data-theme", isNord ? "washi" : "nord-dark");
         root.setAttribute("data-appearance", isNord ? "light" : "dark");
       });
+      document.addEventListener("pointerdown", () => {
+        if (root.dataset.tbInputModality !== "pointer") root.dataset.tbInputModality = "pointer";
+      }, { capture: true, passive: true });
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "Tab" || e.key === "Escape") root.dataset.tbInputModality = "keyboard";
+      }, { capture: true });
     </script>
   </body>
 </html>
