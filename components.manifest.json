@@ -1,6 +1,6 @@
 {
   "schema": "tabula-components-manifest.v1",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "packages": {
     "tokens": "@tabula-ui/tokens",
     "react": "@tabula-ui/react",

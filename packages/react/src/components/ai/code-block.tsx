@@ -158,7 +158,7 @@ export function InlineCodeCopy({ code }: { code: string }) {
   return (
     <Button
       variant="ghost"
-      className="tb-inline-code h-auto rounded-[var(--radius-kbd)] px-[0.35em] py-[0.1em] text-[length:var(--code-scale)] font-normal"
+      className="tb-inline-code inline h-auto whitespace-normal rounded-[var(--radius-kbd)] px-[0.35em] py-[0.1em] text-start text-[length:var(--code-scale)] font-normal [overflow-wrap:anywhere]"
       onClick={() => void handleCopy()}
       title={copied ? messages.copied : `${messages.copy} ${safeCode}`}
       aria-label={copied ? `${messages.copied} ${safeCode}` : `${messages.copy} ${safeCode}`}

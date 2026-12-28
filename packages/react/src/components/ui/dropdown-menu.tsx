@@ -209,7 +209,7 @@ export function DropdownMenuShortcut({
     <kbd
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        "ms-auto font-mono text-micro tracking-wider text-muted-foreground",
+        "ms-auto font-mono text-micro tracking-[var(--tracking-caps)] text-muted-foreground",
         className,
       )}
       {...props}

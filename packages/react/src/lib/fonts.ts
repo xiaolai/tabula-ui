@@ -1,7 +1,7 @@
 /**
  * CJK & Latin typography helpers:
  * - Regional local() system-face routing for zh-CN/SG, zh-TW, zh-HK, ja, ko via browser FontFace API
- * - 34em / 1.75 line-height for CJK vs 37em / 1.625 for Latin
+ * - 36em / 1.8 line-height for CJK vs 37em / 1.6 for Latin
  * - Effective font scale clamping (0.85..2.0) forcing single-pane at >= 1.5
  */
 
@@ -280,19 +280,21 @@ export interface ProseMetrics {
 export function getProseMetrics(
   locale: string | null | undefined,
   proseMeasure: "compact" | "editorial" | "full" = "editorial",
-  cjkLineHeight: "auto" | "1.625" | "1.75" = "auto",
+  cjkLineHeight: "auto" | "1.625" | "1.75" | "1.8" = "auto",
 ): ProseMetrics {
   const cjk = isCjkLocale(locale);
-  const baseEm = cjk ? 34 : 37;
+  const baseEm = cjk ? 36 : 37;
   const measureEm = proseMeasure === "compact" ? baseEm - 4 : proseMeasure === "full" ? 64 : baseEm;
   const lineHeight =
-    cjkLineHeight === "1.75"
-      ? 1.75
-      : cjkLineHeight === "1.625"
-        ? 1.625
-        : cjk
-          ? 1.75
-          : 1.625;
+    cjkLineHeight === "1.8"
+      ? 1.8
+      : cjkLineHeight === "1.75"
+        ? 1.75
+        : cjkLineHeight === "1.625"
+          ? 1.625
+          : cjk
+            ? 1.8
+            : 1.6;
   return {
     measureEm,
     measure: `${measureEm}em`,

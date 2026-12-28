@@ -2,7 +2,20 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { TabulaProvider, cn } from "../src/index.ts";
+import {
+  Badge,
+  CardTitle,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DropdownMenuShortcut,
+  Label,
+  PageHeader,
+  SettingsSection,
+  TabulaProvider,
+  cn,
+  getProseMetrics,
+} from "../src/index.ts";
 import {
   CodeBlock,
   Commit,
@@ -98,6 +111,8 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
 
     const btn = screen.getByRole("button", { name: /pnpm test/i });
     expect(btn.className).toContain("tb-inline-code");
+    expect(btn.className).toContain("whitespace-normal");
+    expect(btn.className).toContain("[overflow-wrap:anywhere]");
     expect(btn.className).toContain("text-[length:var(--code-scale)]");
     expect(btn.className).not.toMatch(/\btext-compact\b/);
   });
@@ -195,5 +210,147 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
     expect(themeCss).toContain("--font-mono: var(--tb-font-mono);");
 
     expect(cn("text-xs text-foreground", "text-code")).toBe("text-foreground text-code");
+  });
+
+  it("exposes Plan A display/heading/caps tokens, html/body leading-normal, .tb-heading kerning/wrap, and .tb-prose-full opt-out", () => {
+    const tokensCss = fs.readFileSync(path.join(TOKENS_ROOT, "dist/web/tokens.css"), "utf8");
+    const componentsCss = fs.readFileSync(path.join(REACT_ROOT, "src/styles/components.css"), "utf8");
+    const distCss = readDistCssIfPresent();
+
+    expect(tokensCss).toContain("--tb-tracking-display: -0.025em;");
+    expect(tokensCss).toContain("--tb-leading-display: 1.15;");
+    expect(tokensCss).toContain("--tb-leading-heading: 1.2;");
+    expect(tokensCss).toContain("--tb-tracking-caps: 0.06em;");
+    expect(tokensCss).toContain("--tracking-tight: -0.02em;");
+    expect(tokensCss).toContain("--code-scale: 0.9em;");
+
+    expect(componentsCss).toMatch(
+      /html,\s*body\s*\{[\s\S]*?line-height:\s*var\(--leading-normal\);[\s\S]*?font-kerning:\s*normal;[\s\S]*?line-break:\s*strict;[\s\S]*?text-autospace:\s*normal;/
+    );
+    expect(componentsCss).toMatch(
+      /\.tb-heading\s*\{[\s\S]*?text-wrap:\s*balance;[\s\S]*?line-break:\s*strict;[\s\S]*?font-kerning:\s*normal;[\s\S]*?overflow-wrap:\s*break-word;/
+    );
+    expect(componentsCss).toMatch(/\.tb-prose-full\s*\{\s*max-width:\s*100%;\s*\}/);
+
+    if (distCss !== null) {
+      expect(distCss).toContain(".tb-prose-full{max-width:100%}");
+    }
+
+    expect(getProseMetrics("en")).toEqual({ measureEm: 37, measure: "37em", lineHeight: 1.6 });
+    expect(getProseMetrics("zh-CN")).toEqual({ measureEm: 36, measure: "36em", lineHeight: 1.8 });
+  });
+
+  it("MarkdownView omits max-w-full, uses flex-col gap-2.5 with heading proximity (mt > mb), text-pretty, and tb-tabular", () => {
+    const { container } = render(
+      <TabulaProvider>
+        <MarkdownView
+          source={[
+            "# Heading One",
+            "Intro paragraph text.",
+            "",
+            "## Heading Two",
+            "Second section body.",
+            "",
+            "### Heading Three",
+            "#### Heading Four",
+            "",
+            "> Quoted wisdom line.",
+            "",
+            "1. First ordered item",
+            "2. Second ordered item",
+            "",
+            "| Metric | Value |",
+            "| --- | --- |",
+            "| Latency | 12.4 ms |",
+          ].join("\n")}
+        />
+      </TabulaProvider>,
+    );
+
+    const root = container.querySelector('[data-slot="markdown-view"]');
+    expect(root?.className).toContain("tb-prose");
+    expect(root?.className).not.toContain("max-w-full");
+    expect(root?.className).toContain("flex-col");
+    expect(root?.className).toContain("gap-2.5");
+    expect(root?.className).not.toContain("space-y-2.5");
+
+    const h1 = screen.getByText("Heading One");
+    const h2 = screen.getByText("Heading Two");
+    const h3 = screen.getByText("Heading Three");
+    const h4 = screen.getByText("Heading Four");
+    expect(h1.className).toContain("mt-6");
+    expect(h1.className).toContain("mb-0.5");
+    expect(h1.className).toContain("leading-[1.18]");
+    expect(h1.className).toContain("tracking-[-0.025em]");
+    expect(h2.className).toContain("mt-5");
+    expect(h2.className).toContain("mb-0.5");
+    expect(h2.className).toContain("leading-[1.2]");
+    expect(h2.className).toContain("tracking-[-0.018em]");
+    expect(h3.className).toContain("mt-4");
+    expect(h3.className).toContain("mb-0");
+    expect(h4.className).toContain("mt-3.5");
+    expect(h4.className).toContain("mb-0");
+
+    const p = container.querySelector('[data-slot="markdown-view"] p');
+    const quote = container.querySelector('[data-slot="markdown-view"] blockquote');
+    const ol = container.querySelector('[data-slot="markdown-view"] ol');
+    const li = container.querySelector('[data-slot="markdown-view"] li');
+    const td = container.querySelector('[data-slot="markdown-view"] td');
+    expect(p?.className).toContain("text-pretty");
+    expect(quote?.className).toContain("text-pretty");
+    expect(li?.className).toContain("text-pretty");
+    expect(ol?.className).toContain("tb-tabular");
+    expect(td?.className).toContain("tb-tabular");
+  });
+
+  it("avoids leading-none on CardTitle, DialogTitle, and Label and applies updated primitive typography", () => {
+    const { container } = render(
+      <TabulaProvider>
+        <CardTitle>Card Heading gjpyq</CardTitle>
+        <Label htmlFor="sample-input">Field Label gjpyq</Label>
+        <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
+        <Badge>v1.0.3</Badge>
+        <PageHeader title="Page Title" description="Concise page description." />
+        <SettingsSection title="Preferences" description="Adjust defaults.">
+          <div>Body</div>
+        </SettingsSection>
+        <Dialog open>
+          <DialogContent>
+            <DialogTitle>Dialog Heading gjpyq</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </TabulaProvider>,
+    );
+
+    const cardTitle = screen.getByText("Card Heading gjpyq");
+    expect(cardTitle.className).toContain("leading-snug");
+    expect(cardTitle.className).toContain("tracking-[var(--tb-tracking-control)]");
+    expect(cardTitle.className).not.toContain("leading-none");
+
+    const label = screen.getByText("Field Label gjpyq");
+    expect(label.className).toContain("leading-snug");
+    expect(label.className).not.toContain("leading-none");
+
+    const dialogTitle = screen.getByText("Dialog Heading gjpyq");
+    expect(dialogTitle.className).toContain("leading-tight");
+    expect(dialogTitle.className).toContain("tracking-[var(--tb-tracking-display)]");
+    expect(dialogTitle.className).not.toContain("leading-none");
+
+    const shortcut = container.querySelector('[data-slot="dropdown-menu-shortcut"]');
+    expect(shortcut?.className).toContain("tracking-[var(--tracking-caps)]");
+
+    const badge = container.querySelector('[data-slot="badge"]');
+    expect(badge?.className).toContain("leading-tight");
+
+    const pageHeaderDesc = screen.getByText("Concise page description.");
+    expect(pageHeaderDesc.className).toContain("max-w-[65ch]");
+    expect(pageHeaderDesc.className).toContain("[text-wrap:pretty]");
+    expect(pageHeaderDesc.className).toContain("leading-relaxed");
+
+    const settingsHeader = container.querySelector('[data-slot="settings-section"] > div');
+    expect(settingsHeader?.className).toContain("gap-1");
+    expect(settingsHeader?.className).not.toContain("gap-1.5");
+    const settingsInner = container.querySelector('[data-slot="settings-section"] [data-slot="surface"] > div');
+    expect(settingsInner?.className).toContain("gap-5");
   });
 });

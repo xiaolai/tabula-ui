@@ -45,7 +45,7 @@ export function SettingsSection({
         className,
       )}
     >
-      <div className="flex min-w-0 flex-col gap-1.5 text-start">
+      <div className="flex min-w-0 flex-col gap-1 text-start">
         <div className="flex flex-wrap items-center gap-2">
           <h2
             id={headingId}
@@ -70,7 +70,7 @@ export function SettingsSection({
           tone === "danger" && "border-destructive/40",
         )}
       >
-        <div className="flex min-w-0 flex-col gap-4 p-5">{children}</div>
+        <div className="flex min-w-0 flex-col gap-5 p-5">{children}</div>
         {footer ? (
           <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border-subtle bg-surface-subtle/60 px-5 py-3">
             {footer}

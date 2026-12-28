@@ -46,7 +46,7 @@ export function PageHeader({
             {badge}
           </div>
           {description ? (
-            <p className="m-0 max-w-2xl text-sm text-muted-foreground">{description}</p>
+            <p className="m-0 max-w-[65ch] [text-wrap:pretty] leading-relaxed text-sm text-muted-foreground">{description}</p>
           ) : null}
         </div>
 

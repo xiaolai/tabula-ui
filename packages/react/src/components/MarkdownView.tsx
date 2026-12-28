@@ -698,7 +698,7 @@ export function MarkdownView({
     <div
       data-slot="markdown-view"
       lang={resolvedLang}
-      className={cn("tb-prose min-w-0 max-w-full space-y-2.5", proseClass, className)}
+      className={cn("tb-prose min-w-0 flex flex-col gap-2.5", proseClass, className)}
     >
       {blocks.map((block, idx) => {
         if (block.type === "code") {
@@ -740,27 +740,43 @@ export function MarkdownView({
           const headingId = headingIds.get(idx);
           if (block.level === 1) {
             return (
-              <h2 key={idx} id={headingId} className="tb-heading text-[1.35em] leading-tight font-semibold tracking-tight">
+              <h2
+                key={idx}
+                id={headingId}
+                className="tb-heading mt-6 first:mt-0 mb-0.5 text-[1.35em] leading-[1.18] tracking-[-0.025em] font-semibold"
+              >
                 {content}
               </h2>
             );
           }
           if (block.level === 2) {
             return (
-              <h3 key={idx} id={headingId} className="tb-heading text-[1.22em] leading-tight font-semibold">
+              <h3
+                key={idx}
+                id={headingId}
+                className="tb-heading mt-5 first:mt-0 mb-0.5 text-[1.22em] leading-[1.2] tracking-[-0.018em] font-semibold"
+              >
                 {content}
               </h3>
             );
           }
           if (block.level === 3) {
             return (
-              <h4 key={idx} id={headingId} className="tb-heading text-[1.12em] leading-tight font-medium">
+              <h4
+                key={idx}
+                id={headingId}
+                className="tb-heading mt-4 first:mt-0 mb-0 text-[1.12em] leading-[1.25] tracking-[-0.01em] font-medium"
+              >
                 {content}
               </h4>
             );
           }
           return (
-            <h5 key={idx} id={headingId} className="tb-heading text-[1.04em] leading-tight font-medium text-muted-foreground">
+            <h5
+              key={idx}
+              id={headingId}
+              className="tb-heading mt-3.5 first:mt-0 mb-0 text-[1.04em] leading-[1.3] font-medium text-muted-foreground"
+            >
               {content}
             </h5>
           );
@@ -782,7 +798,7 @@ export function MarkdownView({
                   {block.rows.map((row, rIdx) => (
                     <TableRow key={rIdx}>
                       {block.headers.map((_, cIdx) => (
-                        <TableCell key={cIdx} className="px-3 py-2 text-compact text-foreground">
+                        <TableCell key={cIdx} className="px-3 py-2 text-compact text-foreground tb-tabular">
                           {renderInline(row[cIdx] ?? "", effectiveUrlBase, headingLinkMap)}
                         </TableCell>
                       ))}
@@ -808,7 +824,7 @@ export function MarkdownView({
           return (
             <ul key={idx} className={cn("space-y-1", hasTasks ? "list-none ps-1" : "list-disc ps-5")}>
               {block.items.map((item, j) => (
-                <li key={j} className={item.taskChecked !== undefined ? "flex items-start gap-2" : undefined}>
+                <li key={j} className={cn("text-pretty", item.taskChecked !== undefined && "flex items-start gap-2")}>
                   {item.taskChecked !== undefined ? (
                     <Checkbox
                       checked={item.taskChecked}
@@ -825,9 +841,9 @@ export function MarkdownView({
         }
         if (block.type === "ol") {
           return (
-            <ol key={idx} start={block.start} className="list-decimal space-y-1 ps-5">
+            <ol key={idx} start={block.start} className="list-decimal space-y-1 ps-5 tb-tabular">
               {block.items.map((item, j) => (
-                <li key={j}>{renderInline(item.text, effectiveUrlBase, headingLinkMap)}</li>
+                <li key={j} className="text-pretty">{renderInline(item.text, effectiveUrlBase, headingLinkMap)}</li>
               ))}
             </ol>
           );
@@ -836,7 +852,7 @@ export function MarkdownView({
           return (
             <blockquote
               key={idx}
-              className="border-s-2 border-border ps-3 text-muted-foreground italic"
+              className="border-s-2 border-border ps-3 text-muted-foreground italic text-pretty"
             >
               {block.lines.map((line, j) => (
                 <Fragment key={j}>
@@ -848,7 +864,7 @@ export function MarkdownView({
           );
         }
         return (
-          <p key={idx} className="m-0">
+          <p key={idx} className="m-0 text-pretty">
             {block.text.split("\n").map((line, j) => (
               <Fragment key={j}>
                 {j > 0 ? <br /> : null}

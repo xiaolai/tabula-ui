@@ -13,7 +13,10 @@
     background-color: var(--gv-surface-canvas);
     color: var(--foreground);
     font-family: var(--font-sans, var(--tb-font-sans));
-    line-height: var(--tb-prose-line-height);
+    line-height: var(--leading-normal);
+    font-kerning: normal;
+    line-break: strict;
+    text-autospace: normal;
     font-feature-settings: "cv11", "ss01";
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
@@ -563,6 +566,8 @@
   .tb-heading {
     text-wrap: balance;
     line-break: strict;
+    font-kerning: normal;
+    overflow-wrap: break-word;
   }
 
   .tb-prose {
@@ -821,6 +826,10 @@
   .tb-thread-bar {
     height: var(--layout-header-h);
     min-height: var(--layout-header-h);
+  }
+
+  .tb-prose-full {
+    max-width: 100%;
   }
 }
 

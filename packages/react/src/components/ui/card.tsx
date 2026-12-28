@@ -44,7 +44,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttribut
       ref={ref}
       data-slot="card-title"
       className={cn(
-        "text-sm font-semibold leading-none tracking-[var(--tracking-tight)] text-card-foreground",
+        "text-sm font-semibold leading-snug tracking-[var(--tb-tracking-control)] text-card-foreground",
         className,
       )}
       {...props}
