@@ -595,10 +595,19 @@ export function applyDisplayProfileToDocument(
   const fontScale = safeProfile.typography?.fontScale ?? 1.0;
   const effectiveScale = clampEffectiveFontScale(1.0, fontScale);
   target.style.setProperty("--tb-font-scale", String(effectiveScale));
-  if (isSinglePaneForced(effectiveScale) || safeProfile.layout?.paneMode === "single") {
+  const explicitSingle = safeProfile.layout?.paneMode === "single";
+  if (explicitSingle) {
     target.setAttribute("data-single-pane", "true");
+    target.setAttribute("data-single-pane-explicit", "true");
+    target.removeAttribute("data-single-pane-forced");
+  } else if (isSinglePaneForced(effectiveScale)) {
+    target.setAttribute("data-single-pane", "true");
+    target.removeAttribute("data-single-pane-explicit");
+    target.setAttribute("data-single-pane-forced", "true");
   } else {
     target.removeAttribute("data-single-pane");
+    target.removeAttribute("data-single-pane-explicit");
+    target.removeAttribute("data-single-pane-forced");
   }
 
   const codeScale = clampCodeScale(safeProfile.typography?.codeScale ?? 0.9);

@@ -119,8 +119,15 @@ export function applyTypographyToDocument(
   target.style.setProperty("--tb-font-scale", String(scale));
   if (isSinglePaneForced(scale)) {
     target.setAttribute("data-single-pane", "true");
-  } else {
+    if (!target.hasAttribute("data-single-pane-explicit")) {
+      target.setAttribute("data-single-pane-forced", "true");
+    }
+  } else if (
+    target.getAttribute("data-single-pane-forced") === "true" &&
+    !target.hasAttribute("data-single-pane-explicit")
+  ) {
     target.removeAttribute("data-single-pane");
+    target.removeAttribute("data-single-pane-forced");
   }
 
   const fontFamily: TabulaFontFamilyPreset =

@@ -384,6 +384,25 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
     applyTypographyToDocument({ fontSizePx: 16 }, host);
     expect(host.getAttribute("data-single-pane")).toBeNull();
 
+    // Explicit DisplayProfile layout.paneMode="single" survives typography updates
+    const { applyDisplayProfileToDocument, DEFAULT_DISPLAY_PROFILE } = await import(
+      "../src/lib/display-profile.ts"
+    );
+    expect(
+      applyDisplayProfileToDocument(
+        { schema: "tabula-display-profile.v1", layout: { paneMode: "single" } },
+        host,
+      ),
+    ).toBe(true);
+    expect(host.getAttribute("data-single-pane")).toBe("true");
+    applyTypographyToDocument({ fontFamily: "serif" }, host);
+    expect(host.getAttribute("data-single-pane")).toBe("true");
+    applyTypographyToDocument({ fontSizePx: 24 }, host);
+    applyTypographyToDocument({ fontSizePx: 16 }, host);
+    expect(host.getAttribute("data-single-pane")).toBe("true");
+    expect(applyDisplayProfileToDocument(DEFAULT_DISPLAY_PROFILE, host)).toBe(true);
+    expect(host.getAttribute("data-single-pane")).toBeNull();
+
     // Switching back to sans + auto clears inline overrides cleanly
     applyTypographyToDocument(
       { fontSizePx: 16, fontFamily: "sans", cjkTracking: "normal", cjkLineHeight: "auto" },
@@ -400,9 +419,6 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
     expect(host.getAttribute("data-cjk-tracking")).toBe("normal");
 
     // DisplayProfile reset clears prior typography overrides cleanly
-    const { applyDisplayProfileToDocument, DEFAULT_DISPLAY_PROFILE } = await import(
-      "../src/lib/display-profile.ts"
-    );
     expect(
       applyDisplayProfileToDocument(
         {
