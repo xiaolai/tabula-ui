@@ -1,4 +1,31 @@
-import type { PairedThemeMeta, ThemeMeta, ThemePack } from "@tabula-ui/react";
+export interface ThemePackPairedMeta {
+  readonly id: string;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly summary: string;
+  readonly swatchVar: string;
+  readonly lightThemeId: string;
+  readonly darkThemeId: string;
+}
+
+export interface ThemePackModeMeta {
+  readonly id: string;
+  readonly pairedTheme: string;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly group: "paired";
+  readonly scheme: "light" | "dark";
+  readonly dataTheme: string;
+  readonly dataAppearance: "light" | "dark";
+  readonly cardTheme: string;
+  readonly summary: string;
+}
+
+export interface ThemePackManifest {
+  readonly id?: string;
+  readonly pairedThemes: readonly ThemePackPairedMeta[];
+  readonly modes: readonly ThemePackModeMeta[];
+}
 
 export interface ModeShadows {
   readonly xs: string;
@@ -78,10 +105,7 @@ export interface ModeCompileReport {
 
 export interface CompiledThemePack {
   readonly css: string;
-  readonly manifest: ThemePack & {
-    readonly pairedThemes: readonly PairedThemeMeta[];
-    readonly modes: readonly ThemeMeta[];
-  };
+  readonly manifest: ThemePackManifest;
   readonly report: {
     readonly strict: boolean;
     readonly modes: Readonly<Record<string, ModeCompileReport>>;

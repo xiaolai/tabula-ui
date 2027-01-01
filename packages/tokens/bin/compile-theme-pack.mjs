@@ -3,6 +3,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { compileThemePack } from "../src/theme-pack.mjs";
 
+function takeOptionValue(argv, index, flag) {
+  const value = argv[index + 1];
+  if (value === undefined || value === "" || value.startsWith("--")) {
+    throw new Error(`Missing value for flag: ${flag}`);
+  }
+  return value;
+}
+
 function parseArgs(argv) {
   const opts = {
     input: null,
@@ -14,14 +22,18 @@ function parseArgs(argv) {
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === "--input" && argv[i + 1]) {
-      opts.input = argv[++i];
-    } else if (arg === "--css" && argv[i + 1]) {
-      opts.css = argv[++i];
-    } else if (arg === "--meta" && argv[i + 1]) {
-      opts.meta = argv[++i];
-    } else if (arg === "--ts" && argv[i + 1]) {
-      opts.ts = argv[++i];
+    if (arg === "--input") {
+      opts.input = takeOptionValue(argv, i, arg);
+      i += 1;
+    } else if (arg === "--css") {
+      opts.css = takeOptionValue(argv, i, arg);
+      i += 1;
+    } else if (arg === "--meta") {
+      opts.meta = takeOptionValue(argv, i, arg);
+      i += 1;
+    } else if (arg === "--ts") {
+      opts.ts = takeOptionValue(argv, i, arg);
+      i += 1;
     } else if (arg === "--no-strict") {
       opts.strict = false;
     } else if (arg === "--check") {

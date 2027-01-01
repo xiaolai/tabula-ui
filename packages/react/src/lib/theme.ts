@@ -279,8 +279,46 @@ const RESERVED_THEME_IDS = new Set<string>([
   ...(Object.keys(LEGACY_THEME_TO_PAIRED) as LegacyThemeId[]),
 ]);
 
-const customPairedRegistry = new Map<string, { meta: PairedThemeMeta; count: number }>();
-const customModeRegistry = new Map<string, { meta: ThemeMeta; count: number }>();
+const customPairedRegistry = new Map<string, Map<symbol, PairedThemeMeta>>();
+const customModeRegistry = new Map<string, Map<symbol, ThemeMeta>>();
+
+function getLatestEntry<T>(entries: Map<symbol, T> | undefined): T | undefined {
+  if (!entries || entries.size === 0) return undefined;
+  let latest: T | undefined;
+  for (const value of entries.values()) {
+    latest = value;
+  }
+  return latest;
+}
+
+function findScopedMode(id: string, themePacks?: readonly ThemePack[]): ThemeMeta | undefined {
+  if (themePacks) {
+    for (let i = themePacks.length - 1; i >= 0; i -= 1) {
+      const pack = themePacks[i]!;
+      for (let j = pack.modes.length - 1; j >= 0; j -= 1) {
+        const mode = pack.modes[j]!;
+        if (mode.id === id) return mode;
+      }
+    }
+  }
+  return getLatestEntry(customModeRegistry.get(id));
+}
+
+function findScopedPaired(
+  id: string,
+  themePacks?: readonly ThemePack[],
+): PairedThemeMeta | undefined {
+  if (themePacks) {
+    for (let i = themePacks.length - 1; i >= 0; i -= 1) {
+      const pack = themePacks[i]!;
+      for (let j = pack.pairedThemes.length - 1; j >= 0; j -= 1) {
+        const paired = pack.pairedThemes[j]!;
+        if (paired.id === id) return paired;
+      }
+    }
+  }
+  return getLatestEntry(customPairedRegistry.get(id));
+}
 
 function assertSafeCustomId(id: string, kind: string): void {
   if (typeof id !== "string" || !SAFE_PACK_ID_RE.test(id)) {
@@ -291,34 +329,46 @@ function assertSafeCustomId(id: string, kind: string): void {
   }
 }
 
-export function registerThemePack(pack: ThemePack): () => void {
+export function validateThemePack(pack: ThemePack): void {
   if (!pack || !Array.isArray(pack.pairedThemes) || !Array.isArray(pack.modes)) {
     throw new Error("ThemePack must provide pairedThemes and modes arrays");
   }
-  const pairedIds: string[] = [];
-  const modeIds: string[] = [];
-
   for (const p of pack.pairedThemes) {
     assertSafeCustomId(p.id, "paired");
     assertSafeCustomId(p.lightThemeId, "light mode");
     assertSafeCustomId(p.darkThemeId, "dark mode");
-    pairedIds.push(p.id);
   }
   for (const m of pack.modes) {
     assertSafeCustomId(m.id, "mode");
     if (m.scheme !== "light" && m.scheme !== "dark") {
       throw new Error(`Custom mode "${m.id}" has invalid scheme "${String(m.scheme)}"`);
     }
-    modeIds.push(m.id);
   }
+}
+
+export function registerThemePack(pack: ThemePack): () => void {
+  validateThemePack(pack);
+  const token = Symbol();
+  const pairedIds: string[] = [];
+  const modeIds: string[] = [];
 
   for (const p of pack.pairedThemes) {
-    const existing = customPairedRegistry.get(p.id);
-    customPairedRegistry.set(p.id, { meta: p, count: (existing?.count ?? 0) + 1 });
+    let entries = customPairedRegistry.get(p.id);
+    if (!entries) {
+      entries = new Map<symbol, PairedThemeMeta>();
+      customPairedRegistry.set(p.id, entries);
+    }
+    entries.set(token, p);
+    pairedIds.push(p.id);
   }
   for (const m of pack.modes) {
-    const existing = customModeRegistry.get(m.id);
-    customModeRegistry.set(m.id, { meta: m, count: (existing?.count ?? 0) + 1 });
+    let entries = customModeRegistry.get(m.id);
+    if (!entries) {
+      entries = new Map<symbol, ThemeMeta>();
+      customModeRegistry.set(m.id, entries);
+    }
+    entries.set(token, m);
+    modeIds.push(m.id);
   }
 
   let released = false;
@@ -326,42 +376,67 @@ export function registerThemePack(pack: ThemePack): () => void {
     if (released) return;
     released = true;
     for (const id of pairedIds) {
-      const entry = customPairedRegistry.get(id);
-      if (!entry) continue;
-      if (entry.count <= 1) customPairedRegistry.delete(id);
-      else entry.count -= 1;
+      const entries = customPairedRegistry.get(id);
+      if (!entries) continue;
+      entries.delete(token);
+      if (entries.size === 0) customPairedRegistry.delete(id);
     }
     for (const id of modeIds) {
-      const entry = customModeRegistry.get(id);
-      if (!entry) continue;
-      if (entry.count <= 1) customModeRegistry.delete(id);
-      else entry.count -= 1;
+      const entries = customModeRegistry.get(id);
+      if (!entries) continue;
+      entries.delete(token);
+      if (entries.size === 0) customModeRegistry.delete(id);
     }
   };
 }
 
-export function getRegisteredPairedThemes(): readonly PairedThemeMeta[] {
-  if (customPairedRegistry.size === 0) return PAIRED_THEMES;
-  const out = [...PAIRED_THEMES];
-  for (const entry of customPairedRegistry.values()) {
-    out.push(entry.meta);
+export function getRegisteredPairedThemes(
+  themePacks?: readonly ThemePack[],
+): readonly PairedThemeMeta[] {
+  const hasContext = Boolean(themePacks && themePacks.length > 0);
+  if (customPairedRegistry.size === 0 && !hasContext) return PAIRED_THEMES;
+  const merged = new Map<string, PairedThemeMeta>();
+  for (const [id, entries] of customPairedRegistry) {
+    const latest = getLatestEntry(entries);
+    if (latest) merged.set(id, latest);
   }
-  return out;
+  if (themePacks) {
+    for (const pack of themePacks) {
+      for (const p of pack.pairedThemes) {
+        merged.set(p.id, p);
+      }
+    }
+  }
+  return merged.size === 0 ? PAIRED_THEMES : [...PAIRED_THEMES, ...merged.values()];
 }
 
-export function getRegisteredThemeCatalog(): readonly ThemeMeta[] {
-  if (customModeRegistry.size === 0) return THEME_CATALOG;
-  const out = [...THEME_CATALOG];
-  for (const entry of customModeRegistry.values()) {
-    out.push(entry.meta);
+export function getRegisteredThemeCatalog(
+  themePacks?: readonly ThemePack[],
+): readonly ThemeMeta[] {
+  const hasContext = Boolean(themePacks && themePacks.length > 0);
+  if (customModeRegistry.size === 0 && !hasContext) return THEME_CATALOG;
+  const merged = new Map<string, ThemeMeta>();
+  for (const [id, entries] of customModeRegistry) {
+    const latest = getLatestEntry(entries);
+    if (latest) merged.set(id, latest);
   }
-  return out;
+  if (themePacks) {
+    for (const pack of themePacks) {
+      for (const m of pack.modes) {
+        merged.set(m.id, m);
+      }
+    }
+  }
+  return merged.size === 0 ? THEME_CATALOG : [...THEME_CATALOG, ...merged.values()];
 }
 
-/** Resolves any canonical, custom registered, or legacy theme ID to a canonical mode id. */
-export function resolveCanonicalThemeId(raw: string | null | undefined): CanonicalThemeId | null {
+/** Resolves any canonical, custom registered/scoped, or legacy theme ID to a canonical mode id. */
+export function resolveCanonicalThemeId(
+  raw: string | null | undefined,
+  themePacks?: readonly ThemePack[],
+): CanonicalThemeId | null {
   if (!raw) return null;
-  if (CANONICAL_THEME_BY_ID.has(raw) || customModeRegistry.has(raw)) {
+  if (CANONICAL_THEME_BY_ID.has(raw) || findScopedMode(raw, themePacks)) {
     return raw as CanonicalThemeId;
   }
   if (Object.hasOwn(LEGACY_THEME_TO_PAIRED, raw)) {
@@ -370,34 +445,44 @@ export function resolveCanonicalThemeId(raw: string | null | undefined): Canonic
   return null;
 }
 
-export function getThemeMeta(id: ThemeId): ThemeMeta {
-  const canonical = resolveCanonicalThemeId(id);
+export function getThemeMeta(id: ThemeId, themePacks?: readonly ThemePack[]): ThemeMeta {
+  const canonical = resolveCanonicalThemeId(id, themePacks);
   if (!canonical) {
     throw new Error(`Unknown Tabula theme id: "${String(id)}"`);
   }
-  return CANONICAL_THEME_BY_ID.get(canonical) ?? customModeRegistry.get(canonical)!.meta;
+  return CANONICAL_THEME_BY_ID.get(canonical) ?? findScopedMode(canonical, themePacks)!;
 }
 
-export function getPairedThemeId(theme: PairedThemeId, dark: boolean): CanonicalThemeId {
+export function getPairedThemeId(
+  theme: PairedThemeId,
+  dark: boolean,
+  themePacks?: readonly ThemePack[],
+): CanonicalThemeId {
   const meta =
     BUILTIN_PAIRED_BY_ID.get(theme) ??
-    customPairedRegistry.get(theme)?.meta ??
+    findScopedPaired(theme, themePacks) ??
     PAIRED_THEMES[0]!;
   return dark ? meta.darkThemeId : meta.lightThemeId;
 }
 
-export function getPairedThemeForMode(themeId: string | null | undefined): PairedThemeId {
-  const canonical = resolveCanonicalThemeId(themeId);
+export function getPairedThemeForMode(
+  themeId: string | null | undefined,
+  themePacks?: readonly ThemePack[],
+): PairedThemeId {
+  const canonical = resolveCanonicalThemeId(themeId, themePacks);
   if (!canonical) return "washi-sumi";
-  const meta = CANONICAL_THEME_BY_ID.get(canonical) ?? customModeRegistry.get(canonical)?.meta;
+  const meta = CANONICAL_THEME_BY_ID.get(canonical) ?? findScopedMode(canonical, themePacks);
   return meta?.pairedTheme ?? "washi-sumi";
 }
 
-export function getActivePairedTheme(rootEl?: HTMLElement | null): PairedThemeId {
+export function getActivePairedTheme(
+  rootEl?: HTMLElement | null,
+  themePacks?: readonly ThemePack[],
+): PairedThemeId {
   if (typeof document === "undefined" && !rootEl) return "washi-sumi";
   const target = rootEl ?? document.documentElement;
   const theme = target.getAttribute("data-theme") ?? "";
-  return getPairedThemeForMode(theme);
+  return getPairedThemeForMode(theme, themePacks);
 }
 
 export interface TabulaRootAttributesInput {
@@ -421,13 +506,16 @@ export interface TabulaRootAttributes {
  * `className="dark"`, `dir`, `data-density`, and `--tb-density-pad`) for seeding `<html>`
  * or a scoped container on first paint before client hydration (Wave J).
  */
-export function getTabulaRootAttributes(input: TabulaRootAttributesInput = {}): TabulaRootAttributes {
+export function getTabulaRootAttributes(
+  input: TabulaRootAttributesInput = {},
+  themePacks?: readonly ThemePack[],
+): TabulaRootAttributes {
   const attrs: TabulaRootAttributes = {};
   if (input.dir === "ltr" || input.dir === "rtl") {
     attrs.dir = input.dir;
   }
   if (input.theme !== undefined && input.theme !== "system") {
-    const meta = getThemeMeta(input.theme);
+    const meta = getThemeMeta(input.theme, themePacks);
     attrs["data-theme"] = meta.dataTheme;
     attrs["data-appearance"] = meta.dataAppearance;
     if (meta.scheme === "dark") {
@@ -452,6 +540,7 @@ export function applyThemeToDocument(
   selection: ThemeSelection,
   rootEl?: HTMLElement | null,
   appearance?: "system" | "light" | "dark",
+  themePacks?: readonly ThemePack[],
 ): void {
   const root = rootEl ?? (typeof document !== "undefined" ? document.documentElement : null);
   if (!root) return;
@@ -466,21 +555,24 @@ export function applyThemeToDocument(
     }
     return;
   }
-  const meta = getThemeMeta(selection);
+  const meta = getThemeMeta(selection, themePacks);
   root.setAttribute("data-theme", meta.dataTheme);
   root.setAttribute("data-appearance", meta.dataAppearance);
   root.classList.toggle("dark", meta.scheme === "dark");
 }
 
-export function isDocumentDark(rootEl?: HTMLElement | null): boolean {
+export function isDocumentDark(
+  rootEl?: HTMLElement | null,
+  themePacks?: readonly ThemePack[],
+): boolean {
   if (typeof document === "undefined" && !rootEl) return false;
   const root = rootEl ?? document.documentElement;
   const theme = root.getAttribute("data-theme");
-  const canonical = resolveCanonicalThemeId(theme);
+  const canonical = resolveCanonicalThemeId(theme, themePacks);
   if (canonical) {
     if (DARK_THEME_IDS.has(canonical)) return true;
     if (LIGHT_THEME_IDS.has(canonical)) return false;
-    const custom = customModeRegistry.get(canonical)?.meta;
+    const custom = findScopedMode(canonical, themePacks);
     if (custom) return custom.scheme === "dark";
   }
   const app = root.getAttribute("data-appearance");

@@ -1,4 +1,9 @@
-import { PAIRED_THEMES, type PairedThemeId, type PairedThemeMeta } from "../lib/theme.ts";
+import {
+  getRegisteredPairedThemes,
+  type PairedThemeId,
+  type PairedThemeMeta,
+} from "../lib/theme.ts";
+import { useThemePacks } from "../provider/TabulaProvider.tsx";
 import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
@@ -16,10 +21,12 @@ export interface PairedThemeMenuItemsProps {
 export function PairedThemeMenuItems({
   value,
   onValueChange,
-  themes = PAIRED_THEMES,
+  themes,
   label = "Palette · This browser",
   optionTestIdPrefix,
 }: PairedThemeMenuItemsProps) {
+  const themePacks = useThemePacks();
+  const resolvedThemes = themes ?? getRegisteredPairedThemes(themePacks);
   return (
     <>
       <DropdownMenuLabel className="tb-group-label">
@@ -29,7 +36,7 @@ export function PairedThemeMenuItems({
         value={value}
         onValueChange={(val) => onValueChange(val as PairedThemeId)}
       >
-        {themes.map((theme) => (
+        {resolvedThemes.map((theme) => (
           <DropdownMenuRadioItem
             key={theme.id}
             value={theme.id}

@@ -4,8 +4,8 @@ import type { DisplayProfileV1 } from "../lib/display-profile.ts";
 import {
   applyThemeToDocument,
   getTabulaRootAttributes,
-  registerThemePack,
   resolveCanonicalThemeId,
+  validateThemePack,
   type ThemePack,
   type ThemeSelection,
 } from "../lib/theme.ts";
@@ -169,6 +169,12 @@ const TabulaContext = React.createContext<TabulaContextValue>({
 
 const TabulaHasParentContext = React.createContext<boolean>(false);
 const TabulaScopeRefContext = React.createContext<React.RefObject<HTMLElement | null> | null>(null);
+const EMPTY_THEME_PACKS: readonly ThemePack[] = [];
+export const ThemePackContext = React.createContext<readonly ThemePack[]>(EMPTY_THEME_PACKS);
+
+export function useThemePacks(): readonly ThemePack[] {
+  return React.useContext(ThemePackContext);
+}
 
 function detectDocumentDirection(rootEl?: HTMLElement | null): TabulaDirection {
   const target = rootEl ?? (typeof document !== "undefined" ? document.documentElement : null);
@@ -202,27 +208,14 @@ export function TabulaProvider({
   // wrapper element instead of mutating `document.documentElement` and clobbering the root provider.
   const isNestedAutoScoped = hasParentProvider && !rootEl;
 
-  // Register custom ThemePack synchronously before computing root/scope attributes so SSR and first paint
-  // recognize custom mode ids without flash, while keeping ref-counted cleanup StrictMode-safe.
-  const packCleanupRef = React.useRef<{ pack: ThemePack; unregister: () => void } | null>(null);
-  if (themePack && packCleanupRef.current?.pack !== themePack) {
-    packCleanupRef.current?.unregister();
-    packCleanupRef.current = { pack: themePack, unregister: registerThemePack(themePack) };
-  } else if (!themePack && packCleanupRef.current) {
-    packCleanupRef.current.unregister();
-    packCleanupRef.current = null;
-  }
-
-  React.useEffect(() => {
-    if (themePack && packCleanupRef.current?.pack !== themePack) {
-      packCleanupRef.current?.unregister();
-      packCleanupRef.current = { pack: themePack, unregister: registerThemePack(themePack) };
-    }
-    return () => {
-      packCleanupRef.current?.unregister();
-      packCleanupRef.current = null;
-    };
-  }, [themePack]);
+  // Scope custom ThemePacks via React Context instead of mutating the module-global registry
+  // so SSR requests never leak, StrictMode cleanups never race, and nested providers compose cleanly.
+  const parentThemePacks = React.useContext(ThemePackContext);
+  const contextPacks = React.useMemo<readonly ThemePack[]>(() => {
+    if (!themePack) return parentThemePacks;
+    validateThemePack(themePack);
+    return parentThemePacks.length === 0 ? [themePack] : [...parentThemePacks, themePack];
+  }, [parentThemePacks, themePack]);
 
   const mergedMessages = React.useMemo<TabulaMessages>(
     () => ({ ...DEFAULT_TABULA_MESSAGES, ...messages }),
@@ -331,7 +324,7 @@ export function TabulaProvider({
     if (!target) return;
     const snap = snapshotRef.current?.target === target ? snapshotRef.current : null;
     if (theme !== undefined) {
-      applyThemeToDocument(theme, target, appearance);
+      applyThemeToDocument(theme, target, appearance, contextPacks);
       // Wave H & O: Removing host attrs via `theme="system"` IS a provider-owned mutation (and preserves
       // explicit `appearance="light"|"dark"` matching `getTabulaRootAttributes`), so keep ownership active
       // to restore the host snapshot on unmount, `rootEl` switch, or transition back to `undefined`.
@@ -371,7 +364,7 @@ export function TabulaProvider({
     // drop redundant preset `data-theme`/`data-appearance` from the inner wrapper so inline DisplayProfile
     // overrides written on `<html>`/`rootEl` are never shadowed by a nested `[data-theme]` rule.
     setRootAttrsApplied(true);
-  }, [theme, appearance, density, rootEl, isNestedAutoScoped]);
+  }, [theme, appearance, density, rootEl, isNestedAutoScoped, contextPacks]);
 
   // Track global pointer vs keyboard input modality on <html> so clicked text inputs keep a quiet 1px
   // accent hairline while keyboard Tab navigation always paints the WCAG 2.2 AA 1.5px focus bloom.
@@ -472,7 +465,7 @@ export function TabulaProvider({
       (appearance !== undefined && appearance !== "system") ||
       density !== "balanced");
   const scopeAttrs = hasScopeOverrides
-    ? getTabulaRootAttributes({ theme, appearance, density, dir })
+    ? getTabulaRootAttributes({ theme, appearance, density, dir }, contextPacks)
     : null;
   // Nested providers without explicit `portalContainer` expose a real `[data-tabula-scope]`
   // so portaled overlays inherit the nested theme/dir; top-level SSR wrappers (or providers with explicit
@@ -483,33 +476,35 @@ export function TabulaProvider({
   // updating attributes in place so toggling `theme` never remounts descendants AND hydrated top-level
   // providers never shadow `<html>`/`rootEl` inline DisplayProfile overrides.
   return (
-    <TabulaHasParentContext.Provider value={true}>
-      <DirectionProvider dir={resolvedDir}>
-        <TabulaContext.Provider value={value}>
-          <div
-            ref={isNestedAutoScoped ? setLocalScopeEl : undefined}
-            {...(isNestedPortalScope
-              ? { "data-tabula-scope": "" }
-              : { "data-tabula-provider-scope": "" })}
-            dir={scopeAttrs?.dir}
-            className={scopeAttrs?.className}
-            data-theme={scopeAttrs?.["data-theme"]}
-            data-appearance={scopeAttrs?.["data-appearance"]}
-            data-density={scopeAttrs?.["data-density"]}
-            style={
-              scopeAttrs?.style
-                ? ({
-                    display: "contents",
-                    "--tb-density-pad": scopeAttrs.style["--tb-density-pad"],
-                  } as React.CSSProperties)
-                : { display: "contents" }
-            }
-          >
-            {children}
-          </div>
-        </TabulaContext.Provider>
-      </DirectionProvider>
-    </TabulaHasParentContext.Provider>
+    <ThemePackContext.Provider value={contextPacks}>
+      <TabulaHasParentContext.Provider value={true}>
+        <DirectionProvider dir={resolvedDir}>
+          <TabulaContext.Provider value={value}>
+            <div
+              ref={isNestedAutoScoped ? setLocalScopeEl : undefined}
+              {...(isNestedPortalScope
+                ? { "data-tabula-scope": "" }
+                : { "data-tabula-provider-scope": "" })}
+              dir={scopeAttrs?.dir}
+              className={scopeAttrs?.className}
+              data-theme={scopeAttrs?.["data-theme"]}
+              data-appearance={scopeAttrs?.["data-appearance"]}
+              data-density={scopeAttrs?.["data-density"]}
+              style={
+                scopeAttrs?.style
+                  ? ({
+                      display: "contents",
+                      "--tb-density-pad": scopeAttrs.style["--tb-density-pad"],
+                    } as React.CSSProperties)
+                  : { display: "contents" }
+              }
+            >
+              {children}
+            </div>
+          </TabulaContext.Provider>
+        </DirectionProvider>
+      </TabulaHasParentContext.Provider>
+    </ThemePackContext.Provider>
   );
 }
 
@@ -648,7 +643,10 @@ export function createScopedPortal<
   return ScopedPortal;
 }
 
-export function resolveProviderTheme(theme?: ThemeSelection): string | null {
+export function resolveProviderTheme(
+  theme?: ThemeSelection,
+  themePacks?: readonly ThemePack[],
+): string | null {
   if (!theme || theme === "system") return null;
-  return resolveCanonicalThemeId(theme);
+  return resolveCanonicalThemeId(theme, themePacks);
 }

@@ -33,7 +33,21 @@ export const RESERVED_THEME_IDS = new Set([
   "solarized-light",
   "solarized-dark",
   "washi-sumi",
+  "alabaster-cobalt-light",
+  "alabaster-cobalt-dark",
+  "limestone-terracotta-light",
+  "limestone-terracotta-dark",
+  "stone-pine-light",
+  "stone-pine-dark",
+  "neutral-light",
+  "neutral-dark",
+  "imperium",
+  "tessera",
+  "vexillum",
+  "laurel",
 ]);
+
+const TRANSLUCENT_CHECK_SURFACES = ["background", "card", "popover"];
 
 const BORDER_RAMP_ALPHA = {
   light: {
@@ -404,7 +418,11 @@ function deriveModePalette(seed, scheme, borderInk) {
 
 function formatModeCssBlock(modeId, palette, shadows, scheme, pairsMeta) {
   const indent = "  ";
-  const lines = [`:root[data-theme="${modeId}"],`, `[data-theme="${modeId}"] {`];
+  const lines = [
+    `:root[data-theme="${modeId}"],`,
+    `[data-theme="${modeId}"] {`,
+    `${indent}color-scheme: ${scheme};`,
+  ];
   for (const k of Object.keys(palette).sort()) {
     lines.push(`${indent}--${k}: ${hexToCssValue(palette[k])};`);
   }
@@ -427,6 +445,7 @@ function formatModeCssBlock(modeId, palette, shadows, scheme, pairsMeta) {
   lines.push(`${indent}--tb-shadow-composer: ${shadows.composer};`);
   lines.push(`${indent}--tb-shadow-popover: ${shadows.popover};`);
   lines.push(`${indent}--tb-shadow-modal: ${shadows.modal};`);
+  lines.push(`${indent}--tb-shadow-control: ${shadows.control};`);
   lines.push(`${indent}--shadow-xs: var(--tb-shadow-xs);`);
   lines.push(`${indent}--shadow-field: var(--tb-shadow-field);`);
   lines.push(`${indent}--shadow-field-hover: var(--tb-shadow-field-hover);`);
@@ -435,6 +454,7 @@ function formatModeCssBlock(modeId, palette, shadows, scheme, pairsMeta) {
   lines.push(`${indent}--shadow-composer: var(--tb-shadow-composer);`);
   lines.push(`${indent}--shadow-popover: var(--tb-shadow-popover);`);
   lines.push(`${indent}--shadow-modal: var(--tb-shadow-modal);`);
+  lines.push(`${indent}--shadow-control: var(--tb-shadow-control);`);
   lines.push(`${indent}--btn-primary-shadow: ${shadows.btnPrimary};`);
   lines.push(`${indent}--btn-danger-solid-shadow: ${shadows.btnDanger};`);
 
@@ -444,6 +464,62 @@ function formatModeCssBlock(modeId, palette, shadows, scheme, pairsMeta) {
   }
   lines.push("}");
   return lines.join("\n");
+}
+
+function validateTranslucentGrounds(palette, contrastPairs, existingFailures) {
+  const seen = new Set(
+    existingFailures.map((f) => `${f.group}|${f.on}|${f.over ?? ""}|${f.ground}`),
+  );
+  const failures = [];
+  for (const [groupName, group] of Object.entries(contrastPairs.groups)) {
+    for (const pair of group.pairs) {
+      if (pair.over) continue;
+      const groundVal = palette[pair.ground];
+      const onVal = palette[pair.on];
+      if (!groundVal || !onVal || groundVal.length !== 9) continue;
+      if (parseHex(groundVal).a >= 255) continue;
+      for (const surfaceKey of TRANSLUCENT_CHECK_SURFACES) {
+        const base = palette[surfaceKey];
+        if (!base || base.length !== 7) {
+          const key = `${groupName}|${pair.on}|${pair.ground}|${surfaceKey}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          failures.push({
+            group: groupName,
+            on: pair.on,
+            over: pair.ground,
+            ground: surfaceKey,
+            ratio: 0,
+            minRatio: group.minRatio,
+            reason: "non_opaque_ground",
+          });
+          continue;
+        }
+        const effectiveGround = over(groundVal, base);
+        const effectiveOn = onVal.length === 9 ? over(onVal, effectiveGround) : onVal;
+        const ratio = contrastRatio(effectiveOn, effectiveGround);
+        if (ratio < group.minRatio) {
+          const dupKey =
+            surfaceKey === "background"
+              ? `${groupName}|${pair.on}||${pair.ground}`
+              : `${groupName}|${pair.on}|${pair.ground}|${surfaceKey}`;
+          if (seen.has(dupKey)) continue;
+          seen.add(dupKey);
+          failures.push({
+            group: groupName,
+            on: pair.on,
+            over: pair.ground,
+            ground: surfaceKey,
+            onHex: effectiveOn,
+            groundHex: effectiveGround,
+            ratio,
+            minRatio: group.minRatio,
+          });
+        }
+      }
+    }
+  }
+  return failures;
 }
 
 function formatFailures(modeId, failures) {
@@ -465,6 +541,7 @@ export function compileThemePack(pack, options = {}) {
   const modes = [];
   const modeBlocks = [];
   const swatchLines = [":root {"];
+  const darkSwatchLines = [':root[data-appearance="dark"],', '[data-appearance="dark"] {'];
   const modeReports = {};
 
   const pairMetaList = pack.themes.map((pair) => ({
@@ -489,17 +566,24 @@ export function compileThemePack(pack, options = {}) {
       const initialPalette = deriveModePalette(seed, scheme, borderInk);
       const remediation = remediatePaletteContrast(initialPalette, contrastPairs);
       const check = validatePaletteContrast(remediation.palette, contrastPairs);
+      const translucentFailures = validateTranslucentGrounds(
+        remediation.palette,
+        contrastPairs,
+        check.failures,
+      );
+      const allFailures = [...check.failures, ...translucentFailures];
+      const ok = allFailures.length === 0;
 
       modeReports[seed.id] = {
-        ok: check.ok,
+        ok,
         adjustedCount: remediation.adjusted.length,
         adjusted: remediation.adjusted,
-        failures: check.failures,
+        failures: allFailures,
       };
 
-      if (strict && !check.ok) {
+      if (strict && !ok) {
         throw new Error(
-          `Theme pack contrast check failed for mode "${seed.id}":\n${formatFailures(seed.id, check.failures)}`,
+          `Theme pack contrast check failed for mode "${seed.id}":\n${formatFailures(seed.id, allFailures)}`,
         );
       }
 
@@ -529,6 +613,10 @@ export function compileThemePack(pack, options = {}) {
     swatchLines.push(
       `  --swatch-${pair.id}-light: ${processedModes.light.palette.primary};`,
       `  --swatch-${pair.id}-dark: ${processedModes.dark.palette.primary};`,
+      `  --swatch-${pair.id}: var(--swatch-${pair.id}-light);`,
+    );
+    darkSwatchLines.push(
+      `  --swatch-${pair.id}: var(--swatch-${pair.id}-dark);`,
     );
 
     modeBlocks.push(
@@ -550,10 +638,12 @@ export function compileThemePack(pack, options = {}) {
   }
 
   swatchLines.push("}");
+  darkSwatchLines.push("}");
 
   const css = [
     "/* Generated by @tabula-ui/tokens theme-pack compiler. Do not edit manually. */",
     swatchLines.join("\n"),
+    darkSwatchLines.join("\n"),
     ...modeBlocks,
     "",
   ].join("\n\n");

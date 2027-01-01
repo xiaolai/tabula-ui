@@ -6,7 +6,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { compileThemePack } from "../src/theme-pack.mjs";
+import { compileThemePack, RESERVED_THEME_IDS } from "../src/theme-pack.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = path.resolve(__dirname, "..");
@@ -58,8 +58,31 @@ const URTEXT_PACK = {
   ],
 };
 
+function extractModeBlock(css, modeId) {
+  const escaped = modeId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`:root\\[data-theme="${escaped}"\\],\\s*\\[data-theme="${escaped}"\\]\\s*\\{([\\s\\S]*?)\\}`);
+  const match = css.match(re);
+  assert.ok(match, `Expected CSS block for mode "${modeId}"`);
+  return match[1];
+}
+
+const LEGACY_THEME_IDS = [
+  "alabaster-cobalt-light",
+  "alabaster-cobalt-dark",
+  "limestone-terracotta-light",
+  "limestone-terracotta-dark",
+  "stone-pine-light",
+  "stone-pine-dark",
+  "neutral-light",
+  "neutral-dark",
+  "imperium",
+  "tessera",
+  "vexillum",
+  "laurel",
+];
+
 describe("compileThemePack", () => {
-  it("compiles all semantic color & shadow roles matching built-in token keys and passes WCAG AA", () => {
+  it("compiles all semantic color & shadow roles per mode, color-scheme, and root swatches", () => {
     const compiled = compileThemePack(URTEXT_PACK);
     assert.equal(compiled.report.strict, true);
     assert.equal(compiled.report.modes["urtext-light"].ok, true);
@@ -68,22 +91,142 @@ describe("compileThemePack", () => {
     assert.equal(compiled.manifest.modes.length, 2);
     assert.equal(compiled.manifest.pairedThemes[0].swatchVar, "var(--swatch-urtext)");
 
-    assert.match(compiled.css, /:root\[data-theme="urtext-light"\],\s*\[data-theme="urtext-light"\]/);
-    assert.match(compiled.css, /:root\[data-theme="urtext-dark"\],\s*\[data-theme="urtext-dark"\]/);
-    assert.match(compiled.css, /--swatch-urtext-light:\s*#/);
-    assert.match(compiled.css, /--swatch-urtext-dark:\s*#/);
-    assert.match(compiled.css, /--swatch-urtext:\s*var\(--swatch-urtext-light\)/);
-    assert.match(compiled.css, /--swatch-urtext:\s*var\(--swatch-urtext-dark\)/);
-    assert.match(compiled.css, /--gv-surface-canvas:\s*var\(--background\)/);
-    assert.match(compiled.css, /--tb-shadow-popover:/);
+    const rootBlock = compiled.css.match(/:root\s*\{([\s\S]*?)\}/);
+    assert.ok(rootBlock, "Expected :root block");
+    assert.match(rootBlock[1], /--swatch-urtext-light:\s*#/);
+    assert.match(rootBlock[1], /--swatch-urtext-dark:\s*#/);
+    assert.match(rootBlock[1], /--swatch-urtext:\s*var\(--swatch-urtext-light\);/);
+
+    const darkAppearanceBlock = compiled.css.match(
+      /:root\[data-appearance="dark"\],\s*\[data-appearance="dark"\]\s*\{([\s\S]*?)\}/,
+    );
+    assert.ok(darkAppearanceBlock, 'Expected [data-appearance="dark"] swatch override block');
+    assert.match(darkAppearanceBlock[1], /--swatch-urtext:\s*var\(--swatch-urtext-dark\);/);
+
+    const lightBlock = extractModeBlock(compiled.css, "urtext-light");
+    const darkBlock = extractModeBlock(compiled.css, "urtext-dark");
+
+    assert.match(lightBlock, /color-scheme:\s*light;/);
+    assert.match(darkBlock, /color-scheme:\s*dark;/);
+    assert.match(lightBlock, /--swatch-urtext:\s*var\(--swatch-urtext-light\);/);
+    assert.match(darkBlock, /--swatch-urtext:\s*var\(--swatch-urtext-dark\);/);
+    assert.match(lightBlock, /--gv-surface-canvas:\s*var\(--background\);/);
+    assert.match(darkBlock, /--gv-surface-canvas:\s*var\(--background\);/);
 
     const expectedKeys = Object.keys(PALETTES.modes.washi);
     for (const key of expectedKeys) {
+      assert.ok(lightBlock.includes(`--${key}:`), `Expected light block to include --${key}`);
+      assert.ok(darkBlock.includes(`--${key}:`), `Expected dark block to include --${key}`);
+    }
+
+    const expectedShadowVars = [
+      "--tb-shadow-xs:",
+      "--tb-shadow-field:",
+      "--tb-shadow-field-hover:",
+      "--tb-shadow-field-focus:",
+      "--tb-shadow-card:",
+      "--tb-shadow-composer:",
+      "--tb-shadow-popover:",
+      "--tb-shadow-modal:",
+      "--tb-shadow-control:",
+      "--shadow-xs:",
+      "--shadow-field:",
+      "--shadow-field-hover:",
+      "--shadow-field-focus:",
+      "--shadow-card:",
+      "--shadow-composer:",
+      "--shadow-popover:",
+      "--shadow-modal:",
+      "--shadow-control:",
+      "--btn-primary-shadow:",
+      "--btn-danger-solid-shadow:",
+    ];
+    for (const shadowVar of expectedShadowVars) {
+      assert.ok(lightBlock.includes(shadowVar), `Expected light block to include ${shadowVar}`);
+      assert.ok(darkBlock.includes(shadowVar), `Expected dark block to include ${shadowVar}`);
+    }
+  });
+
+  it("changes CSS output independently for every ModeShadows role", () => {
+    const baseline = compileThemePack(URTEXT_PACK);
+    const baseLight = extractModeBlock(baseline.css, "urtext-light");
+    const roleToVar = {
+      xs: "--tb-shadow-xs",
+      field: "--tb-shadow-field",
+      fieldHover: "--tb-shadow-field-hover",
+      fieldFocus: "--tb-shadow-field-focus",
+      card: "--tb-shadow-card",
+      composer: "--tb-shadow-composer",
+      popover: "--tb-shadow-popover",
+      modal: "--tb-shadow-modal",
+      control: "--tb-shadow-control",
+      btnPrimary: "--btn-primary-shadow",
+      btnDanger: "--btn-danger-solid-shadow",
+    };
+
+    for (const [role, cssVar] of Object.entries(roleToVar)) {
+      const sentinel = `0 9px 18px rgba(12, 34, 56, 0.${role.length + 11})`;
+      const modified = compileThemePack({
+        ...URTEXT_PACK,
+        themes: [
+          {
+            ...URTEXT_PACK.themes[0],
+            light: {
+              ...URTEXT_PACK.themes[0].light,
+              shadows: { [role]: sentinel },
+            },
+          },
+        ],
+      });
+      const modLight = extractModeBlock(modified.css, "urtext-light");
+      assert.notEqual(modLight, baseLight, `Changing light.shadows.${role} must change CSS output`);
       assert.ok(
-        compiled.css.includes(`--${key}:`),
-        `Expected compiled CSS to include --${key}`,
+        modLight.includes(`${cssVar}: ${sentinel};`),
+        `Expected ${cssVar} to reflect custom light.shadows.${role}`,
       );
     }
+  });
+
+  it("rejects all legacy theme ids including neutral-light matching runtime parity", () => {
+    for (const legacyId of LEGACY_THEME_IDS) {
+      assert.ok(RESERVED_THEME_IDS.has(legacyId), `Expected "${legacyId}" in RESERVED_THEME_IDS`);
+      assert.throws(
+        () =>
+          compileThemePack({
+            ...URTEXT_PACK,
+            themes: [
+              {
+                ...URTEXT_PACK.themes[0],
+                light: { ...URTEXT_PACK.themes[0].light, id: legacyId },
+              },
+            ],
+          }),
+        /reserved/,
+      );
+    }
+  });
+
+  it("fails strict compilation for translucent primary fills failing on card or popover", () => {
+    const translucentPack = {
+      schema: "tabula-theme-pack.v1",
+      themes: [
+        {
+          ...URTEXT_PACK.themes[0],
+          light: {
+            ...URTEXT_PACK.themes[0].light,
+            colors: {
+              primary: "#9A3412C4",
+            },
+          },
+        },
+      ],
+    };
+    assert.throws(() => compileThemePack(translucentPack), /contrast check failed/);
+    const nonStrict = compileThemePack(translucentPack, { strict: false });
+    const lightReport = nonStrict.report.modes["urtext-light"];
+    assert.equal(lightReport.ok, false);
+    assert.ok(lightReport.failures.some((f) => f.over === "primary" && f.ground === "card"));
+    assert.ok(lightReport.failures.some((f) => f.over === "primary" && f.ground === "popover"));
   });
 
   it("rejects invalid schemas, reserved IDs, duplicates, invalid hex, and invalid borderInk", () => {
@@ -229,6 +372,29 @@ describe("tabula-compile-theme-pack CLI", () => {
         "--check",
       ]);
       assert.equal(driftCheck.status, 1);
+
+      const swallowedFlag = spawnSync("node", [
+        CLI_PATH,
+        "--input",
+        inputPath,
+        "--css",
+        cssPath,
+        "--meta",
+        "--check",
+      ], { encoding: "utf8" });
+      assert.notEqual(swallowedFlag.status, 0);
+      assert.match(swallowedFlag.stderr, /Missing value for flag: --meta/);
+
+      const trailingFlag = spawnSync("node", [
+        CLI_PATH,
+        "--input",
+        inputPath,
+        "--css",
+        cssPath,
+        "--ts",
+      ], { encoding: "utf8" });
+      assert.notEqual(trailingFlag.status, 0);
+      assert.match(trailingFlag.stderr, /Missing value for flag: --ts/);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

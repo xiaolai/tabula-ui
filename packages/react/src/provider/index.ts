@@ -1,9 +1,11 @@
 export {
   TabulaProvider,
   TabulaPortalScope,
+  ThemePackContext,
   DEFAULT_TABULA_MESSAGES,
   findNearestScopeContainer,
   useTabula,
+  useThemePacks,
   useTabulaMessages,
   useTabulaStorageKey,
   useTabulaScopeRef,
