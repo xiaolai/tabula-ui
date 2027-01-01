@@ -99,7 +99,8 @@ export const TABULA_CJK_LINE_HEIGHT_PRESETS: readonly TabulaCjkLineHeightPresetM
 export function resolveTypographyScale(prefs: Pick<TabulaTypographyPrefs, "fontSizePx" | "fontScale">): number {
   if (typeof prefs.fontSizePx === "number" && Number.isFinite(prefs.fontSizePx)) {
     const clampedPx = Math.max(12, Math.min(28, prefs.fontSizePx));
-    return clampEffectiveFontScale(1, clampedPx / TABULA_BASE_FONT_SIZE_PX);
+    const exact = Math.round((clampedPx / TABULA_BASE_FONT_SIZE_PX) * 10000) / 10000;
+    return Math.max(0.85, Math.min(2.0, exact));
   }
   if (typeof prefs.fontScale === "number" && Number.isFinite(prefs.fontScale)) {
     return clampEffectiveFontScale(1, prefs.fontScale);
