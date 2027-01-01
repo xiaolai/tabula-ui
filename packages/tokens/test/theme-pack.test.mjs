@@ -229,6 +229,77 @@ describe("compileThemePack", () => {
     assert.ok(lightReport.failures.some((f) => f.over === "primary" && f.ground === "popover"));
   });
 
+  it("treats opaque 8-digit card hex as opaque, avoids self-compositing translucent popover, and checks surface-subtle", () => {
+    // Opaque 8-digit hex (#FFFDF8FF) on card passes cleanly alongside translucent primary passing on #FFFDF8
+    const opaque8CardPack = {
+      schema: "tabula-theme-pack.v1",
+      themes: [
+        {
+          ...URTEXT_PACK.themes[0],
+          light: {
+            ...URTEXT_PACK.themes[0].light,
+            colors: {
+              card: "#FFFDF8FF",
+              primary: "#7C2D12F0",
+            },
+          },
+        },
+      ],
+    };
+    const opaque8Compiled = compileThemePack(opaque8CardPack);
+    assert.equal(opaque8Compiled.report.modes["urtext-light"].ok, true);
+
+    // Translucent popover does not fail against itself with non_opaque_ground
+    const translucentPopoverPack = {
+      schema: "tabula-theme-pack.v1",
+      themes: [
+        {
+          ...URTEXT_PACK.themes[0],
+          light: {
+            ...URTEXT_PACK.themes[0].light,
+            colors: {
+              popover: "#FFFDF8C4",
+            },
+          },
+        },
+      ],
+    };
+    const popoverCompiled = compileThemePack(translucentPopoverPack);
+    assert.equal(popoverCompiled.report.modes["urtext-light"].ok, true);
+    assert.equal(
+      popoverCompiled.report.modes["urtext-light"].failures.some(
+        (f) => f.over === "popover" && f.ground === "popover",
+      ),
+      false,
+    );
+
+    // Translucent primary failing ONLY on surface-subtle (#FFFDF8) while bg/card/popover are #FAF6EE is caught
+    const surfaceSubtleFailPack = {
+      schema: "tabula-theme-pack.v1",
+      themes: [
+        {
+          ...URTEXT_PACK.themes[0],
+          light: {
+            ...URTEXT_PACK.themes[0].light,
+            card: "#FAF6EE",
+            colors: {
+              primary: "#9A3412C4",
+              "surface-subtle": "#FFFDF8",
+            },
+          },
+        },
+      ],
+    };
+    assert.throws(() => compileThemePack(surfaceSubtleFailPack), /surface-subtle/);
+    const subtleReport = compileThemePack(surfaceSubtleFailPack, { strict: false }).report.modes[
+      "urtext-light"
+    ];
+    assert.equal(subtleReport.ok, false);
+    assert.ok(
+      subtleReport.failures.some((f) => f.over === "primary" && f.ground === "surface-subtle"),
+    );
+  });
+
   it("rejects invalid schemas, reserved IDs, duplicates, invalid hex, and invalid borderInk", () => {
     assert.throws(() => compileThemePack({ ...URTEXT_PACK, schema: "bad" }), /schema/);
     assert.throws(() => compileThemePack({ schema: "tabula-theme-pack.v1", themes: [] }), /non-empty/);

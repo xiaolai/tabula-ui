@@ -47,7 +47,7 @@ export const RESERVED_THEME_IDS = new Set([
   "laurel",
 ]);
 
-const TRANSLUCENT_CHECK_SURFACES = ["background", "card", "popover"];
+const TRANSLUCENT_CHECK_SURFACES = ["background", "surface-subtle", "card", "popover"];
 
 const BORDER_RAMP_ALPHA = {
   light: {
@@ -476,11 +476,17 @@ function validateTranslucentGrounds(palette, contrastPairs, existingFailures) {
       if (pair.over) continue;
       const groundVal = palette[pair.ground];
       const onVal = palette[pair.on];
-      if (!groundVal || !onVal || groundVal.length !== 9) continue;
+      if (
+        !isValidHexColor(groundVal, { allowAlpha: true }) ||
+        !isValidHexColor(onVal, { allowAlpha: true })
+      ) {
+        continue;
+      }
       if (parseHex(groundVal).a >= 255) continue;
       for (const surfaceKey of TRANSLUCENT_CHECK_SURFACES) {
+        if (surfaceKey === pair.ground) continue;
         const base = palette[surfaceKey];
-        if (!base || base.length !== 7) {
+        if (!isValidHexColor(base, { allowAlpha: true }) || parseHex(base).a < 255) {
           const key = `${groupName}|${pair.on}|${pair.ground}|${surfaceKey}`;
           if (seen.has(key)) continue;
           seen.add(key);
@@ -495,7 +501,8 @@ function validateTranslucentGrounds(palette, contrastPairs, existingFailures) {
           });
           continue;
         }
-        const effectiveGround = over(groundVal, base);
+        const baseHex6 = base.length === 9 ? base.slice(0, 7) : base;
+        const effectiveGround = over(groundVal, baseHex6);
         const effectiveOn = onVal.length === 9 ? over(onVal, effectiveGround) : onVal;
         const ratio = contrastRatio(effectiveOn, effectiveGround);
         if (ratio < group.minRatio) {

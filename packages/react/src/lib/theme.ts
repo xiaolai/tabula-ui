@@ -590,16 +590,20 @@ export function isDocumentDark(
 export interface QuickThemeStorageOptions {
   storage?: Pick<Storage, "getItem" | "setItem"> | null;
   storageKey?: string;
+  themePacks?: readonly ThemePack[];
 }
 
 export function loadStoredQuickTheme(
   storageOrOpts?: Pick<Storage, "getItem"> | QuickThemeStorageOptions | null,
+  themePacks?: readonly ThemePack[],
 ): CanonicalThemeId | "system" | null {
   try {
     const isOpts =
       storageOrOpts !== null &&
       typeof storageOrOpts === "object" &&
-      ("storage" in storageOrOpts || "storageKey" in storageOrOpts);
+      ("storage" in storageOrOpts ||
+        "storageKey" in storageOrOpts ||
+        "themePacks" in storageOrOpts);
     const store = isOpts
       ? (storageOrOpts as QuickThemeStorageOptions).storage === undefined
         ? globalThis.localStorage
@@ -610,10 +614,12 @@ export function loadStoredQuickTheme(
     const key = isOpts
       ? (storageOrOpts as QuickThemeStorageOptions).storageKey ?? QUICK_THEME_STORAGE_KEY
       : QUICK_THEME_STORAGE_KEY;
+    const packs =
+      themePacks ?? (isOpts ? (storageOrOpts as QuickThemeStorageOptions).themePacks : undefined);
     const raw = store?.getItem(key);
     if (!raw) return null;
     if (raw === "system") return "system";
-    return resolveCanonicalThemeId(raw);
+    return resolveCanonicalThemeId(raw, packs);
   } catch {
     return null;
   }
@@ -622,12 +628,15 @@ export function loadStoredQuickTheme(
 export function saveStoredQuickTheme(
   selection: ThemeSelection,
   storageOrOpts?: Pick<Storage, "setItem"> | QuickThemeStorageOptions | null,
+  themePacks?: readonly ThemePack[],
 ): void {
   try {
     const isOpts =
       storageOrOpts !== null &&
       typeof storageOrOpts === "object" &&
-      ("storage" in storageOrOpts || "storageKey" in storageOrOpts);
+      ("storage" in storageOrOpts ||
+        "storageKey" in storageOrOpts ||
+        "themePacks" in storageOrOpts);
     const store = isOpts
       ? (storageOrOpts as QuickThemeStorageOptions).storage === undefined
         ? globalThis.localStorage
@@ -638,12 +647,14 @@ export function saveStoredQuickTheme(
     const key = isOpts
       ? (storageOrOpts as QuickThemeStorageOptions).storageKey ?? QUICK_THEME_STORAGE_KEY
       : QUICK_THEME_STORAGE_KEY;
+    const packs =
+      themePacks ?? (isOpts ? (storageOrOpts as QuickThemeStorageOptions).themePacks : undefined);
     if (!store) return;
     if (selection === "system") {
       store.setItem(key, "system");
       return;
     }
-    const canonical = resolveCanonicalThemeId(selection);
+    const canonical = resolveCanonicalThemeId(selection, packs);
     if (canonical) {
       store.setItem(key, canonical);
     }
@@ -656,6 +667,7 @@ export function saveStoredQuickTheme(
 export function subscribeQuickThemeStorage(
   onUpdate: (selection: CanonicalThemeId | "system" | null) => void,
   storageKey: string = QUICK_THEME_STORAGE_KEY,
+  themePacks?: readonly ThemePack[],
 ): () => void {
   if (typeof window === "undefined" || typeof window.addEventListener !== "function") {
     return () => {};
@@ -670,7 +682,7 @@ export function subscribeQuickThemeStorage(
       onUpdate("system");
       return;
     }
-    onUpdate(resolveCanonicalThemeId(event.newValue));
+    onUpdate(resolveCanonicalThemeId(event.newValue, themePacks));
   };
   window.addEventListener("storage", handler);
   return () => window.removeEventListener("storage", handler);

@@ -42,9 +42,9 @@ import { Toaster, toast } from "../components/ui/toast.tsx";
 import { TooltipProvider } from "../components/ui/tooltip.tsx";
 import { isCjkLocale, loadCjkFonts } from "../lib/fonts.ts";
 import {
-  PAIRED_THEMES,
   getPairedThemeForMode,
   getPairedThemeId,
+  getRegisteredPairedThemes,
   getThemeMeta,
   isDocumentDark,
   resolveCanonicalThemeId,
@@ -52,6 +52,7 @@ import {
   type PairedThemeId,
   type ThemeId,
 } from "../lib/theme.ts";
+import { useThemePacks } from "../provider/TabulaProvider.tsx";
 import { cn } from "../lib/utils.ts";
 import { ActionsSection } from "./sections/ActionsSection.tsx";
 import { AgenticSection } from "./sections/AgenticSection.tsx";
@@ -312,6 +313,8 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
   // Wave F: Inherit host document theme without ever mutating document.documentElement;
   // user theme selections inside the gallery are scoped strictly to the gallery root container.
   const [localThemeOverride, setLocalThemeOverride] = useState<CanonicalThemeId | null>(null);
+  const themePacks = useThemePacks();
+  const pairedThemes = useMemo(() => getRegisteredPairedThemes(themePacks), [themePacks]);
   const [selectedTheme, setSelectedTheme] = useState<ThemeId>("washi");
   const [activePaired, setActivePaired] = useState<PairedThemeId>("washi-sumi");
   const [mode, setMode] = useState<"light" | "dark">("light");
@@ -328,11 +331,11 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
     const syncFromHostDocument = (clearLocalOverride: boolean) => {
       const html = document.documentElement;
       const rawTheme = html.getAttribute("data-theme");
-      const dark = isDocumentDark(html);
-      const canonical = resolveCanonicalThemeId(rawTheme) ?? (dark ? "sumi" : "washi");
+      const dark = isDocumentDark(html, themePacks);
+      const canonical = resolveCanonicalThemeId(rawTheme, themePacks) ?? (dark ? "sumi" : "washi");
       setSelectedTheme(canonical);
-      setActivePaired(getPairedThemeForMode(canonical));
-      setMode(getThemeMeta(canonical).scheme);
+      setActivePaired(getPairedThemeForMode(canonical, themePacks));
+      setMode(getThemeMeta(canonical, themePacks).scheme);
       if (clearLocalOverride) {
         setLocalThemeOverride(null);
       }
@@ -345,7 +348,7 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
       attributeFilter: ["data-theme", "data-appearance", "class"],
     });
     return () => observer.disconnect();
-  }, []);
+  }, [themePacks]);
 
   useEffect(() => {
     if (typeof navigator !== "undefined" && isCjkLocale(navigator.language)) {
@@ -381,35 +384,38 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
 
   const handleModeChange = useCallback(
     (nextMode: "light" | "dark") => {
-      const nextCanonical = getPairedThemeId(activePaired, nextMode === "dark");
+      const nextCanonical = getPairedThemeId(activePaired, nextMode === "dark", themePacks);
       setMode(nextMode);
       setSelectedTheme(nextCanonical);
       setLocalThemeOverride(nextCanonical);
     },
-    [activePaired],
+    [activePaired, themePacks],
   );
 
   const handleSelectPaired = useCallback(
     (nextPaired: PairedThemeId) => {
-      const nextCanonical = getPairedThemeId(nextPaired, mode === "dark");
+      const nextCanonical = getPairedThemeId(nextPaired, mode === "dark", themePacks);
       setActivePaired(nextPaired);
       setSelectedTheme(nextCanonical);
       setLocalThemeOverride(nextCanonical);
     },
-    [mode],
+    [mode, themePacks],
   );
 
-  const handleSelectLegacyTheme = useCallback((nextTheme: ThemeId) => {
-    const canonical = resolveCanonicalThemeId(nextTheme) ?? "washi";
-    const meta = getThemeMeta(canonical);
-    setSelectedTheme(canonical);
-    setLocalThemeOverride(canonical);
-    setMode(meta.scheme);
-    setActivePaired(getPairedThemeForMode(canonical));
-  }, []);
+  const handleSelectLegacyTheme = useCallback(
+    (nextTheme: ThemeId) => {
+      const canonical = resolveCanonicalThemeId(nextTheme, themePacks) ?? "washi";
+      const meta = getThemeMeta(canonical, themePacks);
+      setSelectedTheme(canonical);
+      setLocalThemeOverride(canonical);
+      setMode(meta.scheme);
+      setActivePaired(getPairedThemeForMode(canonical, themePacks));
+    },
+    [themePacks],
+  );
 
   const activePairedMeta =
-    PAIRED_THEMES.find((t) => t.id === activePaired) ?? PAIRED_THEMES[0]!;
+    pairedThemes.find((t) => t.id === activePaired) ?? pairedThemes[0]!;
 
   const scrollToSection = useCallback((id: string) => {
     setMobileTocOpen(false);
@@ -449,7 +455,7 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
       },
     }));
 
-    const themeCommands: CommandPaletteItem[] = PAIRED_THEMES.map((theme) => ({
+    const themeCommands: CommandPaletteItem[] = pairedThemes.map((theme) => ({
       id: `cmd-theme-${theme.id}`,
       label: `Theme: ${theme.label}`,
       group: "Appearance",
@@ -490,7 +496,7 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
       },
       ...jumps,
     ];
-  }, [mode, handleModeChange, handleSelectPaired, scrollToSection]);
+  }, [mode, pairedThemes, handleModeChange, handleSelectPaired, scrollToSection]);
 
   const tocContent = (
     <nav aria-label="Gallery categories" className="flex flex-col gap-4">
@@ -531,7 +537,7 @@ export function UiGalleryPage({ chartsSection }: UiGalleryPageProps = {}) {
   );
 
   const localOverrideAppearance = localThemeOverride
-    ? getThemeMeta(localThemeOverride).scheme
+    ? getThemeMeta(localThemeOverride, themePacks).scheme
     : undefined;
 
   return (

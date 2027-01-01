@@ -58,6 +58,7 @@ import {
 import { Badge } from "../../components/ui/badge.tsx";
 import { toast } from "../../components/ui/toast.tsx";
 import { getThemeMeta, type ThemeId } from "../../lib/theme.ts";
+import { useThemePacks } from "../../provider/TabulaProvider.tsx";
 import { ComponentSpec } from "../Specimen.tsx";
 
 const MODEL_OPTIONS: readonly ModelOption[] = [
@@ -129,6 +130,7 @@ export interface AgenticSectionProps {
 }
 
 export function AgenticSection({ selectedTheme, showItem }: AgenticSectionProps) {
+  const themePacks = useThemePacks();
   const [composerText, setComposerText] = useState("");
   const [modelId, setModelId] = useState("claude-opus-4");
   const [selectedTags, setSelectedTags] = useState<string[]>(["release"]);
@@ -202,7 +204,7 @@ export function AgenticSection({ selectedTheme, showItem }: AgenticSectionProps)
 
   if (!showConv && !showReasoning && !showDevops && !showMedia) return null;
 
-  const activeMeta = getThemeMeta(selectedTheme);
+  const activeMeta = getThemeMeta(selectedTheme, themePacks);
   const toggleTag = (tag: string) =>
     setSelectedTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
 

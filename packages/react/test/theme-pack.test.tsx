@@ -2,6 +2,8 @@ import * as React from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { UiGalleryPage } from "../src/gallery/index.ts";
 import {
   applyThemeToDocument,
   DropdownMenu,
@@ -13,10 +15,13 @@ import {
   getRegisteredThemeCatalog,
   getThemeMeta,
   isDocumentDark,
+  loadStoredQuickTheme,
   PAIRED_THEMES,
   PairedThemeMenuItems,
   registerThemePack,
   resolveCanonicalThemeId,
+  saveStoredQuickTheme,
+  subscribeQuickThemeStorage,
   TabulaProvider,
   useThemePacks,
   type ThemePack,
@@ -400,5 +405,79 @@ describe("Custom ThemePack runtime registry", () => {
 
     expect(screen.getByText("Urtext")).toBeTruthy();
     expect(screen.getByText("Washi & Sumi")).toBeTruthy();
+  });
+
+  it("threads optional themePacks through quick-theme storage helpers without global leakage", () => {
+    const store = new Map<string, string>();
+    const memoryStorage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value);
+      },
+    };
+    const key = "tabula.test.quick_theme";
+
+    // Without themePacks, scoped custom ids are ignored
+    saveStoredQuickTheme("urtext-dark", { storage: memoryStorage, storageKey: key });
+    expect(store.get(key)).toBeUndefined();
+
+    // With themePacks via options object, save + load resolve cleanly
+    saveStoredQuickTheme("urtext-dark", {
+      storage: memoryStorage,
+      storageKey: key,
+      themePacks: [CUSTOM_PACK],
+    });
+    expect(store.get(key)).toBe("urtext-dark");
+    expect(loadStoredQuickTheme({ storage: memoryStorage, storageKey: key })).toBeNull();
+    expect(
+      loadStoredQuickTheme({
+        storage: memoryStorage,
+        storageKey: key,
+        themePacks: [CUSTOM_PACK],
+      }),
+    ).toBe("urtext-dark");
+    expect(loadStoredQuickTheme(memoryStorage, [CUSTOM_PACK])).toBeNull(); // default key unset
+    expect(
+      loadStoredQuickTheme(
+        { getItem: (k) => (k === "tabula.quick_theme.v1" ? "urtext-light" : null) },
+        [CUSTOM_PACK],
+      ),
+    ).toBe("urtext-light");
+
+    const seen: Array<string | null> = [];
+    const unsubscribe = subscribeQuickThemeStorage(
+      (next) => seen.push(next),
+      key,
+      [CUSTOM_PACK],
+    );
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue: "urtext-dark" }));
+    unsubscribe();
+    expect(seen).toEqual(["urtext-dark"]);
+  });
+
+  it("allows UiGalleryPage to select and toggle a context-scoped custom theme pack", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <TabulaProvider themePack={CUSTOM_PACK}>
+        <UiGalleryPage />
+      </TabulaProvider>,
+    );
+
+    await user.click(screen.getByTestId("global-theme-selector"));
+    await user.click(await screen.findByTestId("global-theme-option-urtext"));
+
+    const galleryRoot = container.querySelector(
+      '[data-testid="tabula-gallery-root"]',
+    ) as HTMLElement;
+    expect(galleryRoot.getAttribute("data-theme")).toBe("urtext-light");
+    expect(galleryRoot.getAttribute("data-appearance")).toBe("light");
+    expect(screen.getByTestId("global-theme-selector").getAttribute("aria-label")).toBe(
+      "Color theme: Urtext",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Switch to Dark Mode" }));
+    expect(galleryRoot.getAttribute("data-theme")).toBe("urtext-dark");
+    expect(galleryRoot.getAttribute("data-appearance")).toBe("dark");
+    expect(resolveCanonicalThemeId("urtext-dark")).toBeNull();
   });
 });
