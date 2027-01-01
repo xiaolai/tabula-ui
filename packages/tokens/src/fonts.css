@@ -12,7 +12,9 @@
     local("PingFang SC"),
     local("Hiragino Sans GB"),
     local("HarmonyOS Sans SC"),
+    local("MiSans"),
     local("Noto Sans CJK SC"),
+    local("Noto Sans SC"),
     local("Source Han Sans SC"),
     local("Microsoft YaHei UI"),
     local("Microsoft YaHei");
@@ -97,11 +99,31 @@
   src:
     local("Songti SC"),
     local("STSong"),
-    local("Songti TC"),
-    local("Hiragino Mincho ProN"),
+    local("Source Han Serif SC"),
     local("Noto Serif CJK SC"),
-    local("SimSun");
+    local("Noto Serif SC"),
+    local("Hiragino Mincho ProN"),
+    local("STZhongsong"),
+    local("PingFang SC"),
+    local("Microsoft YaHei UI");
   size-adjust: 95%;
+  ascent-override: 82%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  unicode-range: U+2E80-2FDF, U+2FF0-303F, U+3040-30FF, U+3100-312F, U+3190-31FF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FFFF;
+}
+
+@font-face {
+  font-family: "Tabula Kai";
+  font-style: normal;
+  font-weight: 100 900;
+  src:
+    local("Kaiti SC"),
+    local("LXGW WenKai"),
+    local("STKaiti"),
+    local("KaiTi"),
+    local("BiauKai");
+  size-adjust: 98%;
   ascent-override: 82%;
   descent-override: 18%;
   line-gap-override: 0%;
@@ -114,7 +136,9 @@
   font-weight: 100 900;
   src:
     local("PingFang SC"),
+    local("MiSans"),
     local("Noto Sans Mono CJK SC"),
+    local("Noto Sans SC"),
     local("Microsoft YaHei UI"),
     local("Hiragino Sans");
   size-adjust: 92%;

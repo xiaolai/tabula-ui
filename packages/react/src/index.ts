@@ -103,6 +103,24 @@ export {
   type PageFace,
   type ProseMetrics,
 } from "./lib/fonts.ts";
+export {
+  TABULA_BASE_FONT_SIZE_PX,
+  TABULA_FONT_SIZE_PRESETS,
+  TABULA_CJK_TRACKING_VALUES,
+  TABULA_FONT_FAMILY_STACKS,
+  TABULA_FONT_FAMILY_PRESETS,
+  TABULA_CJK_TRACKING_PRESETS,
+  TABULA_CJK_LINE_HEIGHT_PRESETS,
+  resolveTypographyScale,
+  applyTypographyToDocument,
+  type TabulaFontFamilyPreset,
+  type TabulaCjkTrackingPreset,
+  type TabulaCjkLineHeightPreset,
+  type TabulaTypographyPrefs,
+  type TabulaFontFamilyPresetMeta,
+  type TabulaCjkTrackingPresetMeta,
+  type TabulaCjkLineHeightPresetMeta,
+} from "./lib/typography.ts";
 
 // Application Shells (5)
 export {

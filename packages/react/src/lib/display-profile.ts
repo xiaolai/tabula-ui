@@ -19,6 +19,12 @@ import contrastPairsJson from "@tabula-ui/tokens/contrast-pairs.json";
 import webPalettesJson from "@tabula-ui/tokens/palettes.json";
 import displayProfileSchema from "@tabula-ui/tokens/display-profile.schema.json";
 import {
+  TABULA_CJK_TRACKING_VALUES,
+  TABULA_FONT_FAMILY_STACKS,
+  type TabulaCjkTrackingPreset,
+  type TabulaFontFamilyPreset,
+} from "./typography.ts";
+import {
   getThemeMeta,
   isDocumentDark,
   resolveCanonicalThemeId,
@@ -51,7 +57,9 @@ export interface DisplayProfileV1 {
     fontScale?: number;
     codeScale?: number;
     proseMeasure?: "compact" | "editorial" | "full";
-    cjkLineHeight?: "auto" | "1.625" | "1.75";
+    fontFamily?: TabulaFontFamilyPreset;
+    cjkTracking?: TabulaCjkTrackingPreset;
+    cjkLineHeight?: "auto" | "1.5" | "1.625" | "1.65" | "1.75" | "1.8";
   };
   density?: "compact" | "balanced" | "comfortable";
   layout?: {
@@ -595,6 +603,27 @@ export function applyDisplayProfileToDocument(
 
   const codeScale = clampCodeScale(safeProfile.typography?.codeScale ?? 0.9);
   target.style.setProperty("--code-scale", `${codeScale}em`);
+
+  if (safeProfile.typography?.fontFamily !== undefined) {
+    const stack = TABULA_FONT_FAMILY_STACKS[safeProfile.typography.fontFamily];
+    if (stack) target.style.setProperty("--font-sans", stack);
+    else target.style.removeProperty("--font-sans");
+    target.setAttribute("data-font-family", safeProfile.typography.fontFamily);
+  }
+  if (safeProfile.typography?.cjkTracking !== undefined) {
+    target.style.setProperty(
+      "--tb-tracking-cjk",
+      TABULA_CJK_TRACKING_VALUES[safeProfile.typography.cjkTracking],
+    );
+    target.setAttribute("data-cjk-tracking", safeProfile.typography.cjkTracking);
+  }
+  if (safeProfile.typography?.cjkLineHeight !== undefined) {
+    if (safeProfile.typography.cjkLineHeight === "auto") {
+      target.style.removeProperty("--leading-normal");
+    } else {
+      target.style.setProperty("--leading-normal", safeProfile.typography.cjkLineHeight);
+    }
+  }
 
   const densityPad =
     safeProfile.density === "compact" ? "0.5rem" : safeProfile.density === "comfortable" ? "1rem" : "0.75rem";

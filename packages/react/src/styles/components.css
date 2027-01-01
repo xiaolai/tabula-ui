@@ -17,6 +17,7 @@
     font-kerning: normal;
     line-break: strict;
     text-autospace: normal;
+    text-spacing-trim: normal;
     font-feature-settings: "cv11", "ss01";
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
@@ -25,6 +26,31 @@
 
   body {
     font-size: 1rem;
+  }
+
+  :lang(zh),
+  :lang(ja) {
+    letter-spacing: var(--tb-tracking-cjk, 0.02em);
+  }
+
+  :lang(zh) :is(code, pre, kbd, .font-mono, .tabular-nums),
+  :lang(ja) :is(code, pre, kbd, .font-mono, .tabular-nums) {
+    letter-spacing: normal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :lang(zh) :is(p, li) {
+    hanging-punctuation: first allow-end;
+  }
+
+  :lang(zh) em {
+    font-style: normal;
+    font-weight: 600;
   }
 
   /* Wave N P1-11: Re-evaluate font-family on nested [lang] boundaries so regional :lang() CJK tokens take effect */

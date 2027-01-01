@@ -353,4 +353,38 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
     const settingsInner = container.querySelector('[data-slot="settings-section"] [data-slot="surface"] > div');
     expect(settingsInner?.className).toContain("gap-5");
   });
+
+  it("applies fontSizePx, fontFamily, cjkTracking, and cjkLineHeight via applyTypographyToDocument", async () => {
+    const { applyTypographyToDocument, resolveTypographyScale } = await import("../src/lib/typography.ts");
+    const host = document.createElement("div");
+
+    expect(resolveTypographyScale({ fontSizePx: 16 })).toBe(1);
+    expect(resolveTypographyScale({ fontSizePx: 18 })).toBe(1.125);
+    expect(resolveTypographyScale({ fontSizePx: 20 })).toBe(1.25);
+
+    expect(
+      applyTypographyToDocument(
+        { fontSizePx: 18, fontFamily: "serif", cjkTracking: "relaxed", cjkLineHeight: "1.8" },
+        host,
+      ),
+    ).toBe(true);
+    expect(host.style.getPropertyValue("--tb-font-scale")).toBe("1.125");
+    expect(host.style.getPropertyValue("--font-sans")).toBe("var(--tb-font-serif)");
+    expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("0.04em");
+    expect(host.style.getPropertyValue("--leading-normal")).toBe("1.8");
+    expect(host.getAttribute("data-font-family")).toBe("serif");
+    expect(host.getAttribute("data-cjk-tracking")).toBe("relaxed");
+
+    // Switching back to sans + auto clears inline overrides cleanly
+    applyTypographyToDocument(
+      { fontSizePx: 16, fontFamily: "sans", cjkTracking: "normal", cjkLineHeight: "auto" },
+      host,
+    );
+    expect(host.style.getPropertyValue("--tb-font-scale")).toBe("1");
+    expect(host.style.getPropertyValue("--font-sans")).toBe("");
+    expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("0.02em");
+    expect(host.style.getPropertyValue("--leading-normal")).toBe("");
+    expect(host.getAttribute("data-font-family")).toBe("sans");
+    expect(host.getAttribute("data-cjk-tracking")).toBe("normal");
+  });
 });

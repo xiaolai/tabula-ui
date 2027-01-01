@@ -54,8 +54,16 @@
           "enum": ["compact", "editorial", "full"],
           "default": "editorial"
         },
+        "fontFamily": {
+          "enum": ["sans", "serif", "kai", "system"],
+          "default": "sans"
+        },
+        "cjkTracking": {
+          "enum": ["tight", "normal", "relaxed", "wide"],
+          "default": "normal"
+        },
         "cjkLineHeight": {
-          "enum": ["auto", "1.625", "1.75"],
+          "enum": ["auto", "1.5", "1.625", "1.65", "1.75", "1.8"],
           "default": "auto"
         }
       }

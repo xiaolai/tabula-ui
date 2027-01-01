@@ -509,6 +509,7 @@ function buildThemeInlineBridge(tokenKeys, scales) {
   lines.push("  --shadow-modal: var(--tb-shadow-modal);");
   lines.push("  --font-sans: var(--tb-font-sans);");
   lines.push("  --font-serif: var(--tb-font-serif);");
+  lines.push("  --font-kai: var(--tb-font-kai);");
   lines.push("  --font-mono: var(--tb-font-mono);");
   lines.push("  --font-hand: var(--tb-font-hand);");
   lines.push("  --text-micro: var(--tb-text-micro);");
@@ -518,6 +519,7 @@ function buildThemeInlineBridge(tokenKeys, scales) {
   lines.push("  --leading-bubble: var(--tb-leading-bubble);");
   lines.push("  --tracking-control: var(--tb-tracking-control);");
   lines.push("  --tracking-caps: var(--tb-tracking-caps);");
+  lines.push("  --tracking-cjk: var(--tb-tracking-cjk);");
   lines.push("}");
   return lines.join("\n");
 }

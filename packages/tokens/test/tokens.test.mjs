@@ -958,4 +958,30 @@ describe("@tabula-ui/tokens — Contrast Engine & Display Profile Security Fuzz 
       'vanilla sidecar [data-slot="input"] must not use low-contrast --gv-field border'
     );
   });
+
+  it("emits --tb-tracking-cjk, --tb-font-kai, Tabula Kai, and extended DisplayProfile v1.2 typography fields", () => {
+    const tokensCss = readFileSync(path.join(PKG_ROOT, "dist/web/tokens.css"), "utf8");
+    assert.match(tokensCss, /--tb-tracking-cjk:\s*0\.02em;/);
+    assert.match(tokensCss, /--tracking-cjk:\s*var\(--tb-tracking-cjk\);/);
+    assert.match(tokensCss, /--font-cjk-kai:\s*"Tabula Kai";/);
+    assert.match(tokensCss, /font-family:\s*"Tabula Kai";/);
+    assert.match(tokensCss, /local\("MiSans"\)/);
+    assert.match(tokensCss, /local\("Noto Sans SC"\)/);
+    assert.match(tokensCss, /local\("Noto Serif SC"\)/);
+    assert.doesNotMatch(tokensCss, /local\("SimSun"\)/);
+
+    const profileRes = validateDisplayProfile(
+      {
+        schema: "tabula-display-profile.v1",
+        typography: {
+          fontScale: 1.15,
+          fontFamily: "kai",
+          cjkTracking: "relaxed",
+          cjkLineHeight: "1.8",
+        },
+      },
+      profileSchema
+    );
+    assert.equal(profileRes.ok, true, profileRes.errors.join("; "));
+  });
 });
