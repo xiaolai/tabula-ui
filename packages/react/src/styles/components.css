@@ -33,8 +33,8 @@
     letter-spacing: var(--tb-tracking-cjk, 0.02em);
   }
 
-  :lang(zh) :is(code, pre, kbd, .font-mono, .tabular-nums),
-  :lang(ja) :is(code, pre, kbd, .font-mono, .tabular-nums) {
+  :is(code, pre, kbd, .font-mono, .tabular-nums),
+  :is(code, pre, kbd, .font-mono, .tabular-nums) :is(span, div, code, a) {
     letter-spacing: normal;
   }
 
@@ -44,11 +44,11 @@
     text-wrap: balance;
   }
 
-  :lang(zh) :is(p, li) {
+  :is(p, li):lang(zh) {
     hanging-punctuation: first allow-end;
   }
 
-  :lang(zh) em {
+  em:lang(zh) {
     font-style: normal;
     font-weight: 600;
   }
@@ -1217,4 +1217,23 @@
       white-space: normal;
     }
   }
+}
+
+/* Unlayered: keep explicit user font presets winning over unlayered regional :lang(...) --font-sans redeclarations */
+[data-font-family="serif"]:is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)),
+[data-font-family="serif"] :is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)) {
+  --tb-font-sans: var(--tb-font-serif);
+  --font-sans: var(--tb-font-serif);
+}
+
+[data-font-family="kai"]:is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)),
+[data-font-family="kai"] :is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)) {
+  --tb-font-sans: var(--tb-font-kai);
+  --font-sans: var(--tb-font-kai);
+}
+
+[data-font-family="system"]:is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)),
+[data-font-family="system"] :is(:lang(zh-TW), :lang(zh-Hant), :lang(zh-HK), :lang(zh-MO), :lang(ja), :lang(ko)) {
+  --tb-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }

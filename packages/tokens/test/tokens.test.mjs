@@ -964,6 +964,7 @@ describe("@tabula-ui/tokens — Contrast Engine & Display Profile Security Fuzz 
     assert.match(tokensCss, /--tb-tracking-cjk:\s*0\.02em;/);
     assert.match(tokensCss, /--tracking-cjk:\s*var\(--tb-tracking-cjk\);/);
     assert.match(tokensCss, /--font-cjk-kai:\s*"Tabula Kai";/);
+    assert.match(tokensCss, /--tb-font-kai:\s*Georgia,\s*var\(--font-cjk-kai,\s*"Tabula Kai"\)/);
     assert.match(tokensCss, /font-family:\s*"Tabula Kai";/);
     assert.match(tokensCss, /local\("MiSans"\)/);
     assert.match(tokensCss, /local\("Noto Sans SC"\)/);

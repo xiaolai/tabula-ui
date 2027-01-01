@@ -604,25 +604,39 @@ export function applyDisplayProfileToDocument(
   const codeScale = clampCodeScale(safeProfile.typography?.codeScale ?? 0.9);
   target.style.setProperty("--code-scale", `${codeScale}em`);
 
-  if (safeProfile.typography?.fontFamily !== undefined) {
-    const stack = TABULA_FONT_FAMILY_STACKS[safeProfile.typography.fontFamily];
-    if (stack) target.style.setProperty("--font-sans", stack);
-    else target.style.removeProperty("--font-sans");
-    target.setAttribute("data-font-family", safeProfile.typography.fontFamily);
-  }
-  if (safeProfile.typography?.cjkTracking !== undefined) {
-    target.style.setProperty(
-      "--tb-tracking-cjk",
-      TABULA_CJK_TRACKING_VALUES[safeProfile.typography.cjkTracking],
-    );
-    target.setAttribute("data-cjk-tracking", safeProfile.typography.cjkTracking);
-  }
-  if (safeProfile.typography?.cjkLineHeight !== undefined) {
-    if (safeProfile.typography.cjkLineHeight === "auto") {
-      target.style.removeProperty("--leading-normal");
-    } else {
-      target.style.setProperty("--leading-normal", safeProfile.typography.cjkLineHeight);
+  const fontFamily = safeProfile.typography?.fontFamily;
+  if (fontFamily && fontFamily !== "sans") {
+    const stack = TABULA_FONT_FAMILY_STACKS[fontFamily];
+    if (stack) {
+      target.style.setProperty("--tb-font-sans", stack);
+      target.style.setProperty("--font-sans", stack);
     }
+    target.setAttribute("data-font-family", fontFamily);
+  } else {
+    target.style.removeProperty("--tb-font-sans");
+    target.style.removeProperty("--font-sans");
+    if (fontFamily === "sans") target.setAttribute("data-font-family", "sans");
+    else target.removeAttribute("data-font-family");
+  }
+
+  const cjkTracking = safeProfile.typography?.cjkTracking;
+  if (cjkTracking) {
+    target.style.setProperty("--tb-tracking-cjk", TABULA_CJK_TRACKING_VALUES[cjkTracking]);
+    target.setAttribute("data-cjk-tracking", cjkTracking);
+  } else {
+    target.style.removeProperty("--tb-tracking-cjk");
+    target.removeAttribute("data-cjk-tracking");
+  }
+
+  const cjkLineHeight = safeProfile.typography?.cjkLineHeight ?? "auto";
+  if (cjkLineHeight === "auto") {
+    target.style.removeProperty("--leading-normal");
+    target.style.removeProperty("--tb-lh-cjk");
+    target.style.removeProperty("--tb-lh-mixed");
+  } else {
+    target.style.setProperty("--leading-normal", cjkLineHeight);
+    target.style.setProperty("--tb-lh-cjk", cjkLineHeight);
+    target.style.setProperty("--tb-lh-mixed", cjkLineHeight);
   }
 
   const densityPad =

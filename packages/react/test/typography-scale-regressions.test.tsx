@@ -369,11 +369,20 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
       ),
     ).toBe(true);
     expect(host.style.getPropertyValue("--tb-font-scale")).toBe("1.125");
+    expect(host.style.getPropertyValue("--tb-font-sans")).toBe("var(--tb-font-serif)");
     expect(host.style.getPropertyValue("--font-sans")).toBe("var(--tb-font-serif)");
     expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("0.04em");
     expect(host.style.getPropertyValue("--leading-normal")).toBe("1.8");
+    expect(host.style.getPropertyValue("--tb-lh-cjk")).toBe("1.8");
+    expect(host.style.getPropertyValue("--tb-lh-mixed")).toBe("1.8");
     expect(host.getAttribute("data-font-family")).toBe("serif");
     expect(host.getAttribute("data-cjk-tracking")).toBe("relaxed");
+
+    // Crossing >= 1.5 sets data-single-pane and reducing back to 16px clears it
+    applyTypographyToDocument({ fontSizePx: 24 }, host);
+    expect(host.getAttribute("data-single-pane")).toBe("true");
+    applyTypographyToDocument({ fontSizePx: 16 }, host);
+    expect(host.getAttribute("data-single-pane")).toBeNull();
 
     // Switching back to sans + auto clears inline overrides cleanly
     applyTypographyToDocument(
@@ -381,10 +390,37 @@ describe("Typography Scale, Cascade & Custom Property Hooks", () => {
       host,
     );
     expect(host.style.getPropertyValue("--tb-font-scale")).toBe("1");
+    expect(host.style.getPropertyValue("--tb-font-sans")).toBe("");
     expect(host.style.getPropertyValue("--font-sans")).toBe("");
     expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("0.02em");
     expect(host.style.getPropertyValue("--leading-normal")).toBe("");
+    expect(host.style.getPropertyValue("--tb-lh-cjk")).toBe("");
+    expect(host.style.getPropertyValue("--tb-lh-mixed")).toBe("");
     expect(host.getAttribute("data-font-family")).toBe("sans");
     expect(host.getAttribute("data-cjk-tracking")).toBe("normal");
+
+    // DisplayProfile reset clears prior typography overrides cleanly
+    const { applyDisplayProfileToDocument, DEFAULT_DISPLAY_PROFILE } = await import(
+      "../src/lib/display-profile.ts"
+    );
+    expect(
+      applyDisplayProfileToDocument(
+        {
+          schema: "tabula-display-profile.v1",
+          typography: { fontFamily: "kai", cjkTracking: "wide", cjkLineHeight: "1.65" },
+        },
+        host,
+      ),
+    ).toBe(true);
+    expect(host.getAttribute("data-font-family")).toBe("kai");
+    expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("0.06em");
+    expect(host.style.getPropertyValue("--tb-lh-cjk")).toBe("1.65");
+    expect(applyDisplayProfileToDocument(DEFAULT_DISPLAY_PROFILE, host)).toBe(true);
+    expect(host.getAttribute("data-font-family")).toBeNull();
+    expect(host.getAttribute("data-cjk-tracking")).toBeNull();
+    expect(host.style.getPropertyValue("--tb-font-sans")).toBe("");
+    expect(host.style.getPropertyValue("--font-sans")).toBe("");
+    expect(host.style.getPropertyValue("--tb-tracking-cjk")).toBe("");
+    expect(host.style.getPropertyValue("--tb-lh-cjk")).toBe("");
   });
 });

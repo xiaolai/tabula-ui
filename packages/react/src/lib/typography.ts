@@ -119,6 +119,8 @@ export function applyTypographyToDocument(
   target.style.setProperty("--tb-font-scale", String(scale));
   if (isSinglePaneForced(scale)) {
     target.setAttribute("data-single-pane", "true");
+  } else {
+    target.removeAttribute("data-single-pane");
   }
 
   const fontFamily: TabulaFontFamilyPreset =
@@ -127,8 +129,10 @@ export function applyTypographyToDocument(
       : "sans";
   const fontStack = TABULA_FONT_FAMILY_STACKS[fontFamily];
   if (fontStack) {
+    target.style.setProperty("--tb-font-sans", fontStack);
     target.style.setProperty("--font-sans", fontStack);
   } else {
+    target.style.removeProperty("--tb-font-sans");
     target.style.removeProperty("--font-sans");
   }
   target.setAttribute("data-font-family", fontFamily);
@@ -143,8 +147,12 @@ export function applyTypographyToDocument(
   const lineHeight = prefs.cjkLineHeight ?? "auto";
   if (lineHeight === "auto") {
     target.style.removeProperty("--leading-normal");
+    target.style.removeProperty("--tb-lh-cjk");
+    target.style.removeProperty("--tb-lh-mixed");
   } else {
     target.style.setProperty("--leading-normal", lineHeight);
+    target.style.setProperty("--tb-lh-cjk", lineHeight);
+    target.style.setProperty("--tb-lh-mixed", lineHeight);
   }
 
   return true;
