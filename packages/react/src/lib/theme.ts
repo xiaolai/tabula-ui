@@ -1,11 +1,13 @@
-export type PairedThemeId =
+export type BuiltInPairedThemeId =
   | "washi-sumi"
   | "nord"
   | "dracula"
   | "gruvbox"
   | "solarized";
 
-export type CanonicalThemeId =
+export type PairedThemeId = BuiltInPairedThemeId | (string & {});
+
+export type BuiltInCanonicalThemeId =
   | "washi"
   | "sumi"
   | "nord-light"
@@ -16,6 +18,8 @@ export type CanonicalThemeId =
   | "gruvbox-dark"
   | "solarized-light"
   | "solarized-dark";
+
+export type CanonicalThemeId = BuiltInCanonicalThemeId | (string & {});
 
 /** @deprecated Legacy classic/OKLCH IDs accepted only by the read-only migration decoder. */
 export type LegacyThemeId =
@@ -34,6 +38,12 @@ export type LegacyThemeId =
 
 export type ThemeId = CanonicalThemeId | LegacyThemeId;
 export type ThemeSelection = ThemeId | "system";
+
+export interface ThemePack {
+  readonly id?: string;
+  readonly pairedThemes: readonly PairedThemeMeta[];
+  readonly modes: readonly ThemeMeta[];
+}
 
 export interface PairedThemeMeta {
   id: PairedThemeId;
@@ -249,6 +259,7 @@ export const LEGACY_THEME_TO_PAIRED: Readonly<Record<LegacyThemeId, CanonicalThe
 };
 
 const CANONICAL_THEME_BY_ID = new Map<string, ThemeMeta>(THEME_CATALOG.map((m) => [m.id, m]));
+const BUILTIN_PAIRED_BY_ID = new Map<string, PairedThemeMeta>(PAIRED_THEMES.map((p) => [p.id, p]));
 
 const DARK_THEME_IDS = new Set<string>(
   THEME_CATALOG.filter((m) => m.scheme === "dark").map((m) => m.id),
@@ -258,10 +269,101 @@ const LIGHT_THEME_IDS = new Set<string>(
   THEME_CATALOG.filter((m) => m.scheme === "light").map((m) => m.id),
 );
 
-/** Resolves any canonical or legacy theme ID to one of the 10 canonical paired modes. */
+const SAFE_PACK_ID_RE = /^[a-z][a-z0-9-]*$/;
+const RESERVED_THEME_IDS = new Set<string>([
+  "system",
+  "light",
+  "dark",
+  ...CANONICAL_THEME_BY_ID.keys(),
+  ...BUILTIN_PAIRED_BY_ID.keys(),
+  ...(Object.keys(LEGACY_THEME_TO_PAIRED) as LegacyThemeId[]),
+]);
+
+const customPairedRegistry = new Map<string, { meta: PairedThemeMeta; count: number }>();
+const customModeRegistry = new Map<string, { meta: ThemeMeta; count: number }>();
+
+function assertSafeCustomId(id: string, kind: string): void {
+  if (typeof id !== "string" || !SAFE_PACK_ID_RE.test(id)) {
+    throw new Error(`Invalid custom ${kind} theme id "${String(id)}"`);
+  }
+  if (RESERVED_THEME_IDS.has(id)) {
+    throw new Error(`Custom ${kind} theme id "${id}" cannot override built-in or reserved id`);
+  }
+}
+
+export function registerThemePack(pack: ThemePack): () => void {
+  if (!pack || !Array.isArray(pack.pairedThemes) || !Array.isArray(pack.modes)) {
+    throw new Error("ThemePack must provide pairedThemes and modes arrays");
+  }
+  const pairedIds: string[] = [];
+  const modeIds: string[] = [];
+
+  for (const p of pack.pairedThemes) {
+    assertSafeCustomId(p.id, "paired");
+    assertSafeCustomId(p.lightThemeId, "light mode");
+    assertSafeCustomId(p.darkThemeId, "dark mode");
+    pairedIds.push(p.id);
+  }
+  for (const m of pack.modes) {
+    assertSafeCustomId(m.id, "mode");
+    if (m.scheme !== "light" && m.scheme !== "dark") {
+      throw new Error(`Custom mode "${m.id}" has invalid scheme "${String(m.scheme)}"`);
+    }
+    modeIds.push(m.id);
+  }
+
+  for (const p of pack.pairedThemes) {
+    const existing = customPairedRegistry.get(p.id);
+    customPairedRegistry.set(p.id, { meta: p, count: (existing?.count ?? 0) + 1 });
+  }
+  for (const m of pack.modes) {
+    const existing = customModeRegistry.get(m.id);
+    customModeRegistry.set(m.id, { meta: m, count: (existing?.count ?? 0) + 1 });
+  }
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    for (const id of pairedIds) {
+      const entry = customPairedRegistry.get(id);
+      if (!entry) continue;
+      if (entry.count <= 1) customPairedRegistry.delete(id);
+      else entry.count -= 1;
+    }
+    for (const id of modeIds) {
+      const entry = customModeRegistry.get(id);
+      if (!entry) continue;
+      if (entry.count <= 1) customModeRegistry.delete(id);
+      else entry.count -= 1;
+    }
+  };
+}
+
+export function getRegisteredPairedThemes(): readonly PairedThemeMeta[] {
+  if (customPairedRegistry.size === 0) return PAIRED_THEMES;
+  const out = [...PAIRED_THEMES];
+  for (const entry of customPairedRegistry.values()) {
+    out.push(entry.meta);
+  }
+  return out;
+}
+
+export function getRegisteredThemeCatalog(): readonly ThemeMeta[] {
+  if (customModeRegistry.size === 0) return THEME_CATALOG;
+  const out = [...THEME_CATALOG];
+  for (const entry of customModeRegistry.values()) {
+    out.push(entry.meta);
+  }
+  return out;
+}
+
+/** Resolves any canonical, custom registered, or legacy theme ID to a canonical mode id. */
 export function resolveCanonicalThemeId(raw: string | null | undefined): CanonicalThemeId | null {
   if (!raw) return null;
-  if (CANONICAL_THEME_BY_ID.has(raw)) return raw as CanonicalThemeId;
+  if (CANONICAL_THEME_BY_ID.has(raw) || customModeRegistry.has(raw)) {
+    return raw as CanonicalThemeId;
+  }
   if (Object.hasOwn(LEGACY_THEME_TO_PAIRED, raw)) {
     return LEGACY_THEME_TO_PAIRED[raw as LegacyThemeId];
   }
@@ -273,18 +375,22 @@ export function getThemeMeta(id: ThemeId): ThemeMeta {
   if (!canonical) {
     throw new Error(`Unknown Tabula theme id: "${String(id)}"`);
   }
-  return CANONICAL_THEME_BY_ID.get(canonical)!;
+  return CANONICAL_THEME_BY_ID.get(canonical) ?? customModeRegistry.get(canonical)!.meta;
 }
 
 export function getPairedThemeId(theme: PairedThemeId, dark: boolean): CanonicalThemeId {
-  const meta = PAIRED_THEMES.find((t) => t.id === theme) ?? PAIRED_THEMES[0]!;
+  const meta =
+    BUILTIN_PAIRED_BY_ID.get(theme) ??
+    customPairedRegistry.get(theme)?.meta ??
+    PAIRED_THEMES[0]!;
   return dark ? meta.darkThemeId : meta.lightThemeId;
 }
 
 export function getPairedThemeForMode(themeId: string | null | undefined): PairedThemeId {
   const canonical = resolveCanonicalThemeId(themeId);
   if (!canonical) return "washi-sumi";
-  return CANONICAL_THEME_BY_ID.get(canonical)?.pairedTheme ?? "washi-sumi";
+  const meta = CANONICAL_THEME_BY_ID.get(canonical) ?? customModeRegistry.get(canonical)?.meta;
+  return meta?.pairedTheme ?? "washi-sumi";
 }
 
 export function getActivePairedTheme(rootEl?: HTMLElement | null): PairedThemeId {
@@ -371,8 +477,12 @@ export function isDocumentDark(rootEl?: HTMLElement | null): boolean {
   const root = rootEl ?? document.documentElement;
   const theme = root.getAttribute("data-theme");
   const canonical = resolveCanonicalThemeId(theme);
-  if (canonical && DARK_THEME_IDS.has(canonical)) return true;
-  if (canonical && LIGHT_THEME_IDS.has(canonical)) return false;
+  if (canonical) {
+    if (DARK_THEME_IDS.has(canonical)) return true;
+    if (LIGHT_THEME_IDS.has(canonical)) return false;
+    const custom = customModeRegistry.get(canonical)?.meta;
+    if (custom) return custom.scheme === "dark";
+  }
   const app = root.getAttribute("data-appearance");
   if (app === "dark") return true;
   if (app === "light") return false;

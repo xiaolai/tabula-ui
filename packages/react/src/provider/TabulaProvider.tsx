@@ -4,7 +4,9 @@ import type { DisplayProfileV1 } from "../lib/display-profile.ts";
 import {
   applyThemeToDocument,
   getTabulaRootAttributes,
+  registerThemePack,
   resolveCanonicalThemeId,
+  type ThemePack,
   type ThemeSelection,
 } from "../lib/theme.ts";
 
@@ -131,6 +133,7 @@ export interface TabulaContextValue {
 
 export interface TabulaProviderProps {
   theme?: ThemeSelection;
+  themePack?: ThemePack;
   appearance?: TabulaAppearance;
   density?: TabulaDensity;
   /** Explicit text direction (`"ltr" | "rtl"`). Auto-detects `document.documentElement.dir` when omitted. */
@@ -179,6 +182,7 @@ function detectDocumentDirection(rootEl?: HTMLElement | null): TabulaDirection {
 
 export function TabulaProvider({
   theme,
+  themePack,
   appearance,
   density = "balanced",
   dir,
@@ -197,6 +201,28 @@ export function TabulaProvider({
   // Wave K: Nested <TabulaProvider> without an explicit `rootEl` scopes strictly to its own local
   // wrapper element instead of mutating `document.documentElement` and clobbering the root provider.
   const isNestedAutoScoped = hasParentProvider && !rootEl;
+
+  // Register custom ThemePack synchronously before computing root/scope attributes so SSR and first paint
+  // recognize custom mode ids without flash, while keeping ref-counted cleanup StrictMode-safe.
+  const packCleanupRef = React.useRef<{ pack: ThemePack; unregister: () => void } | null>(null);
+  if (themePack && packCleanupRef.current?.pack !== themePack) {
+    packCleanupRef.current?.unregister();
+    packCleanupRef.current = { pack: themePack, unregister: registerThemePack(themePack) };
+  } else if (!themePack && packCleanupRef.current) {
+    packCleanupRef.current.unregister();
+    packCleanupRef.current = null;
+  }
+
+  React.useEffect(() => {
+    if (themePack && packCleanupRef.current?.pack !== themePack) {
+      packCleanupRef.current?.unregister();
+      packCleanupRef.current = { pack: themePack, unregister: registerThemePack(themePack) };
+    }
+    return () => {
+      packCleanupRef.current?.unregister();
+      packCleanupRef.current = null;
+    };
+  }, [themePack]);
 
   const mergedMessages = React.useMemo<TabulaMessages>(
     () => ({ ...DEFAULT_TABULA_MESSAGES, ...messages }),

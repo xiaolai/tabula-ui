@@ -1,4 +1,4 @@
-import { PAIRED_THEMES, type PairedThemeId } from "../lib/theme.ts";
+import { PAIRED_THEMES, type PairedThemeId, type PairedThemeMeta } from "../lib/theme.ts";
 import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
@@ -8,6 +8,7 @@ import {
 export interface PairedThemeMenuItemsProps {
   value: PairedThemeId;
   onValueChange: (theme: PairedThemeId) => void;
+  themes?: readonly PairedThemeMeta[];
   label?: string;
   optionTestIdPrefix?: string;
 }
@@ -15,6 +16,7 @@ export interface PairedThemeMenuItemsProps {
 export function PairedThemeMenuItems({
   value,
   onValueChange,
+  themes = PAIRED_THEMES,
   label = "Palette · This browser",
   optionTestIdPrefix,
 }: PairedThemeMenuItemsProps) {
@@ -27,7 +29,7 @@ export function PairedThemeMenuItems({
         value={value}
         onValueChange={(val) => onValueChange(val as PairedThemeId)}
       >
-        {PAIRED_THEMES.map((theme) => (
+        {themes.map((theme) => (
           <DropdownMenuRadioItem
             key={theme.id}
             value={theme.id}

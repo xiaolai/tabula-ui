@@ -1,6 +1,6 @@
 {
   "name": "@tabula-ui/tokens",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Single-source 10-mode WCAG 2.2 AA design tokens, contrast engine, and cross-platform outputs for Tabula UI.",
   "license": "MIT",
   "repository": {
@@ -19,6 +19,9 @@
   "engines": {
     "node": ">=22.0.0"
   },
+  "bin": {
+    "tabula-compile-theme-pack": "./bin/compile-theme-pack.mjs"
+  },
   "exports": {
     "./tokens.css": "./dist/web/tokens.css",
     "./gv-tokens.css": "./dist/sidecar/gv-tokens.css",
@@ -29,6 +32,10 @@
       "types": "./src/contrast-engine.d.ts",
       "import": "./src/contrast-engine.mjs"
     },
+    "./theme-pack": {
+      "types": "./src/theme-pack.d.ts",
+      "import": "./src/theme-pack.mjs"
+    },
     "./display-profile.schema.json": "./src/display-profile.v1.schema.json",
     "./swift": "./dist/swift/TabulaTokens.swift",
     "./kotlin": "./dist/kotlin/TabulaTokens.kt",
@@ -37,16 +44,19 @@
   "files": [
     "LICENSE",
     "README.md",
+    "bin",
     "dist",
     "src/contrast-engine.mjs",
     "src/contrast-engine.d.ts",
+    "src/theme-pack.mjs",
+    "src/theme-pack.d.ts",
     "src/display-profile.v1.schema.json",
     "src/fonts.css"
   ],
   "scripts": {
     "compile": "node src/compile.mjs",
     "build": "node src/compile.mjs",
-    "typecheck": "node --check src/compile.mjs && node --check src/contrast-engine.mjs && node --check test/tokens.test.mjs",
-    "test": "node --test test/tokens.test.mjs"
+    "typecheck": "node --check src/compile.mjs && node --check src/contrast-engine.mjs && node --check src/theme-pack.mjs && node --check bin/compile-theme-pack.mjs && node --check test/tokens.test.mjs && node --check test/theme-pack.test.mjs",
+    "test": "node --test test/tokens.test.mjs test/theme-pack.test.mjs"
   }
 }
